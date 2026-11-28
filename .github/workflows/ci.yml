@@ -214,3 +214,35 @@ jobs:
           path: |
             source/jmlr_draft.pdf
             source/jmlr_draft.log
+  concise-jmlr:
+    if: github.ref == 'refs/heads/development-v9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y texlive-latex-extra texlive-science texlive-fonts-recommended cm-super poppler-utils
+      - run: |
+          cd source
+          cp main.bbl jmlr_draft.bbl
+          for pass in 1 2 3; do
+            pdflatex -interaction=nonstopmode -halt-on-error -file-line-error jmlr_draft.tex > /tmp/companion.log 2>&1 || { cat /tmp/companion.log; exit 1; }
+          done
+          pdflatex -interaction=nonstopmode -halt-on-error -file-line-error jmlr_main.tex > /tmp/main.log 2>&1 || { cat /tmp/main.log; exit 1; }
+          bibtex jmlr_main
+          for pass in 1 2 3; do
+            pdflatex -interaction=nonstopmode -halt-on-error -file-line-error jmlr_main.tex > /tmp/main.log 2>&1 || { cat /tmp/main.log; exit 1; }
+          done
+          if grep -Eq 'There were undefined references|Citation .* undefined|Reference .* undefined' jmlr_main.log; then
+            grep -E 'undefined' jmlr_main.log; exit 1
+          fi
+          pdfinfo jmlr_main.pdf
+          pdfinfo jmlr_draft.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: concise-jmlr-and-companion
+          path: |
+            source/jmlr_main.pdf
+            source/jmlr_main.bbl
+            source/jmlr_main.log
+            source/jmlr_draft.pdf
+            source/jmlr_draft.aux
