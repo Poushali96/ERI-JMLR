@@ -42,7 +42,7 @@ def interval(a1,a2,b1,b2,*,norm_bound,alpha=.05,method='bernstein',gram=False):
     if cl>ch: return 0.,2.,False
     lo,hi=math.sqrt(2-2*ch),math.sqrt(2-2*cl)
     if gram:
-        # N=(a1-b1) dot (a2-b2), each difference norm <=2B.
+        # N=M+Mp-2P; triangle inequality gives |N| <=4B^2.
         nl,nh=box(c.N,-4*B*B,4*B*B,0,4*B*B)
         if nl>nh: return 0.,2.,False
         # Identity N=(sqrt(M)-sqrt(Mp))^2 + sqrt(M Mp)*d^2.
