@@ -1,10 +1,10 @@
 """Experimental ERI-Bench array API; not a deployment certificate."""
 from dataclasses import dataclass, asdict
 import json
+import math
 import numpy as np
 from eri_reliability.core import admissibility, directional_distance, corrected_distance, quadratic_components, Components
 from eri_reliability.all_replicates import all_components
-from eri_reliability.certification import certify
 from eri_reliability.adaptive_certificate import interval
 
 @dataclass(frozen=True)
@@ -52,7 +52,10 @@ def evaluate_pairs(a,b,p,q,*,estimator,shrinkage=None,groups=None,
         raise ValueError("Paired correction/certificates require an even replicate count >=4")
     if not 0<alpha<1 or not 0<max_width<=2:
         raise ValueError("Invalid confidence configuration")
+    if norm_bound is not None and (not math.isfinite(norm_bound) or norm_bound<=0):
+        raise ValueError("Invalid norm bound")
     if groups is not None:
+        groups=tuple(tuple(g) for g in groups)
         from eri_reliability.core import group_sum
         a,b=group_sum(a,groups),group_sum(b,groups)
     ok=admissibility(p,q).accepted
