@@ -52,7 +52,7 @@
 
 \title{Explanation Reliability Index: A Five-Axis Framework for Evaluating Feature Attributions, Self-Noise, and Noise-Corrected Stability}
 \author{Authors withheld for this working draft}
-\date{JMLR working draft v8 --- 28 November 2026}
+\date{JMLR working draft v9 --- 28 November 2026}
 \begin{document}
 \maketitle
 
@@ -77,7 +77,7 @@ target is known analytically. Correction recovers the population winner
 in 180/180 repeated attribution evaluations, versus 109/180 for
 averaging at the same sample budget. The result concerns this
 particular pooled target and shallow-network setting, not all
-explanation-stability measures or explanation faithfulness. Additional journal-only studies assess redundancy, model and distribution changes on network and cross-sectional diagnostic data. We derive a sharp identification interval for temporal model-driven directional change when the historical explanation reference is uncertain, and analyze a retrospective retained-model replay. A stochastic temporal candidate improves ranking in one network dataset but fails to provide reliable probabilities across datasets; reference-only intervals also under-cover under shift. A further journal-only study gives finite-sample bounds for corrected components, tests grouped black-box explainers and threshold sensitivity, and shows why cosine-boundary clipping, reference choice, and redundancy misspecification must be reported. A sequential exact-law test detects controlled retraining changes but has a narrower null than a general mean-change test. An official grouped KernelSHAP pilot shows that correction often improves over two-call averaging but a larger pooled refit generally performs better. A finite-reference-family audit and conditional paired-loss certificate separate reference-sensitive evidence validation from reference-uniform claims. These findings characterize limitations rather than establish universal superiority across the five axes.
+explanation-stability measures or explanation faithfulness. Additional journal-only studies assess redundancy, model and distribution changes on network and cross-sectional diagnostic data. We derive a sharp identification interval for temporal model-driven directional change when the historical explanation reference is uncertain, and analyze a retrospective retained-model replay. A stochastic temporal candidate improves ranking in one network dataset but fails to provide reliable probabilities across datasets; reference-only intervals also under-cover under shift. A further journal-only study gives finite-sample bounds for corrected components, tests grouped black-box explainers and threshold sensitivity, and shows why cosine-boundary clipping, reference choice, and redundancy misspecification must be reported. A sequential exact-law test detects controlled retraining changes but has a narrower null than a general mean-change test. An official grouped KernelSHAP pilot shows that correction often improves over two-call averaging but a larger pooled refit generally performs better. A finite-reference-family audit and conditional paired-loss certificate separate reference-sensitive evidence validation from reference-uniform claims. Matched-budget all-replicate estimation reduces pooled directional RMSE in controlled and official LIME model-evolution studies. Reference-sensitive distribution-shift results, controlled redundancy alignment and sequential monitoring experiments identify distinct regimes of usefulness and failure. These findings characterize limitations rather than establish universal superiority across the five axes.
 \end{abstract}
 
 \section{Introduction}
@@ -131,7 +131,7 @@ reliability analysis central to this paper.
 \item \textbf{Population-targeted estimation (ERI-S):} unbiased squared components from two calls; a consistent, not unbiased, corrected distance with reported failures (\cref{sec:eris}).
 \item \textbf{SNR-dependent reliability:} averaging attenuates the cosine by $\kappa$ (\cref{prop:kappa}), explaining when it suffices, when correction helps and when neither is reliable (\cref{sec:snr}).
 \item \textbf{Population accuracy at matched compute:} with an analytic population reference in six trained shallow networks, corrected pooled relative sensitivity recovers the $n=4$ winner in 60/60 repeated evaluations versus 1/60 for averaging (\cref{sec:exactdigits}); ImageNet corrected directional ranks are also more reproducible across budgets (\cref{sec:twolab}).
-\item \textbf{A five-axis framework} (ERI-S/R/T/D/M) with controlled validations, including a failed criterion (\cref{app:fiveaxis}).
+\item \textbf{A five-axis framework} (ERI-S/R/T/D/M) with controlled validations, including a failed criterion (\cref{app:fiveaxis}), and matched-budget all-replicate estimation and cross-axis follow-up evidence (\cref{sec:v9-crossaxis}).
 \end{itemize}
 
 \section{Motivation and a Running Example}
@@ -184,7 +184,7 @@ to their hyperparameters, including the number of samples. \citet{conti2026separ
 how far an attribution ranking is reliable given the stochasticity of the
 explainer, via the separability of attribution distributions. Our point is
 different: this variability enters \emph{sensitivity} scores and changes how
-explainers are compared, and it can be removed from them. The correction
+explainers are compared, and its quadratic contribution can be removed in expectation under independent-call assumptions. The correction
 uses independent repeats to debias a squared distance, the same idea as
 cross-validated distance estimators in neuroimaging
 \citep{walther2016reliability}.
@@ -537,6 +537,7 @@ GradientSHAP at small budgets, are reported rather than hidden.
 \input{sec_temporal_v6}
 \input{sec_v7}
 \input{sec_v8}
+\input{sec_v9_crossaxis}
 
 \FloatBarrier
 \section{Discussion, Limitations, and Implications}
@@ -558,8 +559,9 @@ the explainer configuration, including the baseline distribution where
 applicable. A stable expected map does not certify that a noisy operational
 map is usable, nor that the attribution is faithful: a constant map would
 be perfectly stable. \textbf{Scope.} The five ERI axes address different
-changes; only ERI-S has the present population-correction theory and
-full reliability study. The temporal identification theory and diagnostic experiments in \cref{sec:temporal-v3} do not establish an improved calibrated detector. We retain mixed and negative results, including
+changes; ERI-S has the most extensive population-reference validation; the same
+quadratic estimation principle applies to independent matched replicates on
+all axes, with additional evidence and limitations in \cref{sec:v9-crossaxis}. The temporal identification theory and diagnostic experiments in \cref{sec:temporal-v3} do not establish an improved calibrated detector. We retain mixed and negative results, including
 the failed ERI-D criterion (\cref{tab:axes}).
 
 \section*{AI Disclosure Statement}

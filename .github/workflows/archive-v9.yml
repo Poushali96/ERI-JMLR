@@ -1,0 +1,55 @@
+name: Archive verified v9 evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [development-v9]
+    paths: [.github/workflows/archive-v9.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/development-v9'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERIFIED_RUN: '46108139094'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: development-v9
+      - name: Retrieve and verify original artifact bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="evidence/archives/run-$VERIFIED_RUN"
+          mkdir -p "$dest"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$VERIFIED_RUN/artifacts?per_page=100" > "$dest/artifacts.json"
+          python - "$dest" <<'PY'
+          import json,sys,pathlib,subprocess,hashlib,zipfile
+          p=pathlib.Path(sys.argv[1]); data=json.loads((p/'artifacts.json').read_text())
+          assert len(data['artifacts'])==12, data['total_count']
+          lines=[]
+          for a in sorted(data['artifacts'],key=lambda x:x['name']):
+              assert not a['expired'], a['name']
+              f=p/(a['name']+'.zip')
+              with f.open('wb') as out:
+                  subprocess.run(['gh','api',f"repos/{__import__('os').environ['GITHUB_REPOSITORY']}/actions/artifacts/{a['id']}/zip"],stdout=out,check=True)
+              digest=hashlib.sha256(f.read_bytes()).hexdigest()
+              assert a['digest']=='sha256:'+digest,(a['name'],digest,a['digest'])
+              with zipfile.ZipFile(f) as z: assert z.testzip() is None
+              lines.append(f'{digest}  {f.name}')
+          (p/'SHA256SUMS').write_text('\n'.join(lines)+'\n')
+          PY
+          (cd "$dest" && sha256sum -c SHA256SUMS)
+      - name: Commit private archival copy
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "evidence/archives/run-$VERIFIED_RUN/"*.zip
+          git add "evidence/archives/run-$VERIFIED_RUN"
+          python -c 'import subprocess; p=subprocess.check_output(["git","ls-files","evidence/archives/run-46108139094/"],text=True); assert sum(x.endswith(".zip") for x in p.splitlines())==12'
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Archive verified v9 artifact ZIPs with SHA256"
+          git pull --rebase origin development-v9
+          git push origin HEAD:development-v9

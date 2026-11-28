@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Anonymous review metadata only; final citation will be restored after review."
+title: "ERI-Bench: Explanation Reliability Index Benchmark"
+type: software
+authors:
+  - name: Anonymous authors
+version: "0.1.0"
+abstract: "A five-axis feature-attribution reliability evaluation library with replicate-based noise correction, admissibility diagnostics, and matched-call benchmarking."

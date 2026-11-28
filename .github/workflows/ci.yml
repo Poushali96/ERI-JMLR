@@ -24,9 +24,258 @@ jobs:
           python-version: '3.13'
       - run: python -m pip install -r evidence/requirements.txt
       - run: python evidence/eri_v8/reference_audit.py && python evidence/eri_v8/plot_v8.py
-      - run: sudo apt-get update && sudo apt-get install -y texlive-latex-extra texlive-science texlive-fonts-recommended
+      - run: sudo apt-get update && sudo apt-get install -y texlive-latex-extra texlive-science texlive-fonts-recommended cm-super
       - run: bash scripts/build_paper.sh
       - uses: actions/upload-artifact@v4
         with:
           name: eri-jmlr-manuscript
           path: source/main.pdf
+  official-lime-pilot:
+    if: github.ref == 'refs/heads/development-v9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'lime==0.2.0.1' 'numpy==1.26.4' 'scipy==1.13.1' 'scikit-learn==1.5.2' 'pandas==2.2.3'
+      - run: python evidence/eri_v9/official_lime.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official-lime-pilot
+          path: evidence/eri_v9/official_lime_*.csv
+  certificate-coverage:
+    if: github.ref == 'refs/heads/development-v9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -e software
+      - run: python evidence/eri_v9/certificate_synthetic.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: certificate-coverage
+          path: evidence/eri_v9/certificate_synthetic.csv
+  adaptive-coverage:
+    if: github.ref == 'refs/heads/development-v9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -e software
+      - run: python evidence/eri_v9/adaptive_coverage.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-coverage
+          path: evidence/eri_v9/adaptive_coverage.csv
+  model-evolution:
+    if: github.ref == 'refs/heads/development-v9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -e software 'scikit-learn==1.8.0'
+      - run: python evidence/eri_v9/model_evolution.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model-evolution
+          path: evidence/eri_v9/model_evolution.csv
+  model-evolution-all-replicates:
+    if: github.ref == 'refs/heads/development-v9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -e software 'scikit-learn==1.8.0'
+      - run: python evidence/eri_v9/model_evolution_all_replicates.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model-evolution-all-replicates
+          path: evidence/eri_v9/model_evolution_all_replicates.csv
+  official-lime-model-evolution:
+    if: github.ref == 'refs/heads/development-v9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e software 'lime==0.2.0.1' 'numpy==1.26.4' 'scipy==1.13.1' 'scikit-learn==1.5.2' 'pandas==2.2.3'
+      - run: python evidence/eri_v9/official_lime_m.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official-lime-model-evolution
+          path: evidence/eri_v9/official_lime_m_*.csv
+  reference-robust-eri-d:
+    if: github.ref == 'refs/heads/development-v9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e software 'numpy==1.26.4' 'scipy==1.13.1' 'scikit-learn==1.5.2' 'pandas==2.2.3'
+      - run: python evidence/eri_v9/d_reference_v9.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reference-robust-eri-d
+          path: evidence/eri_v9/d_reference_v9_*.csv
+  nonlinear-eri-d:
+    if: github.ref == 'refs/heads/development-v9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e software 'numpy==1.26.4' 'scipy==1.13.1' 'scikit-learn==1.5.2' 'pandas==2.2.3'
+      - run: python evidence/eri_v9/d_nonlinear.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nonlinear-eri-d
+          path: evidence/eri_v9/d_nonlinear_*.csv
+  functional-eri-r:
+    if: github.ref == 'refs/heads/development-v9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e software 'numpy==1.26.4' 'scipy==1.13.1' 'scikit-learn==1.5.2' 'pandas==2.2.3'
+      - run: python evidence/eri_v9/r_functional.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: functional-eri-r
+          path: evidence/eri_v9/r_functional_*.csv
+  independent-eri-t:
+    if: github.ref == 'refs/heads/development-v9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e software 'numpy==1.26.4' 'scipy==1.13.1' 'scikit-learn==1.5.2' 'pandas==2.2.3'
+      - run: python evidence/eri_v9/t_independent.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: independent-eri-t
+          path: evidence/eri_v9/t_independent_*.csv
+  eri-bench-adapters:
+    if: github.ref == 'refs/heads/development-v9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e software 'numpy==1.26.4' 'scipy==1.13.1' 'scikit-learn==1.5.2' 'pandas==2.2.3' 'lime==0.2.0.1' 'shap==0.46.0'
+      - run: python -m unittest discover -s software/integration -p 'test_explainers.py' -v
+  jmlr-formatted-draft:
+    if: github.ref == 'refs/heads/development-v9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y texlive-latex-extra texlive-science texlive-fonts-recommended cm-super poppler-utils
+      - run: |
+          cd source
+          cp main.bbl jmlr_draft.bbl
+          for pass in 1 2 3; do
+            pdflatex -interaction=nonstopmode -halt-on-error -file-line-error jmlr_draft.tex > /tmp/jmlr-draft.log 2>&1 || { cat /tmp/jmlr-draft.log; exit 1; }
+          done
+          if grep -Eq 'There were undefined references|Citation .* undefined|Reference .* undefined' jmlr_draft.log; then
+            grep -E 'undefined' jmlr_draft.log; exit 1
+          fi
+          pdfinfo jmlr_draft.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official-jmlr-draft
+          path: |
+            source/jmlr_draft.pdf
+            source/jmlr_draft.log
+  concise-jmlr:
+    if: github.ref == 'refs/heads/development-v9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y texlive-latex-extra texlive-science texlive-fonts-recommended cm-super poppler-utils
+      - run: |
+          cd source
+          cp main.bbl jmlr_draft.bbl
+          for pass in 1 2 3; do
+            pdflatex -interaction=nonstopmode -halt-on-error -file-line-error jmlr_draft.tex > /tmp/companion.log 2>&1 || { cat /tmp/companion.log; exit 1; }
+          done
+          pdflatex -interaction=nonstopmode -halt-on-error -file-line-error jmlr_main.tex > /tmp/main.log 2>&1 || { cat /tmp/main.log; exit 1; }
+          bibtex jmlr_main
+          for pass in 1 2 3; do
+            pdflatex -interaction=nonstopmode -halt-on-error -file-line-error jmlr_main.tex > /tmp/main.log 2>&1 || { cat /tmp/main.log; exit 1; }
+          done
+          if grep -Eq 'There were undefined references|Citation .* undefined|Reference .* undefined' jmlr_main.log; then
+            grep -E 'undefined' jmlr_main.log; exit 1
+          fi
+          pdfinfo jmlr_main.pdf
+          pdfinfo jmlr_draft.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: concise-jmlr-and-companion
+          path: |
+            source/jmlr_main.pdf
+            source/jmlr_main.bbl
+            source/jmlr_main.log
+            source/jmlr_draft.pdf
+            source/jmlr_draft.aux
+  eri-bench-captum:
+    if: github.ref == 'refs/heads/development-v9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'torch==2.5.1' --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -e software 'numpy==1.26.4' 'captum==0.7.0'
+      - run: python -m unittest discover -s software/integration -p 'test_captum.py' -v
+  eri-bench-package:
+    if: github.ref == 'refs/heads/development-v9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install build twine
+      - run: python -m build software --outdir /tmp/eri-dist
+      - run: python -m twine check /tmp/eri-dist/*
+      - run: |
+          python -m venv /tmp/eri-clean
+          /tmp/eri-clean/bin/python -m pip install /tmp/eri-dist/*.whl 'numpy==1.26.4' 'matplotlib==3.9.2'
+          /tmp/eri-clean/bin/python -m unittest discover -s software/tests -v
+          MPLBACKEND=Agg /tmp/eri-clean/bin/python -m unittest discover -s software/integration -p 'test_visualization.py' -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eri-bench-private-package
+          path: /tmp/eri-dist/*

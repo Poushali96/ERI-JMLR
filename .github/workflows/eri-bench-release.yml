@@ -1,0 +1,52 @@
+name: ERI-Bench private release candidate
+on:
+  workflow_dispatch:
+  push:
+    branches: [development-v9]
+    paths:
+      - 'software/**'
+      - '.github/workflows/eri-bench-release.yml'
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/development-v9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install build twine
+      - run: python -m build software --outdir /tmp/eri-dist
+      - run: python -m twine check --strict /tmp/eri-dist/*
+      - name: Clean environment and tutorials
+        run: |
+          python -m venv /tmp/eri-clean
+          /tmp/eri-clean/bin/python -m pip install /tmp/eri-dist/*.whl 'numpy==1.26.4' 'matplotlib==3.9.2' 'nbconvert==7.16.6' 'ipykernel==6.29.5' 'lime==0.2.0.1' 'scipy==1.13.1' 'scikit-learn==1.5.2' 'pandas==2.2.3' 'statsmodels==0.14.4'
+          /tmp/eri-clean/bin/python -m ipykernel install --sys-prefix --name python3
+          /tmp/eri-clean/bin/python -m unittest discover -s software/tests -v
+          MPLBACKEND=Agg /tmp/eri-clean/bin/python -m unittest discover -s software/integration -p 'test_visualization.py' -v
+          /tmp/eri-clean/bin/python software/tutorials/five_axes.py
+          /tmp/eri-clean/bin/python software/tutorials/real_model_lime.py --out /tmp/eri-dist/real-model-report
+          test -s /tmp/eri-dist/real-model-report/report.json
+          test -s /tmp/eri-dist/real-model-report/report.csv
+          test -s /tmp/eri-dist/real-model-report/report.html
+          /tmp/eri-clean/bin/python software/tutorials/real_model_five_axes.py --out /tmp/eri-dist/real-model-report/five_axes.json
+          test -s /tmp/eri-dist/real-model-report/five_axes.json
+          mkdir -p /tmp/eri-dist/tutorials
+          /tmp/eri-clean/bin/jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=120 --output-dir=/tmp/eri-dist/tutorials software/tutorials/five_axes.ipynb
+      - name: Assemble software-only candidate
+        run: |
+          git archive --format=zip --prefix=eri-bench/ HEAD software/eri_bench software/eri_reliability software/tests software/integration software/tutorials software/README.md software/RELEASE_CHECKLIST.md software/CITATION.cff software/pyproject.toml > /tmp/eri-dist/eri-bench-source.zip
+          git rev-parse HEAD > /tmp/eri-dist/COMMIT.txt
+          cp software/RELEASE_CHECKLIST.md software/CITATION.cff /tmp/eri-dist/
+          cd /tmp/eri-dist
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eri-bench-private-candidate
+          path: /tmp/eri-dist/
+          retention-days: 90
