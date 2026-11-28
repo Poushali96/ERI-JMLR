@@ -53,3 +53,44 @@ def collect_replicates(adapter,inputs,targets,*,replicates,seed):
             a.append(g);c.append(n)
         maps.append(a);costs.append(c)
     return np.asarray(maps),np.asarray(costs)
+
+class KernelShapAdapter:
+    """Official KernelExplainer, scalar probability target, explicit background.
+    SHAP uses legacy NumPy global RNG; calls must not run concurrently with
+    unrelated global-RNG users. The original RNG state is restored.
+    Query count includes background initialization and model rows.
+    """
+    def __init__(self,background,predict_proba,*,nsamples=100):
+        x=np.asarray(background,float)
+        if x.ndim!=2 or min(x.shape)<1 or not np.isfinite(x).all():
+            raise ValueError("Expected finite 2D background")
+        if int(nsamples)!=nsamples or nsamples<2:
+            raise ValueError("nsamples must be integer >=2")
+        self.background=x.copy()
+        self.predict_proba=predict_proba
+        self.nsamples=int(nsamples)
+    def explain(self,x,*,target,seed):
+        import shap
+        x=np.asarray(x,float)
+        if x.shape!=(self.background.shape[1],) or not np.isfinite(x).all():
+            raise ValueError("Invalid input shape or value")
+        if int(target)!=target or target<0:
+            raise ValueError("Invalid target")
+        calls=0
+        def predict(z):
+            nonlocal calls
+            calls+=len(z)
+            p=np.asarray(self.predict_proba(z),float)
+            if p.ndim!=2 or len(p)!=len(z) or target>=p.shape[1] or not np.isfinite(p).all() or np.any(p<0) or not np.allclose(p.sum(1),1):
+                raise ValueError("Invalid class probabilities")
+            return p[:,int(target)]
+        state=np.random.get_state()
+        try:
+            np.random.seed(int(seed))
+            e=shap.KernelExplainer(predict,self.background)
+            g=np.asarray(e.shap_values(x,nsamples=self.nsamples,l1_reg=0,silent=True),float)
+        finally:
+            np.random.set_state(state)
+        if g.shape!=x.shape or not np.isfinite(g).all():
+            raise ValueError("Invalid SHAP attribution")
+        return g,calls
