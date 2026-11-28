@@ -29,3 +29,9 @@ Scope: theorem environments in main, appendix, app_framework, sec_temporal_v3/v6
 | v9 adaptive intervals | Joint scalar box, conservative ratio and Gram gap bounds; see mathematical_audit.md. |
 
 Open items: inspect full proof of effective-dimension rate and within-call bounded-difference corollary; verify all source constants and citations; independently check all author claims. This inventory is not a complete proof audit. No frozen numeric evidence modified.
+
+## Follow-up checks
+- Within-call corollary: E||A-a|| <= B/sqrt(n), bounded difference 2B/n per draw, tail exp(-ns²/(2B²)); union over four calls yields the stated log(4/alpha). Inner products differ by at most 2B times norm error. Verified.
+- Effective dimension: Gaussian norm variance formula and spectral norm <= sqrt(tr Sigma²) give the displayed relative variance. Independence bounds E|1-sqrt(Q/q)sqrt(T/t)| by sum of marginal relative absolute errors, via E sqrt(Q/q)<=1 and |sqrt(u)-1|<=|u-1|. For the cross term, Cauchy-Schwarz gives tr(Sigma Sigma') <= sqrt(tr Sigma² tr Sigma'²); linear terms vanish relative to qt at fixed positive SNR as effective dimensions grow. Verified under assumptions.
+- Temporal e-process: predictable bet explicitly added to theorem statement, rather than assuming adapted bets suffice.
+- This closes the two identified algebra checks. It is an internal derivation audit, not an independent expert verification of every empirical or bibliographic claim.
