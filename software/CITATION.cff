@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the following metadata."
+title: "ERI-Bench: Explanation Reliability Index Benchmark"
+type: software
+authors:
+  - family-names: Sengupta
+    given-names: Poushali
+version: "0.1.0"
+abstract: "A five-axis feature-attribution reliability evaluation library with replicate-based noise correction, admissibility diagnostics, and matched-call benchmarking."
