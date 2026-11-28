@@ -150,3 +150,18 @@ jobs:
         with:
           name: nonlinear-eri-d
           path: evidence/eri_v9/d_nonlinear_*.csv
+  functional-eri-r:
+    if: github.ref == 'refs/heads/development-v9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e software 'numpy==1.26.4' 'scipy==1.13.1' 'scikit-learn==1.5.2' 'pandas==2.2.3'
+      - run: python evidence/eri_v9/r_functional.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: functional-eri-r
+          path: evidence/eri_v9/r_functional_*.csv
