@@ -44,7 +44,7 @@ where $\mathcal F_t$ comprises observations, active-model outputs and explanatio
 This follows by total probability and Bayes' rule wherever the denominator is positive. With the correct joint model and filtration, $\pi_t$ is calibrated in the sense $\mathbb E[Z_t\mid \pi_t]=\pi_t$ by iterated expectation. Neither correctness nor calibration is implied by a fitted HMM or by high AUROC. The replay uses a logistic estimate of emission odds divided by the training prevalence odds, constant transitions estimated from past labels, and explicit resets at session or admissibility gaps. This is only an approximate filter; the emission assumptions are not established, and the paired replay prevalence is artificial. We therefore retain the original ERI-T rather than promote \eqref{eq:posterior-v3} on the basis of the present results.
 
 \begin{proposition}[Conditional sequential alarm bound]\label{prop:temporal-eprocess}
-Let $S_t\in[0,1]$ be an adapted, prespecified score, e.g., $L_t/2$ including a fixed convention for ineligible observations. Under a null satisfying $\mathbb E[S_t\mid\mathcal F_{t-1}]\leq m_t$, for predictable $m_t\in(0,1]$ and $0\leq\lambda_t\leq1/m_t$, the process
+Let $S_t\in[0,1]$ be an adapted, prespecified score, e.g., $L_t/2$ including a fixed convention for ineligible observations. Under a null satisfying $\mathbb E[S_t\mid\mathcal F_{t-1}]\leq m_t$, for predictable $m_t\in(0,1]$ and predictable $0\leq\lambda_t\leq1/m_t$, the process
 \begin{equation} E_0=1,\qquad E_t=E_{t-1}\{1+\lambda_t(S_t-m_t)\}\label{eq:eprocess-v3}\end{equation}
 is a nonnegative supermartingale and $\Pr_0(\sup_t E_t\geq 1/\alpha)\leq\alpha$.
 \end{proposition}
