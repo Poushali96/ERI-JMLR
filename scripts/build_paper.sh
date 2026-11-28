@@ -2,9 +2,13 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT/source"
-pdflatex -interaction=nonstopmode -halt-on-error main.tex > /tmp/eri-jmlr-pass1.log
-pdflatex -interaction=nonstopmode -halt-on-error main.tex > /tmp/eri-jmlr-pass2.log
-pdflatex -interaction=nonstopmode -halt-on-error main.tex > /tmp/eri-jmlr-pass3.log
+for pass in 1 2 3; do
+  log="/tmp/eri-jmlr-pass${pass}.log"
+  if ! pdflatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex > "$log" 2>&1; then
+    cat "$log" >&2
+    exit 1
+  fi
+done
 if grep -Eq 'There were undefined references|Citation .* undefined|Reference .* undefined' main.log; then
   echo "Unresolved citations or references; inspect source/main.log" >&2
   exit 1
