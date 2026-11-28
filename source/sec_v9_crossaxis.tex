@@ -1,0 +1,123 @@
+\section{Cross-axis statistical validation}
+\label{sec:v9-crossaxis}
+The following studies extend the evidence for the five-axis framework under the
+same conditional directional estimand. They are exploratory follow-ups with
+declared protocols, not independent external replications. We preserve all
+earlier negative outcomes and distinguish point estimation from certification.
+
+\subsection{Replicate-efficient estimation}
+For independent calls $A_1,\ldots,A_n$ with population mean $a$, write
+$\bar A$ for the sample mean and $S_A$ for the unbiased sample covariance.
+For a fixed $\lambda\in[0,1]$, define
+\[
+ M_\lambda=\|\bar A\|^2-\lambda\,\mathrm{tr}(S_A)/n.
+\]
+Define $M'_\lambda$ analogously for independent calls at the second endpoint,
+and $P=\bar A^\top\bar B$. Then
+$\mathbb E M_\lambda=\|a\|^2+(1-\lambda)\mathrm{tr}(\Sigma_A)/n$,
+and $\mathbb E P=a^\top b$. At $\lambda=1$ the norm estimate is the average
+of off-diagonal inner products. Thus $M_1,M'_1,P$ and
+$N=M_1+M'_1-2P$ are unbiased quadratic components, but the directional
+ratio and its clipped transformation need not be unbiased.
+For fixed nonzero means and finite second moments these components yield
+a consistent directional estimate by the law of large numbers and continuous
+mapping. Partial correction is a bias--variance tradeoff, not a universally
+optimal estimator.
+
+\subsection{Model evolution (ERI-M)}
+In a controlled masked-gradient study on trained WDBC and Wine logistic
+models, 12,568 of 12,800 records were common admissible comparisons.
+All-replicate correction reduced pooled directional RMSE from 0.08397
+(averaging) and 0.16318 (paired correction) to 0.04833. Half correction
+obtained 0.05950 and beat averaging in all 20 cells, whereas full correction
+beat averaging in 15 cells. These are dependent exploratory cells, not
+independent statistical replications. A separate official LIME experiment
+on Digits and WDBC MLPs (384 common records) gave pooled RMSE 0.25025
+for averaging, 0.13900 for paired correction, 0.18585 for half correction,
+0.09030 for full correction and 0.19308 for pooling. Full correction
+outperformed pooling in every unchanged-model cell but pooling won in
+every retrained cell. The retrained reference is a finite 64-call
+approximation; pooling can change the finite-budget estimand.
+Neither experiment establishes universal estimator dominance.
+
+\subsection{Distribution changes (ERI-D)}
+A tabular pilot on WDBC and Wine retained 9,495 of 10,050 common
+eligible records. The directional metric did not consistently beat
+relative attribution change or input distance across four intervention
+references. A nonlinear Digits pilot used five new model seeds, six
+corruptions, three nominal settings and four intervention fills; it retained
+2,501 of 8,640 records on the common eligible subset. Occlusion repetitions
+use the same block size rather than three distinct severities.
+Table~\ref{tab:v9-d} reports mean worst-reference correlation contrasts
+over seeds; the worst reference is selected separately within each seed
+for each comparator, not as a single privileged evidence measure.
+The directional metric beats input distance on average for four corruptions,
+but does not uniformly beat relative attribution change.
+Low eligibility and reference dependence limit interpretation.
+These model-only interventions are operational evidence proxies, not causal
+ground truth. The earlier failed CIFAR-10 criterion remains failed.
+
+\begin{table}[t]
+\centering\small
+\caption{Nonlinear ERI-D: mean worst-reference Spearman correlation
+contrast (directional minus comparator). Exploratory, conditional on
+common eligibility; no significance claim.}
+\label{tab:v9-d}
+\begin{tabular}{lrrr}
+\toprule
+Corruption & Input & Relative & Probability\\
+\midrule
+Gaussian & .0147 & .0012 & .7792\\
+Blur & .0103 & -.0018 & .4575\\
+Contrast & .0188 & -.0727 & .5488\\
+Occlusion & .0831 & -.0078 & .3384\\
+Brightness & -.0356 & -.0740 & .2708\\
+Salt-pepper & -.0003 & .0015 & .3356\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Redundancy (ERI-R)}
+A controlled nonlinear study on held-out WDBC and Wine inputs constructs
+two wrappers that are functionally identical on an exact-copy manifold.
+Across 8,040 records, 7,833 pass prediction admissibility. At exact
+redundancy, correct group-sum alignment yields zero directional distance
+for Saliency, IG and gradient-times-input in both datasets. For IG, aligned
+distances at mixing strengths $0,.5,.9,1$ are
+$.2584,.1440,.0293,0$ on WDBC and $.5227,.3130,.0701,0$ on Wine.
+Incorrect grouping retains distances $.3162$ and $.4009$ at exact
+redundancy. Joint intervention responses agree exactly there, but
+individual intervention responses need not agree. This is a controlled
+validation of alignment, not evidence that naturally correlated features
+are functionally equivalent. Cross-group attribution permutations are
+attribution-only controls, not trained-model transitions.
+
+\subsection{Temporal monitoring and ERI-T}
+A fixed-input reference monitoring study uses constructed streams of
+held-out WDBC and Wine covariates, with a scheduled coefficient change
+after observation 48 of 96. This is distinct from consecutive-observation
+ERI-T and complements, rather than replaces, the natural-window evidence.
+For each detector there are 900 paths per condition. The sign mixture
+alarms in 29 exact-law null paths and 22 unequal-law equal-mean null paths.
+For scheduled changes it detects 761 paths after the change, with 21
+premature alarms. At 64 draws median post-change detection delay is 25
+observations on each dataset. Hoeffding and Bennett detectors produce
+no alarms in any condition, including scheduled changes. Exact-law
+conditional symmetry justifies sign betting; equal means alone do not.
+The observed unequal-law false-alarm frequency cannot establish a
+general guarantee. Repeated paths share trained models and covariates,
+so independent-binomial inference across paths is not justified.
+
+\subsection{Reporting and estimator selection}
+Declare transformation, target, weighting, feature alignment, sampling
+budget and admissibility before evaluation. Report operational variability
+alongside mean-map estimates for stochastic explainers, and compare
+averaging with correction at matched query cost. Select shrinkage on
+independent calibration tasks or report a sensitivity profile; do not
+optimize it on the evaluation outcomes. Retain undefined and clipped
+counts and do not silently discard undefined admissible pairs. Report
+coverage and a separate quality outcome. Fixed-pair confidence intervals
+require justified deterministic norm bounds and independent calls;
+abstention is appropriate when positive norms or informative widths
+cannot be certified. No universal clipping or SNR threshold is established.
+A high ERI score is not a certificate of explanation faithfulness.
