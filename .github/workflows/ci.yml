@@ -60,3 +60,18 @@ jobs:
         with:
           name: certificate-coverage
           path: evidence/eri_v9/certificate_synthetic.csv
+  adaptive-coverage:
+    if: github.ref == 'refs/heads/development-v9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -e software
+      - run: python evidence/eri_v9/adaptive_coverage.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-coverage
+          path: evidence/eri_v9/adaptive_coverage.csv
