@@ -24,7 +24,7 @@ jobs:
       - name: Clean environment and tutorials
         run: |
           python -m venv /tmp/eri-clean
-          /tmp/eri-clean/bin/python -m pip install /tmp/eri-dist/*.whl 'numpy==1.26.4' 'matplotlib==3.9.2' 'nbconvert==7.16.6' 'ipykernel==6.29.5' 'lime==0.2.0.1' 'scipy==1.13.1' 'scikit-learn==1.5.2' 'pandas==2.2.3'
+          /tmp/eri-clean/bin/python -m pip install /tmp/eri-dist/*.whl 'numpy==1.26.4' 'matplotlib==3.9.2' 'nbconvert==7.16.6' 'ipykernel==6.29.5' 'lime==0.2.0.1' 'scipy==1.13.1' 'scikit-learn==1.5.2' 'pandas==2.2.3' 'statsmodels==0.14.4'
           /tmp/eri-clean/bin/python -m ipykernel install --sys-prefix --name python3
           /tmp/eri-clean/bin/python -m unittest discover -s software/tests -v
           MPLBACKEND=Agg /tmp/eri-clean/bin/python -m unittest discover -s software/integration -p 'test_visualization.py' -v
@@ -33,13 +33,15 @@ jobs:
           test -s /tmp/eri-dist/real-model-report/report.json
           test -s /tmp/eri-dist/real-model-report/report.csv
           test -s /tmp/eri-dist/real-model-report/report.html
+          /tmp/eri-clean/bin/python software/tutorials/real_model_five_axes.py --out /tmp/eri-dist/real-model-report/five_axes.json
+          test -s /tmp/eri-dist/real-model-report/five_axes.json
           mkdir -p /tmp/eri-dist/tutorials
           /tmp/eri-clean/bin/jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=120 --output-dir=/tmp/eri-dist/tutorials software/tutorials/five_axes.ipynb
       - name: Assemble software-only candidate
         run: |
-          git archive --format=zip --prefix=eri-bench/ HEAD software/eri_bench software/eri_reliability software/tests software/integration software/tutorials software/README.md software/RELEASE_CHECKLIST.md software/pyproject.toml > /tmp/eri-dist/eri-bench-source.zip
+          git archive --format=zip --prefix=eri-bench/ HEAD software/eri_bench software/eri_reliability software/tests software/integration software/tutorials software/README.md software/RELEASE_CHECKLIST.md software/CITATION.cff software/pyproject.toml > /tmp/eri-dist/eri-bench-source.zip
           git rev-parse HEAD > /tmp/eri-dist/COMMIT.txt
-          cp software/RELEASE_CHECKLIST.md /tmp/eri-dist/
+          cp software/RELEASE_CHECKLIST.md software/CITATION.cff /tmp/eri-dist/
           cd /tmp/eri-dist
           find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
           sha256sum -c SHA256SUMS
