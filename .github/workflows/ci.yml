@@ -191,3 +191,26 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -e software 'numpy==1.26.4' 'scipy==1.13.1' 'scikit-learn==1.5.2' 'pandas==2.2.3' 'lime==0.2.0.1' 'shap==0.46.0'
       - run: python -m unittest discover -s software/integration -v
+  jmlr-formatted-draft:
+    if: github.ref == 'refs/heads/development-v9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y texlive-latex-extra texlive-science texlive-fonts-recommended cm-super poppler-utils
+      - run: |
+          cd source
+          cp main.bbl jmlr_draft.bbl
+          for pass in 1 2 3; do
+            pdflatex -interaction=nonstopmode -halt-on-error -file-line-error jmlr_draft.tex > /tmp/jmlr-draft.log 2>&1 || { cat /tmp/jmlr-draft.log; exit 1; }
+          done
+          if grep -Eq 'There were undefined references|Citation .* undefined|Reference .* undefined' jmlr_draft.log; then
+            grep -E 'undefined' jmlr_draft.log; exit 1
+          fi
+          pdfinfo jmlr_draft.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official-jmlr-draft
+          path: |
+            source/jmlr_draft.pdf
+            source/jmlr_draft.log
