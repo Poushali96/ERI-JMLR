@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eri-reliability-research"
+version = "0.8.0"
+description = "Research reference implementation of ERI geometry and conditional replicate diagnostics"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[tool.setuptools.packages.find]
+include = ["eri_reliability*"]

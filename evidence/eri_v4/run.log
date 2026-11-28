@@ -1,0 +1,72 @@
+/mnt/data/eri_v4/run.py:64: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  r=pd.DataFrame(rows);r.to_csv(P/'day_results.csv',index=False);pd.concat(preds).to_csv(P/'predictions.csv.gz',index=False);s=r.groupby(['dataset','task','method'])[['auc','ap','brier','logloss','interval_width','decisive']].mean();s.to_csv(P/'summary.csv');print(s.round(3).to_string())
+                                                          auc     ap  brier  logloss  interval_width  decisive
+dataset   task        method                                                                                  
+CICV5G    forecast    conventional_bocpd                0.525  0.145    NaN      NaN             NaN       NaN
+                      conventional_cusum                0.572  0.218    NaN      NaN             NaN       NaN
+                      conventional_delayed_calibration  0.518  0.213  0.240    1.232             NaN       NaN
+                      conventional_ewma                 0.473  0.215    NaN      NaN             NaN       NaN
+                      conventional_expanding            0.508  0.204  0.229    0.864             NaN       NaN
+                      conventional_markov_adaptive      0.497  0.216  0.318    1.829           0.389     0.671
+                      conventional_markov_fixed         0.494  0.237  0.369    1.999           0.583     0.420
+                      conventional_rolling              0.317  0.126  0.275    1.744             NaN       NaN
+                      directional_bocpd                 0.605  0.179    NaN      NaN             NaN       NaN
+                      directional_cusum                 0.651  0.303    NaN      NaN             NaN       NaN
+                      directional_delayed_calibration   0.871  0.480  0.136    0.441             NaN       NaN
+                      directional_ewma                  0.863  0.578    NaN      NaN             NaN       NaN
+                      directional_expanding             0.861  0.524  0.125    0.429             NaN       NaN
+                      directional_markov_adaptive       0.862  0.584  0.162    0.709           0.303     0.734
+                      directional_markov_fixed          0.863  0.557  0.189    1.049           0.317     0.724
+                      directional_rolling               0.744  0.378  0.187    1.654             NaN       NaN
+                      prevalence                        0.500  0.119  0.138    0.455             NaN       NaN
+          recognition conventional_bocpd                0.568  0.162    NaN      NaN             NaN       NaN
+                      conventional_cusum                0.614  0.242    NaN      NaN             NaN       NaN
+                      conventional_delayed_calibration  0.553  0.294  0.236    1.264             NaN       NaN
+                      conventional_ewma                 0.511  0.219    NaN      NaN             NaN       NaN
+                      conventional_expanding            0.548  0.270  0.242    0.967             NaN       NaN
+                      conventional_markov_adaptive      0.538  0.244  0.322    1.905           0.402     0.684
+                      conventional_markov_fixed         0.540  0.247  0.381    2.095           0.618     0.386
+                      conventional_rolling              0.300  0.126  0.316    2.125             NaN       NaN
+                      directional_bocpd                 0.618  0.202    NaN      NaN             NaN       NaN
+                      directional_cusum                 0.676  0.325    NaN      NaN             NaN       NaN
+                      directional_delayed_calibration   0.882  0.505  0.138    0.447             NaN       NaN
+                      directional_ewma                  0.894  0.613    NaN      NaN             NaN       NaN
+                      directional_expanding             0.896  0.546  0.128    0.438             NaN       NaN
+                      directional_markov_adaptive       0.904  0.639  0.165    0.727           0.295     0.735
+                      directional_markov_fixed          0.905  0.615  0.192    1.044           0.313     0.717
+                      directional_rolling               0.786  0.407  0.204    1.686             NaN       NaN
+                      prevalence                        0.500  0.121  0.139    0.456             NaN       NaN
+NordicDat forecast    conventional_bocpd                0.512  0.359    NaN      NaN             NaN       NaN
+                      conventional_cusum                0.560  0.404    NaN      NaN             NaN       NaN
+                      conventional_delayed_calibration  0.500  0.354  0.646    8.923             NaN       NaN
+                      conventional_ewma                 0.524  0.365    NaN      NaN             NaN       NaN
+                      conventional_expanding            0.328  0.277  0.632    3.843             NaN       NaN
+                      conventional_markov_adaptive      0.351  0.282  0.635    5.849           0.008     1.000
+                      conventional_markov_fixed         0.343  0.280  0.635    5.577           0.009     1.000
+                      conventional_rolling              0.429  0.312  0.641    5.348             NaN       NaN
+                      directional_bocpd                 0.383  0.312    NaN      NaN             NaN       NaN
+                      directional_cusum                 0.391  0.324    NaN      NaN             NaN       NaN
+                      directional_delayed_calibration   0.500  0.354  0.646    8.923             NaN       NaN
+                      directional_ewma                  0.323  0.279    NaN      NaN             NaN       NaN
+                      directional_expanding             0.497  0.388  0.270    0.733             NaN       NaN
+                      directional_markov_adaptive       0.275  0.260  0.463    1.377           0.595     0.271
+                      directional_markov_fixed          0.290  0.266  0.449    1.295           0.604     0.250
+                      directional_rolling               0.480  0.383  0.416    1.315             NaN       NaN
+                      prevalence                        0.500  0.354  0.249    0.690             NaN       NaN
+          recognition conventional_bocpd                0.533  0.345    NaN      NaN             NaN       NaN
+                      conventional_cusum                0.524  0.350    NaN      NaN             NaN       NaN
+                      conventional_delayed_calibration  0.252  0.240  0.597    2.466             NaN       NaN
+                      conventional_ewma                 0.469  0.346    NaN      NaN             NaN       NaN
+                      conventional_expanding            0.230  0.244  0.612    2.710             NaN       NaN
+                      conventional_markov_adaptive      0.357  0.284  0.627    4.665           0.029     0.968
+                      conventional_markov_fixed         0.339  0.272  0.626    4.442           0.030     0.968
+                      conventional_rolling              0.352  0.267  0.646    4.753             NaN       NaN
+                      directional_bocpd                 0.421  0.316    NaN      NaN             NaN       NaN
+                      directional_cusum                 0.423  0.396    NaN      NaN             NaN       NaN
+                      directional_delayed_calibration   0.500  0.339  0.661    9.136             NaN       NaN
+                      directional_ewma                  0.324  0.335    NaN      NaN             NaN       NaN
+                      directional_expanding             0.477  0.354  0.249    0.686             NaN       NaN
+                      directional_markov_adaptive       0.301  0.319  0.363    0.998           0.640     0.194
+                      directional_markov_fixed          0.305  0.335  0.355    0.965           0.646     0.194
+                      directional_rolling               0.534  0.350  0.470    1.719             NaN       NaN
+                      prevalence                        0.500  0.339  0.247    0.688             NaN       NaN

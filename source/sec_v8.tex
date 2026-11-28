@@ -1,0 +1,67 @@
+\section{Official-library replication and reference-robust reporting}
+\label{sec:v8}
+The following v8 addendum preserves all earlier axis definitions and experiments. Its scope is a small official-library replication and a retrospective reference-family audit, not a new independent longitudinal confirmation.
+
+\subsection{Official KernelSHAP replication}
+We use the official SHAP 0.50.0 \texttt{KernelExplainer} implementation \citep{lundberg2017shap} on held-out Digits and Wisconsin Diagnostic Breast Cancer inputs. For each dataset, seeds 83 and 84 specify stratified 70/30 splits, training-only standardization and independently trained 64--32 MLPs. Model test accuracies range from .928 to .959. Twenty test candidates per split receive Gaussian perturbations with standard deviation .2 in standardized coordinates; 78/80 satisfy the original prediction-admissibility rule. The first three admissible candidates in the seeded draw order are selected per dataset--seed combination, giving 12 distinct evaluated input pairs (three per combination). This is a deliberately small pilot, not a representative evaluation of all admissible inputs. Twelve fixed contiguous coordinate groups define a binary mask game; masking replaces standardized features by zero. The explained scalar is the original predicted-class probability, held fixed for both endpoints. Each endpoint uses an all-zero mask as background and an all-one mask as the query. This is official KernelExplainer on a grouped game, not ungrouped pixel-level SHAP. The library's feature-selection regularization is disabled (\texttt{l1\_reg=0}).
+
+At $n\in\{50,100,250\}$, twelve independent calls per endpoint estimate the finite-budget population maps. Four additional independent test quadruples per pair and budget compare the corrected distance with the distance between two-call averages. A separately drawn single call at budget $2n$ per endpoint supplies the pooled-refit comparison. The reference has Monte Carlo error; it is neither an analytic oracle nor the infinite-budget KernelSHAP target. We report common-defined RMSE, nonpositive-denominator rates and cosine clipping. The comparison has 144 test records across the three budgets, but only 12 underlying pairs and four split/model settings; repeated calls are not independent datasets. The pooled and averaged procedures need not share the same finite-budget expectation as the corrected procedure. Counted model-row evaluations are $4n+4$ for four correction calls and $4n+2$ for the two pooled calls, excluding explainer initialization, reference construction and model training. Thus the budgets are approximately, not exactly, equal in measured queries.
+
+\begin{table}[htbp]\centering\small
+\caption{Official KernelExplainer pilot. RMSE to the independently estimated $n$-call population chord; clipping is a percentage of all test records. All denominators were positive. Each row has 24 common-defined records.}
+\label{tab:v8-shap}
+\begin{tabular}{lrrrrrr}\toprule
+Dataset & $n$ & Corrected & Averaged & Pooled & Clip (\%) & Median SNR\\\midrule
+Digits & 50 & 0.143 & 0.195 & 0.127 & 45.8 & 6.1 \\
+Digits & 100 & 0.086 & 0.097 & 0.052 & 25.0 & 27.7 \\
+Digits & 250 & 0.051 & 0.049 & 0.026 & 8.3 & 90.4 \\
+WDBC & 50 & 0.172 & 0.227 & 0.108 & 25.0 & 4.5 \\
+WDBC & 100 & 0.097 & 0.136 & 0.116 & 16.7 & 19.7 \\
+WDBC & 250 & 0.073 & 0.047 & 0.048 & 20.8 & 74.0 \\
+\bottomrule\end{tabular}\end{table}
+\begin{figure}[htbp]\centering\includegraphics[width=.96\linewidth]{figures_v8/official_kernelshap.pdf}
+\caption{Official KernelExplainer results on two datasets. Correction often improves on two-call averaging but usually loses to a larger pooled refit. The pilot is too small for strong independent-unit inference.}\label{fig:v8-shap}
+\end{figure}
+The corrected estimator has lower RMSE than two-call averaging in four of six dataset--budget cells, but lower RMSE than the pooled refit in only one. Clipping remains present even when estimated norm SNR increases. We retain these negative results: the correction principle is general under independent-call assumptions, whereas the optimal allocation and refitting strategy depend on the explainer and target. This official-library result supplements, rather than replaces, the previous equation-based black-box experiments. Official LIME and original RISE implementations, ungrouped high-dimensional vision and transformer explanations remain outstanding.
+
+\FloatBarrier
+\subsection{Reference-family uncertainty in ERI-D validation}
+The original ERI-D score does not depend on the separately computed ablation-evidence reference used to validate it. Thus reference sensitivity is a property of the validation comparison, not automatically an ambiguity in the original ERI-D estimand. We distinguish these quantities explicitly. Let $\mathcal B$ be a finite, declared family of intervention references and let $\Delta_b$ denote the improvement of a directional reliability measure over a comparator for a fixed validation target and population defined using reference $b$. For any probability vector $w$ over $\mathcal B$, the reference-weighted improvement $\Delta_w=\sum_b w_b\Delta_b$ satisfies
+\[
+\min_{b\in\mathcal B}\Delta_b\ \leq\ \Delta_w\ \leq\ \max_{b\in\mathcal B}\Delta_b.
+\]
+The interval is sharp if the admissible weights include all point masses, since a point mass on a minimizing or maximizing reference achieves the corresponding endpoint. This is an elementary convexity statement, not a novel statistical estimator. It makes the scope of a reference-robust advantage precise: the lower endpoint must be positive. If the original validation target is a nonlinear statistic of a mixture of references (such as the correlation with an averaged evidence profile), that statistic need not equal $\Delta_w$ and is not covered by this identity.
+
+\begin{proposition}[Simultaneous certificate for a finite reference family]\label{prop:v8-ref-cert}
+For a finite reference family $\mathcal B$ chosen independently of a validation sample, let $X_{ib}$ be paired loss improvements on $N$ independent validation units, with common mean $\Delta_b$ for each $b$ and $X_{ib}\in[-C,C]$ almost surely for a known $C>0$. Dependence across references within each unit is allowed. For $K=|\mathcal B|$ and $0<\alpha<1$, define
+\[
+\widehat\Delta_b=N^{-1}\sum_{i=1}^N X_{ib},\qquad e=C\sqrt{2\log(2K/\alpha)/N}.
+\]
+With probability at least $1-\alpha$, simultaneously for all probability weights $w$,
+\[
+\min_b\widehat\Delta_b-e\ \leq\ \Delta_w\ \leq\ \max_b\widehat\Delta_b+e.
+\]
+In particular, $\min_b\widehat\Delta_b>e$ certifies a positive mean paired-loss improvement for every reference weighting under these assumptions.
+\end{proposition}
+\begin{proof}
+For any fixed $b$, Hoeffding's inequality gives $\Pr(|\widehat\Delta_b-\Delta_b|>e)\leq 2\exp[-Ne^2/(2C^2)]$. A union bound over the $K$ references gives simultaneous componentwise coverage. On that event every convex combination of the population improvements is at least the smallest empirical improvement minus $e$ and at most the largest plus $e$. No independence across references is required.\end{proof}
+The proposition is a conditional certificate for paired bounded losses, not for arbitrary correlation estimates, overlapping cross-validation splits, or data-dependent reference families. It can be vacuous for small $N$ or a large family. A population interpretation also requires a defensible set of independent validation units; many adjacent packets from one session cannot simply be counted as independent units. Reference-family selection and intervention semantics remain scientific decisions.
+
+\paragraph{Retrospective audit.} We apply the descriptive range (not the confidence certificate) to the saved three-seed Digits study in \cref{sec:v7}. Each reference-specific contrast is the mean seed-level Spearman correlation difference between IG-based ERI-D and the input-distance comparator against that same reference's evidence outcome. We report all four declared references, including negative outcomes, and do not reinterpret their mean as a causal ground truth. The table gives the range across reference-specific mean contrasts, not sampling confidence intervals.
+\begin{table}[htbp]\centering\small
+\caption{Reference sensitivity of the ERI-D validation contrast on Digits, IG versus input distance. The reference family contains black, gray, training-mean and image-mean fills. Positive counts refer to mean contrasts across the three overlapping model/split seeds.}\label{tab:v8-ref}
+\begin{tabular}{lrrrr}\toprule
+Corruption & Coverage (\%) & Worst & Best & Positive refs.\\\midrule
+Blur & 24.7 & -0.004 & +0.043 & 2/4 \\
+Brightness & 10.4 & -0.091 & +0.125 & 3/4 \\
+Contrast & 43.1 & +0.018 & +0.222 & 4/4 \\
+Gaussian & 24.7 & -0.107 & +0.104 & 2/4 \\
+Occlusion & 67.0 & +0.057 & +0.221 & 4/4 \\
+Salt-pepper & 60.4 & +0.042 & +0.106 & 4/4 \\
+\bottomrule\end{tabular}\end{table}
+\begin{figure}[htbp]\centering\includegraphics[width=.88\linewidth]{figures_v8/reference_contrast.pdf}
+\caption{Observed range of the directional-minus-input Spearman contrast across four references. Values are descriptive means over three seeds, not confidence intervals. Ranges crossing zero do not support a reference-uniform advantage.}\label{fig:v8-ref}
+\end{figure}
+This audit makes reference-specific uncertainty visible; it does not resolve the original failed CIFAR-10 gate or demonstrate a new independent result. We recommend declaring the reference family, reporting the complete range, specifying the validation population, and abstaining from universal superiority claims when the range crosses zero. A confirmatory study using independent units, predeclared reference families and paired bounded losses is needed before applying \cref{prop:v8-ref-cert} empirically.
+\FloatBarrier
+\paragraph{Release status.} The research repository includes the frozen v7 evidence, official-library pilot, reference audit, source figures, tested reference implementation and local build instructions. Exact network input files are supplied separately to avoid implicit redistribution; their hashes identify the data used. Historical experiment dependencies and author-approved release licensing remain necessary for a complete archival release. This is a journal working manuscript, not a claim of final JMLR readiness.

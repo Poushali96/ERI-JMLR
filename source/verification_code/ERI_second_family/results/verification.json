@@ -1,0 +1,15 @@
+{
+  "blocks": 10,
+  "blocks_improved": 10,
+  "error_difference": 0.02797306991623328,
+  "error_difference_ci": [
+    0.02748905438027982,
+    0.028414893625983737
+  ],
+  "relative_error_reduction": 0.9036823786827587,
+  "relative_error_reduction_ci": [
+    0.8917848333526858,
+    0.9148080029325774
+  ],
+  "scope": "Conditional on three fixed trained CNNs, input/neighbor sets, nested budgets and explanation configurations; resamples attribution block IDs only."
+}

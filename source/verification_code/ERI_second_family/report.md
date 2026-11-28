@@ -1,0 +1,23 @@
+# ERI exact-reference confirmation: convolutional network family
+
+## Design and provenance
+This is a new CPU experiment, using the existing Digits MLP replication implementation as its template. The protocol is in `protocol.md`, written before executing the CNN results. Three CNNs (four 3x3 filters, stride 2, ReLU, flatten, linear 10-class head) are trained with seeds 0–2 on the same stratified standardized Digits split as the MLP study. Test accuracy is 93.11%, 94.22%, and 93.78%. Each retains all 128 fixed evaluation inputs and four same-predicted-class neighbors per input. Ten new attribution seed blocks, nested budgets 4/16/64, two independent sample banks, four configurations (Saliency, IG, SmoothGrad at SD 0.1 and 0.3). The single-call estimator costs n gradient samples, and both averaging and correction use the same 2n samples. No change to the manuscript.
+
+## Exact reference
+Write the convolutional layer as an affine map with flattened weight matrix W, followed by ReLU and a linear class head V. For isotropic Gaussian smoothing SD s, the activation probability of unit j is Phi((w_j^T x+b_j)/(s||w_j||)); multiplying by its signed input gradient and class-head weight and summing gives the exact expected class-logit gradient. The deterministic IG reference uses exact integration of ReLU activation fractions along the zero-baseline path. The explicit matrix expansion is verified against PyTorch logits and autograd at 16 test points per trained model, with tolerance 1e-10. The exact target is the square root of the ratio of pooled mean squared attribution differences to pooled mean squared original-map norms. The independent-cross-product correction targets the moments; the nonlinear ratio is not necessarily unbiased. It is not the conventional per-input mean RIS, maximum RIS, or normalized directional ERI-S score.
+
+## Results
+| Outcome | Single call | Equal-compute averaging | Cross-replicate correction |
+|---|---:|---:|---:|
+| Incorrect pairwise rankings | 125/540 | 72/540 | 2/540 |
+| Correct winner | 30/90 | 48/90 | 90/90 |
+| Mean absolute error (stochastic configurations) | 0.053174 | 0.030955 | 0.002981 |
+| Undefined / negative pooled numerator | 0/0 | 0/0 | 0/0 |
+
+At n=4 winner recovery is 0/30, 0/30, 30/30 respectively; at n=16 it is 0/30, 18/30, 30/30; at n=64 all recover 30/30. Both residual corrected pairwise errors occur at n=4 and neither changes the winner. No estimated ties. The reference winner is SG SD 0.3 for all three CNNs. Paired block bootstrap (10,000 resamples; ten block IDs) gives relative MAE reduction 90.37% [89.18%, 91.48%] compared with equal-compute averaging; absolute reduction 0.0279731 [0.0274891, 0.0284149]. Correction improves block-average MAE in all ten blocks. This interval is conditional on fixed training seeds and inputs and is exploratory with ten independent resampling units; it is not a model-population confidence interval. Pairwise rankings are dependent, as are nested budgets.
+
+## Comparison with previously saved MLP replication
+MLP averaging/correction winner recovery is 61/90 vs 90/90, pair errors 30/540 vs 0/540, and MAE 0.014767 vs 0.002053 (86.10% reduction). CNN corresponding results are 48/90 vs 90/90, 72/540 vs 2/540, and 0.030955 vs 0.002981 (90.37% reduction). MLP values are reconstructed from its saved CSV and prior report, not rerun in this study. CNN conclusions are supported by a fresh run; this is a confirmation on a structurally different weight-shared architecture, though both models have a single nonlinear stage. The two SmoothGrad bandwidths are configurations of one method, and the wider bandwidth wins for each model; this does not establish fidelity or generic superiority of smoothing. Both families use Digits, the same split, selected fixed neighborhoods, the same metric and closely related analytic reference machinery. No deeper CNN/MLP, new dataset, or published-conclusion replication is claimed. Do not generalize to all stochastic explanation methods. No manuscript edits were made.
+
+## Reproduction
+From the package directory: `python run_cnn.py results_reproduced` and `python verify_results.py results_reproduced`. Results, three model parameter archives, stdout, and protocol are included. Python, NumPy, pandas, SciPy, scikit-learn, PyTorch required; the environment versions are in `environment.txt`. The verification script independently reconstructs ranking aggregates from the saved score CSV and calculates the block bootstrap; it does not independently rerun inference or certify every numerical reference beyond the model checks in the original runner.

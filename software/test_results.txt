@@ -1,0 +1,25 @@
+test_admissibility (test_core.TestERI.test_admissibility) ... ok
+test_bennett_factor (test_core.TestERI.test_bennett_factor) ... ok
+test_clipping_flag (test_core.TestERI.test_clipping_flag) ... ok
+test_cross_formula (test_core.TestERI.test_cross_formula) ... ok
+test_deterministic_components (test_core.TestERI.test_deterministic_components) ... ok
+test_direction_geometry (test_core.TestERI.test_direction_geometry) ... ok
+test_empty_index (test_core.TestERI.test_empty_index) ... ok
+test_eri (test_core.TestERI.test_eri) ... ok
+test_gram_invariance (test_core.TestERI.test_gram_invariance) ... ok
+test_group_redistribution (test_core.TestERI.test_group_redistribution) ... ok
+test_interval (test_core.TestERI.test_interval) ... ok
+test_invalid_group (test_core.TestERI.test_invalid_group) ... ok
+test_js_known (test_core.TestERI.test_js_known) ... ok
+test_no_imputation (test_core.TestERI.test_no_imputation) ... ok
+test_random_gram_bound (test_core.TestERI.test_random_gram_bound) ... ok
+test_sign_not_mean_null (test_core.TestERI.test_sign_not_mean_null) ... ok
+test_sign_symmetry (test_core.TestERI.test_sign_symmetry) ... ok
+test_stage_allocation (test_core.TestERI.test_stage_allocation) ... ok
+test_undefined (test_core.TestERI.test_undefined) ... ok
+test_zero_convention (test_core.TestERI.test_zero_convention) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.060s
+
+OK

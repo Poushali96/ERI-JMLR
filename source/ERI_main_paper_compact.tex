@@ -1,0 +1,140 @@
+% An original, main-text-oriented LaTeX section for the ERI paper.
+% Required packages: graphicx, amsmath, amssymb, booktabs, tabularx
+% Place figures/ next to main.tex and include with \input{ERI_main_paper_compact}.
+\section{Motivation: What Does Explanation Stability Measure?}
+\label{sec:eri-motivation}
+
+\paragraph{A running example.}
+Consider a hypothetical classifier that predicts pneumonia from a chest X-ray.
+An attribution method highlights image regions associated with the prediction.
+We may ask whether the highlighted regions remain similar after a small input
+change that leaves the model's predicted class unchanged. This is the familiar
+question of \emph{explanation stability}. Yet an additional difficulty arises:
+methods such as SmoothGrad and GradientSHAP use random samples to construct
+an explanation. Consequently, \emph{two explanations of the same image from
+the same model and method may differ}, even though the input has not changed.
+Figure~\ref{fig:eri-main-xray} illustrates this effect schematically.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=.75\textwidth]{figures/eri_xray_illustration.pdf}
+  \caption{\textbf{An intuitive example of stochastic explanation self-noise.}
+  A synthetic chest-radiograph schematic (left) and two imagined independent
+  explanations of the \emph{same} image (middle, right). Different highlighted
+  regions need not imply input-driven instability: attribution sampling alone
+  can produce variation. The illustration is not patient data, a model output,
+  or an experimental result.}
+  \label{fig:eri-main-xray}
+\end{figure*}
+
+\paragraph{The measurement problem.}
+A conventional stability score observes a difference between two attribution
+maps, but the difference may reflect either a genuine response to the changed
+input or the explainer's own stochastic variability (\emph{self-noise}). The
+analogy is a noisy weighing scale: readings of 59.2, 61.0, and 59.8\,kg do
+not necessarily imply that a person's weight changed. Likewise, attribution
+variation does not necessarily establish that the underlying explanation
+changed. The central question is therefore: \emph{How can we distinguish
+input-driven explanation change from variability introduced by the explanation
+procedure itself?}
+
+\paragraph{Our statistical approach.}
+Let $\phi(x,\xi)$ denote a sample-level attribution with randomness $\xi$,
+and let $\mu(x)=\mathbb E_{\xi}[\phi(x,\xi)]$ be the population attribution
+map. We seek the directional population change
+\begin{equation}
+ d_{\infty}(x,x')=\left\|
+ \frac{\mu(x)}{\|\mu(x)\|_2}-
+ \frac{\mu(x')}{\|\mu(x')\|_2}\right\|_2,
+ \label{eq:eri-main-target}
+\end{equation}
+when both mean maps are nonzero. Independent attribution calls estimate
+self-noise and yield unbiased estimates of the squared norm and inner-product
+\emph{components} underlying this target. The final normalized distance is a
+nonlinear estimator and is not generally unbiased at finite sample size.
+Figure~\ref{fig:eri-main-decomposition} depicts the exact identity for
+\emph{unnormalized squared} changes, which motivates the correction.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/eri_self_noise_decomposition.pdf}
+  \caption{\textbf{Underlying change versus sampling noise.} The expected
+  squared difference between two independently sampled maps equals their
+  squared population difference plus noise-variance contributions. This is
+  not a decomposition of the normalized ERI distance itself.}
+  \label{fig:eri-main-decomposition}
+\end{figure}
+
+\paragraph{Why the sampling budget matters.}
+Suppose a benchmark compares Integrated Gradients (IG) and SmoothGrad.
+A small SmoothGrad sample budget can make it appear less stable than IG;
+a larger budget can change the ranking even though the predictive model,
+inputs, and evaluation task remain unchanged. In our corrected Quantus
+replication, the top-ranked method changed from IG at $n=5$ to SmoothGrad at
+$n=64$ in four of five model seeds. This example shows why changing
+attribution compute alone can change a benchmark's scientific conclusion
+(Figure~\ref{fig:eri-main-budget}). The effect is not universal and should
+be interpreted under each benchmark's precise score and protocol.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=.96\columnwidth]{figures/eri_budget_reversal.pdf}
+  \caption{\textbf{A budget-dependent ranking reversal.} Ordinal schematic
+  of the observed IG/SmoothGrad top-rank reversal in four of five Quantus
+  model seeds; lines do not represent measured score magnitudes.}
+  \label{fig:eri-main-budget}
+\end{figure}
+
+\paragraph{When does averaging help?}
+The answer depends partly on the signal-to-noise ratio (SNR): the strength
+of a population attribution relative to its stochastic sampling variation.
+Listening to someone speaking in a quiet room is unlike listening in a very
+noisy room: another observation may suffice in the former setting but not
+in the latter. Our attenuation analysis gives
+\begin{equation}
+ \kappa=\big[(1+\rho^{-1})(1+{\rho'}^{-1})\big]^{-1/2},
+ \label{eq:eri-main-kappa}
+\end{equation}
+where $\rho,\rho'$ are SNRs of the averaged attribution maps being compared.
+The factor is \emph{exact} for a ratio of expected inner products and
+root-mean-square norms; using it for an expected normalized cosine or
+distance additionally requires concentration assumptions. Empirically,
+high-SNR Quantus results show that averaging nearly matches correction,
+whereas low-SNR ImageNet comparisons show larger ranking discrepancies.
+Our prospective HAR study correctly anticipated the moment-ratio behavior
+and one budget-related reversal, but not every distance or corrected-ranking
+prediction. Very noisy or nearly identical maps can also make the correction
+clip or become undefined. Figure~\ref{fig:eri-main-snr} summarizes the
+intuition.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/eri_snr_illustration.pdf}
+  \caption{\textbf{Why SNR matters.} High- and low-SNR conceptual traces;
+  these are not measured benchmark data.}
+  \label{fig:eri-main-snr}
+\end{figure}
+
+\paragraph{Where do the five ERI axes fit?}
+The broader framework asks whether attribution changes under five different
+transformations: \textbf{ERI-S}, small input perturbations (e.g., pixels of
+an X-ray); \textbf{ERI-R}, redundant or duplicated measurements;
+\textbf{ERI-T}, successive temporal observations; \textbf{ERI-D}, specified
+corruptions such as brightness or blur; and \textbf{ERI-M}, successive model
+checkpoints. ERI-S is our primary application. The complementary axes and
+their successes and failures are evaluated in the appendix. In particular,
+ERI-D's relation to independently assessed model evidence depends on the
+chosen occlusion reference, so stability must not be equated with
+faithfulness.
+
+\paragraph{A published-benchmark check and takeaway.}
+To test practical significance, our ongoing OpenXAI partial reproduction
+asks whether a published HELOC stability ranking changes with SmoothGrad's
+sample budget or random-number convention. This test does not yet establish
+a reversal, and its RIS/RRS/ROS targets are distinct from the population
+normalized-distance target above. In summary, \emph{we do not propose a new
+way to generate explanations, nor do we prove that an explanation is
+correct.} Rather, we demonstrate that stochastic explanation noise can
+distort stability evaluation, estimate population-level change more
+carefully, and explain when averaging is sufficient, when correction can
+help, and when neither estimate is dependable.

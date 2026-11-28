@@ -1,0 +1,451 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2024/06/29 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype-pdftex.def)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/caption/subcaption.sty
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption.sty
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/multirow/multirow.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/placeins/placeins.sty)
+(./algorithm.sty
+Document Style `algorithm' - floating environment
+(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty)) (./algorithmic.sty
+Document Style `algorithmic' - environment
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/cleveref/cleveref.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(./tables/numbers.tex) (./tables/numbers_sn.tex) (./tables/numbers_iv2.tex)
+(./tables/numbers_rw.tex) (./tables/numbers_rep.tex) (./tables/numbers_ho.tex)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(./main.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/grfext/grfext.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(./main.out) (./main.out)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/en
+c/dvips/cm-super/cm-super-t1.enc}]
+[2{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
+[3]
+[4]
+[5]
+[6]
+[7]
+[8]
+[9]
+[10 <./figures/fig_intro.pdf>]
+[11 <./figures/eri_xray_main.pdf>]
+[12 <./figures/fig_sweep.pdf> <./figures/fig_imagenet.pdf>]
+[13 <./figures/fig_twolab.pdf>] (./sec_temporal_v3.tex
+[14]
+[15]
+[16] (./tables/stochastic_v3.tex)
+[17 <./figures_v3/shadow.pdf>]
+[18 <./figures_v3/interval.pdf>]
+[19]
+[20 <./figures_v3/stochastic.pdf>]
+[21]
+[22 <./figures_v3/window_followup.pdf>]) (./sec_temporal_v6.tex
+[23]
+[24 <./figures_v3/dr.pdf>]
+[25]
+[26 <./figures_v6/self_noise.pdf>]
+[27 <./figures_v6/model_update.pdf>]) (./sec_v7.tex
+[28]
+[29]
+[30]
+[31]
+[32 <./figures_v7/blackbox.pdf> <./figures_v7/admissibility.pdf>]
+[33 <./figures_v7/adaptive.pdf>]
+[34]
+[35 <./figures_v7/reference_sensitivity.pdf>]
+[36 <./figures_v7/checkpoint_clipping.pdf>]
+[37]
+[38 <./figures_v7/redundancy_stress.pdf>]
+[39])
+[40 <./figures_v7/sequential_detection.pdf>] (./main.bbl
+[41]
+[42]
+[43]
+[44])
+[45] (./ERI_main_paper_full.tex
+[46 <./figures/eri_xray_illustration.pdf>]
+[47]
+Underfull \hbox (badness 1168) in paragraph at lines 157--157
+[]|\T1/cmr/m/n/10 (+20) Compare suc-ces-sive sen-sor win-
+) (./app_framework.tex
+[48 <./figures/eri_self_noise_decomposition.pdf>]
+[49 <./figures/eri_budget_reversal.pdf>]
+[50 <./figures/eri_snr_illustration.pdf>]
+Overfull \hbox (87.65321pt too wide) in paragraph at lines 23--24
+[]\T1/cmr/bx/n/10.95 (-20) CSP 2 (redundancy-group con-sis-tency)\T1/cmr/m/n/10
+.95 (-20) : an ex-plainer is redundancy-consistent if $\OML/cmm/m/it/10.95 d\OT
+1/cmr/m/n/10.95 (-20) (\OML/cmm/m/it/10.95 P[]G\OT1/cmr/m/n/10.95 (-20) (\OML/c
+mm/m/it/10.95 C[]x\OT1/cmr/m/n/10.95 (-20) )\OML/cmm/m/it/10.95 ; P[]G\OT1/cmr/
+m/n/10.95 (-20) (\OML/cmm/m/it/10.95 C[]x\OT1/cmr/m/n/10.95 (-20) )) \OMS/cmsy/
+m/n/10.95 !
+
+[51]
+[52]) (./app_fiveaxis.tex
+[53]
+Overfull \hbox (1.94572pt too wide) in paragraph at lines 15--15
+[]|\T1/cmr/m/n/10 (-20) Coverage| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 15--15
+[]|\T1/cmr/m/n/10 (+20) 0.75--
+
+Underfull \hbox (badness 10000) in paragraph at lines 15--15
+[]|\T1/cmr/m/n/10 (+20) 0.62--
+
+Underfull \hbox (badness 10000) in paragraph at lines 15--15
+[]|\T1/cmr/m/n/10 (+20) 0.75--
+
+Underfull \hbox (badness 10000) in paragraph at lines 15--15
+[]|\T1/cmr/m/n/10 (+20) 0.43--
+
+Underfull \hbox (badness 10000) in paragraph at lines 15--15
+[]|\T1/cmr/m/n/10 (+20) 0.80--
+
+[54]
+[55]
+[56]
+[57]
+[58]
+Underfull \hbox (badness 10000) in paragraph at lines 132--132
+[]|\T1/cmr/m/n/10 (+20) independent model
+
+Underfull \hbox (badness 10000) in paragraph at lines 132--132
+[]|\T1/cmr/m/n/10 (+20) model-defined ev-i-
+
+Underfull \hbox (badness 10000) in paragraph at lines 132--132
+[]|\T1/cmr/m/n/10 (+20) validated in
+
+Underfull \hbox (badness 10000) in paragraph at lines 132--132
+[]|\T1/cmr/m/n/10 (+20) ERI-
+
+Underfull \hbox (badness 10000) in paragraph at lines 132--132
+[]|\T1/cmr/m/n/10 (+20) group-ablation re-
+
+Underfull \hbox (badness 10000) in paragraph at lines 132--132
+[]|\T1/cmr/m/n/10 (+20) evidence switch vs
+
+Underfull \hbox (badness 10000) in paragraph at lines 132--132
+[]|\T1/cmr/m/n/10 (+20) group-ablation re-
+
+Underfull \hbox (badness 10000) in paragraph at lines 132--132
+[]|\T1/cmr/m/n/10 (+20) validated for
+
+Underfull \hbox (badness 10000) in paragraph at lines 132--132
+[]|\T1/cmr/m/n/10 (+20) ERI-
+
+Underfull \hbox (badness 1917) in paragraph at lines 132--132
+[]|\T1/cmr/m/n/10 (+20) correction does not
+
+Underfull \hbox (badness 10000) in paragraph at lines 132--132
+[]|\T1/cmr/m/n/10 (+20) partially val-i-
+
+Underfull \hbox (badness 10000) in paragraph at lines 132--132
+\T1/cmr/m/n/10 (+20) cor-rup-tions);
+
+Underfull \hbox (badness 10000) in paragraph at lines 132--132
+[]|\T1/cmr/m/n/10 (+20) ERI-
+
+Underfull \hbox (badness 1418) in paragraph at lines 132--132
+[]|\T1/cmr/m/n/10 (+20) function-preserving vs
+
+Underfull \hbox (badness 10000) in paragraph at lines 132--132
+[]|\T1/cmr/m/n/10 (+20) group-ablation re-
+
+Underfull \hbox (badness 5893) in paragraph at lines 132--132
+[]|\T1/cmr/m/n/10 (+20) self-noise sep-a-rated;
+) (./appendix.tex
+[59]
+[60] (./tables/sim_estimators.tex)
+[61]
+[62] (./tables/imagenet_models.tex) (./tables/planted_auc.tex)
+(./tables/reference_check.tex)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+(./tables/estimator_failures.tex)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+(./tables/threshold_sensitivity.tex)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+(./tables/matched_excluded.tex)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+(./tables/selfnoise_sweep.tex)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+(./tables/imagenet_sigma.tex)
+Overfull \hbox (16.29121pt too wide) in paragraph at lines 3--302
+ [][] 
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+(./tables/planted_auc_s003.tex)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+(./tables/intervention2_heldout.tex)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+(./tables/intervention2_auc.tex)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+(./tables/relstab.tex)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+(./tables/ckptsel.tex)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+[63] (./tables/realistic.tex)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+(./tables/evidence_imagenet.tex)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+[64 <./figures/fig_realistic.pdf>] (./tables/rep_primary.tex)
+(./tables/rep_seeds.tex) (./tables/rep_coverage.tex)
+(./tables/rep_estimation.tex) (./tables/heldout_budgets.tex)
+[65 <./figures/fig_seeds.pdf> <./figures/fig_lowsnr.pdf>]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+(./tables/intervention.tex)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+(./tables/cifar_maxsens.tex)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+(./tables/ranking_agreement.tex)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+(./tables/self_noise.tex)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+(./tables/synthetic_support.tex)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+(./tables/main_profile.tex)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+[66 <./figures/fig_review.pdf>]
+[67 <./figures/cifar_scale_selfnoise.pdf> <./figures/ckptsel_curves.pdf>]
+[68]
+[69]
+[70]
+[71]
+[72]
+[73]
+[74]
+[75]
+[76]
+[77] (./tables/full_cifar10.tex) (./tables/full_har.tex)
+(./tables/full_eegeyestate.tex)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+(./tables/full_synthetic.tex)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+[78]
+[79]
+[80]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+[81]
+Overfull \hbox (35.169pt too wide) in paragraph at lines 767--778
+ [] 
+
+[82]
+[83]
+[84]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\new@ifnextchar' on input line 826.
+
+
+[85] (./tables/matched_ablation.tex)
+[86] (./tables/intervention2_main.tex)
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+[87]
+[88]
+[89 <./figures/fig_planted.pdf>]
+Overfull \hbox (1.82155pt too wide) in paragraph at lines 962--967
+\T1/cmr/bx/n/10.95 (-20) Exact tar-get. \T1/cmr/m/n/10.95 (-20) For a fixed cla
+ss logit of a one-hidden-layer ReLU net-work $\OML/cmm/m/it/10.95 f[]\OT1/cmr/m
+/n/10.95 (-20) (\OML/cmm/m/it/10.95 x\OT1/cmr/m/n/10.95 (-20) ) = [][] \OML/cmm
+/m/it/10.95 v[] []\OT1/cmr/m/n/10.95 (-20) (\OML/cmm/m/it/10.95 w[]x \OT1/cmr/m
+/n/10.95 (-20) +
+
+[90]
+[91]
+[92]) (./app_stream_journal.tex
+[93]
+[94])
+[95]
+[96 <./figures/fig_replication.pdf>] (./main.aux)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
+(see the transcript file for additional information)</usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/ty
+pe1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
+blic/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
+cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi
+9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><
+/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/sha
+re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texli
+ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf
+-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/ty
+pe1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/ams
+fonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/s
+ymbols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/sy
+mbols/msbm10.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx0900.pfb></u
+sr/share/texmf/fonts/type1/public/cm-super/sfbx1000.pfb></usr/share/texmf/fonts
+/type1/public/cm-super/sfbx1095.pfb></usr/share/texmf/fonts/type1/public/cm-sup
+er/sfbx1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1440.pfb></us
+r/share/texmf/fonts/type1/public/cm-super/sfrm0600.pfb></usr/share/texmf/fonts/
+type1/public/cm-super/sfrm0700.pfb></usr/share/texmf/fonts/type1/public/cm-supe
+r/sfrm0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0900.pfb></usr
+/share/texmf/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf/fonts/t
+ype1/public/cm-super/sfrm1095.pfb></usr/share/texmf/fonts/type1/public/cm-super
+/sfrm1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1728.pfb></usr/
+share/texmf/fonts/type1/public/cm-super/sfti1000.pfb></usr/share/texmf/fonts/ty
+pe1/public/cm-super/sfti1095.pfb></usr/share/texmf/fonts/type1/public/cm-super/
+sftt0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt1095.pfb>
+Output written on main.pdf (96 pages, 2175063 bytes).
+Transcript written on main.log.
