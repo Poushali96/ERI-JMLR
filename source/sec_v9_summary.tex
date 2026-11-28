@@ -1,0 +1,62 @@
+\section{Additional statistical guarantees and temporal identification}
+\label{sec:temporal-v3}
+The comprehensive companion manuscript contains the full proofs and
+experiments supporting these additional results. The following summaries
+distinguish identification, estimation and monitoring guarantees.
+
+\paragraph{Temporal identification.}
+For unit historical and current explanation directions $a,b$, let $c$
+be the historical model's direction evaluated at the current input.
+The observed change decomposes as $b-a=(c-a)+(b-c)$, but the two terms
+are not separately identified from endpoints alone. With an unrestricted
+unit $c$ in dimension at least two, the model-change norm $\|b-c\|$
+can take any value in $[0,2]$. If a unit reference $r$ is within angle
+$\varepsilon$ of $c$, let $\theta=\angle(b,r)$. The sharp interval is
+\[
+\left[2\sin\frac{\max(0,\theta-\varepsilon)}2,\;
+2\sin\frac{\min(\pi,\theta+\varepsilon)}2\right].
+\]
+This follows from angular triangle inequalities and attainment on a
+great circle. For a non-unit approximation $r'$, reverse triangle
+inequality bounds the error in the estimated norm by $\|r'-c\|$.
+These are identification bounds, not calibrated predictive intervals.
+Retrospective network replay and cross-sectional studies show that
+reference-only intervals can under-cover under shift.
+
+\paragraph{Finite-sample component bounds.}
+At a fixed comparison, suppose independent quadruples contain calls
+of norm at most $B$. For $r$ quadruples, set
+$e=B^2\sqrt{2\log(6/\alpha)/r}$. Hoeffding's inequality and a union
+bound give errors at most $e$ for each of the three inner-product
+components with probability at least $1-\alpha$.
+If both population squared norms are at least $m_0>e$, the error in
+the untruncated cosine is at most $2\eta/(1-\eta)$, where
+$\eta=e/m_0$. The clipped chord error is at most
+$\min(2,2\sqrt{\eta/(1-\eta)})$.
+This follows by bounding the estimated denominator between
+$(1-\eta)$ and $(1+\eta)$ times the population denominator,
+then using the square-root inequality. The certificate is fixed-pair,
+not simultaneous across arbitrary inputs or adaptive stopping rules.
+The variance-adaptive version uses two-sided empirical Bernstein
+bounds and an optional constraint from the population Gram identity.
+In 7,200 controlled trials, the conservative Gram-Bernstein interval
+covered every reference and was reportable in 804 trials (11.17\%),
+versus 281 (3.90\%) for the original Hoeffding construction.
+These observations are synthetic, not a universal reportability guarantee.
+
+\paragraph{Sequential monitoring.}
+For independent replicate differences $D_1,D_2$ with common
+conditional mean $\delta$, their cross-product $Q=D_1^\top D_2$
+has expectation $\|\delta\|^2$. With individual call norms bounded
+by $B$, $Q\in[-4B^2,4B^2]$. For predictable $\lambda_t\ge0$ and
+conditional null $\mathbb E[Q_t\mid\mathcal F_{t-1}]\le\tau_t$,
+the product of factors
+$\exp\{\lambda_t(Q_t-\tau_t)-8\lambda_t^2B^4\}$
+is a nonnegative supermartingale, yielding the anytime crossing
+bound $\alpha$ at $1/\alpha$. Under the stronger identical
+endpoint-distribution null, sign factors
+$1+\gamma_t\operatorname{sign}(Q_t)$ with predictable
+$0\le\gamma_t<1$ have conditional mean one.
+Equal endpoint means alone do not justify this latter test.
+The constructed monitoring study in the next section illustrates
+the distinction between validity and detection power.
