@@ -24,11 +24,15 @@ jobs:
       - name: Clean environment and tutorials
         run: |
           python -m venv /tmp/eri-clean
-          /tmp/eri-clean/bin/python -m pip install /tmp/eri-dist/*.whl 'numpy==1.26.4' 'matplotlib==3.9.2' 'nbconvert==7.16.6' 'ipykernel==6.29.5'
+          /tmp/eri-clean/bin/python -m pip install /tmp/eri-dist/*.whl 'numpy==1.26.4' 'matplotlib==3.9.2' 'nbconvert==7.16.6' 'ipykernel==6.29.5' 'lime==0.2.0.1' 'scipy==1.13.1' 'scikit-learn==1.5.2' 'pandas==2.2.3'
           /tmp/eri-clean/bin/python -m ipykernel install --sys-prefix --name python3
           /tmp/eri-clean/bin/python -m unittest discover -s software/tests -v
           MPLBACKEND=Agg /tmp/eri-clean/bin/python -m unittest discover -s software/integration -p 'test_visualization.py' -v
           /tmp/eri-clean/bin/python software/tutorials/five_axes.py
+          /tmp/eri-clean/bin/python software/tutorials/real_model_lime.py --out /tmp/eri-dist/real-model-report
+          test -s /tmp/eri-dist/real-model-report/report.json
+          test -s /tmp/eri-dist/real-model-report/report.csv
+          test -s /tmp/eri-dist/real-model-report/report.html
           mkdir -p /tmp/eri-dist/tutorials
           /tmp/eri-clean/bin/jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=120 --output-dir=/tmp/eri-dist/tutorials software/tutorials/five_axes.ipynb
       - name: Assemble software-only candidate
