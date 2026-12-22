@@ -1,31 +1,8 @@
-# Local data, raw inputs, credentials and private checkpoints
-/evidence/nordicdat.csv
-/evidence/eri_next/dedup.csv
-/data/
-/private/
-/checkpoints/
-*.zip
-.env
-.env.*
-*.pem
-*.key
-# Python and virtual environments
 __pycache__/
-*.py[cod]
-.venv/
-venv/
-.pytest_cache/
-.coverage
-*.egg-info/
-/build/
-/dist/
-# LaTeX transient files (keep source/main.bbl and PDF figures)
-*.aux
-*.out
-*.toc
-*.fls
-*.fdb_latexmk
-*.synctex.gz
-/source/main.log
-/source/main.blg
+*.pyc
 .DS_Store
+*.aux
+*.log
+*.out
+*.blg
+*.egg-info/

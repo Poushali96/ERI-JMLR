@@ -1,8 +1,16 @@
-# Data provenance and redistribution
+# Data sources
 
-- **NordicDat:** supplied by the author as `nordicdat.csv`. Original dataset record: https://zenodo.org/records/10964584 (previous project provenance). Exact locally supplied file is recorded by SHA-256 in `NETWORK_INPUT_SHA256SUMS.txt`. The file may contain location-related measurements and is deliberately absent from the Git archive.
-- **CICV5G:** author-supplied `CICV5G-main.zip`; original project link: https://github.com/zxr805/CICV5G (previous project provenance). The exact deduplicated intermediate `evidence/eri_next/dedup.csv` used by later experiments is recorded in the same checksum manifest and supplied separately. Earlier preparation and deduplication evidence is retained in the previous CICV5G archives. This intermediate is not claimed to be a public dataset release.
-- **Digits / WDBC:** loaded with `sklearn.datasets.load_digits` and `load_breast_cancer`; no raw tabular datasets bundled separately for the v7/v8 pilots. Dataset/model seeds, evaluation rows and result tables are in their corresponding evidence directories.
-- **Historical image and network experiments:** original provenance, configurations and saved data are preserved in the manuscript and earlier archives. The historical artifacts have not all been rebuilt in a clean environment during this v8 packaging pass.
+Raw data sets are not stored in this repository.
 
-Restore the two exact network inputs from the separately provided local ZIP into this repository's root, preserving paths, only if permitted for your use. Run `python scripts/verify_checksums.py NETWORK_INPUT_SHA256SUMS.txt`. Do not stage those files. Check the original licenses and any third-party attribution obligations before redistributing raw data, derived records, manuscript figures or dependency files. URLs above identify prior project provenance; current license terms were not independently verified during packaging.
+| Data | Used in | Source |
+|---|---|---|
+| CIFAR-10 | Main paper | Downloaded by the scripts |
+| ImageNetV2, matched frequency | Main paper | Recht et al. (2019) |
+| MNIST | Main paper (Quantus benchmark) | Downloaded through torchvision |
+| Digits, Breast Cancer (WDBC), Wine | Main paper | Included in scikit-learn |
+| UCI HAR, UCI EEG Eye State | Main paper, Online Appendix | UCI Machine Learning Repository |
+| Mauna Loa carbon dioxide, US macroeconomic series | Online Appendix | Included in Statsmodels |
+| NordicDat | Online Appendix | https://zenodo.org/records/10964584 |
+| CICV5G | Online Appendix | https://github.com/zxr805/CICV5G |
+
+NordicDat and CICV5G were collected by others and are not redistributed. `NETWORK_INPUT_SHA256SUMS.txt` identifies the exact input files. To rerun the network studies, place the files at the paths listed there and run `python scripts/verify_checksums.py NETWORK_INPUT_SHA256SUMS.txt`. Follow the terms of each source.

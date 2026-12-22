@@ -1,0 +1,21 @@
+# ERI-R trained-model validation plan (fixed 2026-11-26 before running)
+- **Hypothesis:** in a trained model, the group projection P_R suppresses the attribution change caused by a shift of credit *within* a redundant pair, but not a shift of credit to another group.
+- **Data:** x ∈ R^10, u ~ N(0, 1).
+  - Redundant pair: x0 = u0, x1 = u0 (an exact copy).
+  - Independent predictive feature: x2 = u2.
+  - Nuisance: x3..x9.
+  - y = 1[u0 + u2 > 0].
+- **Model:** MLP 10-64-64-2, trained 30 epochs with *feature dropout*: each of x0, x1 and x2 is independently set to 0 with probability 0.3 per row. The model therefore learns to use either copy and x2, and to fall back when inputs are missing. 5 seeds.
+- **Reference:** C₁x, both copies intact (exact redundancy).
+- **Within-group condition:** C_W x sets x1 = 0 (one copy removed). The group still carries u0 through x0, so credit should move from x1 to x0, with the group total roughly unchanged.
+- **Cross-group condition:** C_X x sets x0 = x1 = 0 (the whole group removed). Credit must move to x2.
+- **Matched input change:** the input-change norms differ (|u0| vs √2·|u0|), so results are also reported within strata of the input change.
+- **Independent outcome:** group reliance = drop in the target logit when the group {x0, x1} is set to 0, versus when x2 is set to 0 (model only). This verifies that group reliance is preserved in W and moves to x2 in X.
+- **Population:** prediction-compatible inputs (same class); coverage is reported.
+- **Explainers:** Saliency, IG, Grad×Input, Random, Constant.
+- **Primary outcome:** the ratio r = Δ_proj / Δ_unproj (over matched inputs) for W and for X, per explainer, with an input bootstrap within seed averaged over seeds.
+- **Success:**
+  - r(W) < r(X) with the CI of the difference excluding 0 for all three gradient explainers;
+  - and Δ_proj(X) > Δ_proj(W) with the CI excluding 0.
+  - Holm over 6 tests.
+- **Cases where projection hides information:** cases where a within-group change also changes the group total (non-additive models) are reported as such.

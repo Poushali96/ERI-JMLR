@@ -1,27 +1,50 @@
-# ERI research reference core (v0.7)
+# ERI-Bench: five-axis reliability evaluation for feature attributions
 
-This is a local, tested prototype, **not** a public release, Quantus plugin, full explainer library, or deployment certification package. It preserves the frozen ERI distance, zero-map convention, joint-admissible score, group-sum alignment, and four-call quadratic components. It also includes conditional interval and sequential evidence helpers. It does not infer correct redundancy groups, generate perturbations, align arbitrary checkpoints, or infer ground-truth reliability.
+ERI-Bench evaluates conditional feature-attribution consistency along five axes, separates operational self-noise from expected-map change, and reports estimator failures. It is not a faithfulness metric or deployment certificate.
 
-Run tests without installing anything:
-
+## Installation
+From the repository root, using Python 3.11:
+```sh
+python -m pip install -e software
+python -m unittest discover -s software/tests -v
 ```
-cd software
-python -m unittest discover -s tests -v
-```
+Optional adapters: install LIME 0.2.0.1, SHAP 0.46.0, Captum 0.7.0 and CPU PyTorch 2.5.1 in a compatible NumPy 1.26.4 environment. For plotting install Matplotlib 3.9.2. See CI for the full pinned environment. The Captum adapter supports CPU eval-mode models; stochastic adapters must be used serially.
 
-Minimal example:
-
+## Matched-call example
 ```python
 import numpy as np
-from eri_reliability import admissibility, directional_distance, eri_index
-p = np.array([[.8,.2],[.7,.3]])
-q = np.array([[.78,.22],[.2,.8]])
-g = np.array([[1.,2.],[3.,1.]])
-h = np.array([[1.,2.2],[1.,3.]])
-mask = admissibility(p,q).accepted
-print(eri_index(directional_distance(g,h),mask))
+from eri_bench.benchmark import benchmark_pairs
+from eri_bench.reporting import to_csv, to_html
+
+class Demo:
+    def explain(self, x, *, target, seed):
+        return x + np.random.default_rng(seed).normal(0, .05, x.shape), 0
+
+x = np.array([[1., 2.], [3., 1.]])
+p = np.array([[.8, .2], [.7, .3]])
+r = benchmark_pairs(Demo(), Demo(), x, x+.01, p, p, p.argmax(1),
+                    protocol="S: synthetic perturbation", replicates=8, seed=42)
+print(r.to_json())
+print(to_csv(r))
+with open("report.html", "w") as f:
+    f.write(to_html(r))
+from eri_bench.visualization import plot_report
+plot_report(r).savefig("report.png")
 ```
+This is an illustrative synthetic example, with supplied rather than model-derived probabilities. In research use actual model outputs and explicitly declared endpoint pairs, attribution targets and feature alignment. All estimators reuse the same calls. Forward-row counts exclude probability evaluation and do not measure FLOPs.
 
-Each axis supplies its own comparisons and alignment: S uses declared local perturbations; R uses the exact-redundancy reference and group-aligned maps; T uses same-subject chronological observations; D uses declared corruption/shift; M holds input fixed across checkpoints. Different alignment or target definitions are not interchangeable. The reference core does not silently substitute a pooled score for a per-input-weighted target.
+## Five axes
+Use the typed wrappers in eri_bench.axes with precomputed maps shaped (pairs, replicates, features) and probability arrays shaped (pairs, classes). Temporal instead accepts ordered observations.
+- S: stability(original, perturbed, p, q, epsilon=..., input_distances=..., estimator=...).
+- R: redundancy(exact_reference, mixed, p, q, groups=..., alpha_mix=..., estimator=...). Declare a valid signed group-sum partition.
+- D: distribution(original, shifted, p, q, shift=..., estimator=...).
+- M: model_evolution(before, after, p, q, input_ids_before=..., input_ids_after=..., estimator=...). Same input IDs and aligned features.
+- T: temporal(maps, probabilities, subjects=..., times=..., estimator=...). Consecutive supplied observations within subject; caller must ensure no omitted windows.
 
-The uncertainty helpers are conditional on independence and known valid bounds. The exact-law sign factor requires symmetric replicate-difference products under the null; equal mean attribution by itself is insufficient. The fixed-stage interval needs independent quadruples at one fixed comparison and one fixed explainer budget. Never replace missing/undefined distances with zero or infer a calibrated probability from an evidence process.
+The generic benchmark runner does not enforce these axis-specific constraints. Fixed-input sequential monitoring is distinct from consecutive ERI-T.
+
+## Interpretation
+Report operational self-noise, coverage, defined rates, clipping, and uncertainty alongside scores. Undefined estimates are not zero; an aggregate is absent when an admissible estimate is undefined. Only the full-correction quadratic components are unbiased, not the nonlinear distance. Choose shrinkage independently of evaluation outcomes. Optional certificates require independent calls and externally justified aligned-map norm bounds; they are marginal fixed-pair intervals, not aggregate or simultaneous guarantees.
+
+## License
+MIT, see `LICENSE` in the repository root. The package accompanies the paper *Explanation Reliability Index*; see the main `README.md`.

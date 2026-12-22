@@ -1,0 +1,118 @@
+{
+ "brightness_IG": {
+  "gray": -0.164,
+  "gray_ci": [
+   -0.229,
+   -0.096
+  ],
+  "meanfill": 0.244,
+  "meanfill_ci": [
+   0.175,
+   0.31
+  ],
+  "diff": 0.408,
+  "diff_ci": [
+   0.312,
+   0.497
+  ],
+  "n": 807
+ },
+ "brightness_Saliency": {
+  "gray": -0.19,
+  "gray_ci": [
+   -0.256,
+   -0.121
+  ],
+  "meanfill": 0.244,
+  "meanfill_ci": [
+   0.174,
+   0.309
+  ],
+  "diff": 0.434,
+  "diff_ci": [
+   0.337,
+   0.523
+  ],
+  "n": 807
+ },
+ "brightness_GradxInput": {
+  "gray": -0.199,
+  "gray_ci": [
+   -0.26,
+   -0.135
+  ],
+  "meanfill": 0.223,
+  "meanfill_ci": [
+   0.157,
+   0.289
+  ],
+  "diff": 0.422,
+  "diff_ci": [
+   0.331,
+   0.51
+  ],
+  "n": 807
+ },
+ "brightness_placebo": [
+  0.121,
+  -0.192
+ ],
+ "gaussian_IG": {
+  "gray": 0.285,
+  "gray_ci": [
+   0.206,
+   0.358
+  ],
+  "meanfill": 0.319,
+  "meanfill_ci": [
+   0.243,
+   0.391
+  ],
+  "diff": 0.034,
+  "diff_ci": [
+   -0.067,
+   0.138
+  ],
+  "n": 616
+ },
+ "gaussian_Saliency": {
+  "gray": 0.313,
+  "gray_ci": [
+   0.236,
+   0.386
+  ],
+  "meanfill": 0.333,
+  "meanfill_ci": [
+   0.259,
+   0.405
+  ],
+  "diff": 0.02,
+  "diff_ci": [
+   -0.08,
+   0.128
+  ],
+  "n": 616
+ },
+ "gaussian_GradxInput": {
+  "gray": 0.296,
+  "gray_ci": [
+   0.216,
+   0.369
+  ],
+  "meanfill": 0.315,
+  "meanfill_ci": [
+   0.233,
+   0.384
+  ],
+  "diff": 0.019,
+  "diff_ci": [
+   -0.088,
+   0.121
+  ],
+  "n": 616
+ },
+ "gaussian_placebo": [
+  0.094,
+  0.071
+ ]
+}

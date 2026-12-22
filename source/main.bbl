@@ -5,24 +5,12 @@
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
-\bibitem[Adams and MacKay(2007)]{adams2007bocd}
-Ryan~P. Adams and David~J.~C. MacKay.
-\newblock Bayesian online changepoint detection.
-\newblock arXiv:0710.3742, 2007.
-
 \bibitem[Adebayo et~al.(2018)Adebayo, Gilmer, Muelly, Goodfellow, Hardt, and
   Kim]{adebayo2018sanity}
 Julius Adebayo, Justin Gilmer, Michael Muelly, Ian Goodfellow, Moritz Hardt,
   and Been Kim.
 \newblock Sanity checks for saliency maps.
 \newblock In \emph{Advances in Neural Information Processing Systems}, 2018.
-
-\bibitem[Adebayo et~al.(2022)Adebayo, Muelly, Abelson, and
-  Kim]{adebayo2022post}
-Julius Adebayo, Michael Muelly, Harold Abelson, and Been Kim.
-\newblock Post hoc explanations may be ineffective for detecting unknown
-  spurious correlation.
-\newblock In \emph{International Conference on Learning Representations}, 2022.
 
 \bibitem[Agarwal et~al.(2022{\natexlab{a}})Agarwal, Johnson, Pawelczyk,
   Krishna, Saxena, Zitnik, and Lakkaraju]{agarwal2022rethinking}
@@ -39,28 +27,11 @@ Chirag Agarwal, Satyapriya Krishna, Eshika Saxena, Martin Pawelczyk, Nari
 \newblock In \emph{Advances in Neural Information Processing Systems, Datasets
   and Benchmarks Track}, 2022{\natexlab{b}}.
 
-\bibitem[Agarwal et~al.(2024)Agarwal, Ley, Krishna, Saxena, Pawelczyk, Johnson,
-  Puri, Zitnik, and Lakkaraju]{agarwal2024openxaiv5}
-Chirag Agarwal, Dan Ley, Satyapriya Krishna, Eshika Saxena, Martin Pawelczyk,
-  Nari Johnson, Isha Puri, Marinka Zitnik, and Himabindu Lakkaraju.
-\newblock {OpenXAI}: Towards a transparent evaluation of post hoc model
-  explanations, 2024.
-\newblock Revision v5, 13 March 2024.
-
 \bibitem[Alvarez-Melis and Jaakkola(2018)]{alvarezmelis2018robustness}
 David Alvarez-Melis and Tommi~S. Jaakkola.
 \newblock On the robustness of interpretability methods.
 \newblock In \emph{ICML Workshop on Human Interpretability in Machine
   Learning}, 2018.
-
-\bibitem[Anguita et~al.(2013)Anguita, Ghio, Oneto, Parra, and
-  Reyes-Ortiz]{anguita2013uci}
-Davide Anguita, Alessandro Ghio, Luca Oneto, Xavier Parra, and Jorge~L.
-  Reyes-Ortiz.
-\newblock A public domain dataset for human activity recognition using
-  smartphones.
-\newblock In \emph{European Symposium on Artificial Neural Networks,
-  Computational Intelligence and Machine Learning ({ESANN})}, 2013.
 
 \bibitem[Bansal et~al.(2020)Bansal, Agarwal, and Nguyen]{bansal2020sam}
 Naman Bansal, Chirag Agarwal, and Anh Nguyen.
@@ -97,12 +68,20 @@ Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn,
 \newblock In \emph{International Conference on Learning Representations}, 2021.
 
 \bibitem[Elangovan and Ting(2026)]{elangovan2026position}
-Kabilan Elangovan and Daniel Ting.
+Kabilan Elangovan and Daniel Shu~Wei Ting.
 \newblock Position: Explanation stability is a property of the model--method
   pair, not the model.
-\newblock In \emph{International Conference on Machine Learning (Position Paper
-  Track)}, 2026.
-\newblock arXiv:2607.16652.
+\newblock In \emph{Proceedings of the 43rd International Conference on Machine
+  Learning}, volume 306, pages 170126--170142, 2026.
+
+\bibitem[Gan et~al.(2022)Gan, Mao, Zhang, Ji, Pu, Han, Yin, and
+  Wang]{gan2022metfa}
+Yuyou Gan, Yuhao Mao, Xuhong Zhang, Shouling Ji, Yuwen Pu, Meng Han, Jianwei
+  Yin, and Ting Wang.
+\newblock Is your explanation stable? a robustness evaluation framework for
+  feature attribution, 2022.
+\newblock URL \url{https://arxiv.org/abs/2209.01782}.
+\newblock arXiv:2209.01782.
 
 \bibitem[Ghorbani et~al.(2019)Ghorbani, Abid, and
   Zou]{ghorbani2019interpretation}
@@ -110,6 +89,15 @@ Amirata Ghorbani, Abubakar Abid, and James Zou.
 \newblock Interpretation of neural networks is fragile.
 \newblock In \emph{Proceedings of the AAAI Conference on Artificial
   Intelligence}, 2019.
+
+\bibitem[Green et~al.(2025)Green, Hobbs, Avila, Rodriguez, Spirling, and
+  Stewart]{green2025distance}
+Breanna Green, William Hobbs, Sofia Avila, Pedro~L. Rodriguez, Arthur Spirling,
+  and Brandon~M. Stewart.
+\newblock Measuring distances in high dimensional spaces: Why average group
+  vector comparisons exhibit bias, and what to do about it.
+\newblock \emph{Political Analysis}, 33\penalty0 (3):\penalty0 266--273, 2025.
+\newblock \doi{10.1017/pan.2024.22}.
 
 \bibitem[Hasnain et~al.(2026)Hasnain, Gul, Ahmed, Ghani, and
   Ghani]{hasnain2026cross}
@@ -135,23 +123,11 @@ Anna Hedstr{\"o}m, Leander Weber, Daniel Krakowczyk, Dilyara Bareeva, Franz
 \newblock \emph{Journal of Machine Learning Research}, 24\penalty0
   (34):\penalty0 1--11, 2023.
 
-\bibitem[Hendrycks and Dietterich(2019)]{hendrycks2019benchmarking}
-Dan Hendrycks and Thomas Dietterich.
-\newblock Benchmarking neural network robustness to common corruptions and
-  perturbations.
-\newblock In \emph{International Conference on Learning Representations}, 2019.
-
 \bibitem[Hooker et~al.(2019)Hooker, Erhan, Kindermans, and
   Kim]{hooker2019benchmark}
 Sara Hooker, Dumitru Erhan, Pieter-Jan Kindermans, and Been Kim.
 \newblock A benchmark for interpretability methods in deep neural networks.
 \newblock In \emph{Advances in Neural Information Processing Systems}, 2019.
-
-\bibitem[Howard et~al.(2020)Howard, Ramdas, McAuliffe, and Sekhon]{howard2020uniform}
-Steven~R. Howard, Aaditya Ramdas, Jon McAuliffe, and Jasjeet Sekhon.
-\newblock Time-uniform Chernoff bounds via nonnegative supermartingales.
-\newblock \emph{Probability Surveys}, 17:257--317, 2020.
-\newblock \doi{10.1214/18-PS321}.
 
 \bibitem[Huang et~al.(2017)Huang, Liu, van~der Maaten, and
   Weinberger]{huang2017densenet}
@@ -159,6 +135,22 @@ Gao Huang, Zhuang Liu, Laurens van~der Maaten, and Kilian~Q. Weinberger.
 \newblock Densely connected convolutional networks.
 \newblock In \emph{Proceedings of the IEEE Conference on Computer Vision and
   Pattern Recognition}, 2017.
+
+\bibitem[Hwang et~al.(2026)Hwang, Lee, Rosenblatt, Whang, and
+  Stoyanovich]{hwang2026multiplicity}
+Hyunseung Hwang, Seungeun Lee, Lucas Rosenblatt, Steven~Euijong Whang, and
+  Julia Stoyanovich.
+\newblock Explanation multiplicity in {SHAP}: Characterization and assessment,
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2601.12654}.
+\newblock arXiv:2601.12654.
+
+\bibitem[Jullum et~al.(2021)Jullum, Redelmeier, and Aas]{jullum2021group}
+Martin Jullum, Annabelle Redelmeier, and Kjersti Aas.
+\newblock groupshapley: Efficient prediction explanation with shapley values
+  for feature groups, 2021.
+\newblock URL \url{https://arxiv.org/abs/2106.12228}.
+\newblock arXiv:2106.12228.
 
 \bibitem[Khan et~al.(2024)Khan, Hill, Masoomi, Bone, and Dy]{khan2024analyzing}
 Zulqarnain~Q. Khan, Davin Hill, Aria Masoomi, Joshua~T. Bone, and Jennifer Dy.
@@ -184,6 +176,11 @@ Narine Kokhlikyan, Vivek Miglani, Miguel Martin, Edward Wang, Bilal Alsallakh,
 \newblock Captum: A unified and generic model interpretability library for
   {PyTorch}.
 \newblock \emph{arXiv preprint arXiv:2009.07896}, 2020.
+
+\bibitem[Krizhevsky(2009)]{krizhevsky2009cifar}
+Alex Krizhevsky.
+\newblock Learning multiple layers of features from tiny images.
+\newblock Technical report, University of Toronto, 2009.
 
 \bibitem[Liu et~al.(2021)Liu, Lin, Cao, Hu, Wei, Zhang, Lin, and
   Guo]{liu2021swin}
@@ -212,28 +209,47 @@ Ryuta Matsuno.
 \newblock Backward compatibility in attributive explanation and enhanced model
   training method.
 \newblock In \emph{European Conference on Artificial Intelligence ({ECAI})},
-  2024.
+  volume 392, pages 1011--1018, 2024.
+\newblock \doi{10.3233/FAIA240591}.
 
-\bibitem[Mougan et~al.(2025)Mougan, Broelemann, Kasneci, Tiropanis, and Staab]{mougan2025shift}
-Carlos Mougan, Klaus Broelemann, Gjergji Kasneci, Thanassis Tiropanis, and Steffen Staab.
-\newblock Explanation Shift: How Did the Distribution Shift Impact the Model?
+\bibitem[Mougan et~al.(2025)Mougan, Broelemann, Kasneci, Tiropanis, and
+  Staab]{mougan2025shift}
+Carlos Mougan, Klaus Broelemann, Gjergji Kasneci, Thanassis Tiropanis, and
+  Steffen Staab.
+\newblock Explanation shift: How did the distribution shift impact the model?
 \newblock \emph{Transactions on Machine Learning Research}, 2025.
+\newblock URL
+  \url{https://mlanthology.org/tmlr/2025/mougan2025tmlr-explanation/}.
 
-\bibitem[Muschalik et~al.(2022)Muschalik, Fumagalli, Hammer, and H{\"u}llermeier]{muschalik2022change}
-Maximilian Muschalik, Fabian Fumagalli, Barbara Hammer, and Eyke H{\"u}llermeier.
-\newblock Agnostic Explanation of Model Change based on Feature Importance.
-\newblock \emph{KI -- K{\"u}nstliche Intelligenz}, 36:211--224, 2022.
+\bibitem[Muschalik et~al.(2022)Muschalik, Fumagalli, Hammer, and
+  H{\"u}llermeier]{muschalik2022change}
+Maximilian Muschalik, Fabian Fumagalli, Barbara Hammer, and Eyke
+  H{\"u}llermeier.
+\newblock Agnostic explanation of model change based on feature importance.
+\newblock \emph{KI -- K{\"u}nstliche Intelligenz}, 36:\penalty0 211--224, 2022.
 \newblock \doi{10.1007/s13218-022-00766-6}.
+
 \bibitem[Recht et~al.(2019)Recht, Roelofs, Schmidt, and
   Shankar]{recht2019imagenet}
 Benjamin Recht, Rebecca Roelofs, Ludwig Schmidt, and Vaishaal Shankar.
 \newblock Do {ImageNet} classifiers generalize to {ImageNet}?
 \newblock In \emph{International Conference on Machine Learning}, 2019.
 
-\bibitem[R{\"o}sler(2013)]{roesler2013eeg}
-Oliver R{\"o}sler.
-\newblock {EEG} eye state.
-\newblock UCI Machine Learning Repository, 2013.
+\bibitem[Ribeiro et~al.(2016)Ribeiro, Singh, and Guestrin]{ribeiro2016v7}
+Marco~Tulio Ribeiro, Sameer Singh, and Carlos Guestrin.
+\newblock ``why should i trust you?'': Explaining the predictions of any
+  classifier.
+\newblock In \emph{Proceedings of the 22nd ACM SIGKDD International Conference
+  on Knowledge Discovery and Data Mining}, 2016.
+\newblock \doi{10.1145/2939672.2939778}.
+
+\bibitem[Sengupta et~al.(2026)Sengupta, Maharjan, Eliassen, Pandey, and
+  Zhang]{sengupta2026reliable}
+Poushali Sengupta, Sabita Maharjan, Frank Eliassen, Shashi~Raj Pandey, and Yan
+  Zhang.
+\newblock Reliable explanations or random noise? {A} reliability metric for
+  {XAI}.
+\newblock \emph{arXiv preprint arXiv:2602.05082}, 2026.
 
 \bibitem[Shrikumar et~al.(2016)Shrikumar, Greenside, Shcherbina, and
   Kundaje]{shrikumar2016gradinput}
@@ -307,43 +323,18 @@ Chih-Kuan Yeh, Cheng-Yu Hsieh, Arun~Sai Suggala, David~I. Inouye, and Pradeep
 \newblock On the (in)fidelity and sensitivity of explanations.
 \newblock In \emph{Advances in Neural Information Processing Systems}, 2019.
 
-\bibitem[Zhou et~al.(2022)Zhou, Booth, Ribeiro, and Shah]{zhou2022feature}
-Yilun Zhou, Serena Booth, Marco~Tulio Ribeiro, and Julie Shah.
-\newblock Do feature attribution methods correctly attribute features?
-\newblock In \emph{Proceedings of the AAAI Conference on Artificial
-  Intelligence}, 2022.
+\bibitem[Zhao et~al.(2022)Zhao, Chrysostomou, Bontcheva, and
+  Aletras]{zhao2022temporal}
+Zhixue Zhao, George Chrysostomou, Kalina Bontcheva, and Nikolaos Aletras.
+\newblock On the impact of temporal concept drift on model explanations.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  EMNLP 2022}, pages 4039--4054, 2022.
+\newblock URL \url{https://aclanthology.org/2022.findings-emnlp.298/}.
 
 \bibitem[Zhou et~al.(2021)Zhou, Hooker, and Wang]{zhou2021slime}
 Zhengze Zhou, Giles Hooker, and Fei Wang.
 \newblock {S-LIME}: Stabilized-{LIME} for model explanation.
 \newblock In \emph{Proceedings of the 27th ACM SIGKDD Conference on Knowledge
   Discovery and Data Mining}, 2021.
-
-
-
-\bibitem[Hoeffding(1948)]{hoeffding1948v7}
-Wassily Hoeffding.
-\newblock A class of statistics with asymptotically normal distribution.
-\newblock \emph{The Annals of Mathematical Statistics}, 19(3):293--325, 1948.
-
-\bibitem[Hoeffding(1963)]{hoeffding1963v7}
-Wassily Hoeffding.
-\newblock Probability inequalities for sums of bounded random variables.
-\newblock \emph{Journal of the American Statistical Association}, 58(301):13--30, 1963.
-
-\bibitem[Ribeiro et~al.(2016)Ribeiro, Singh, and Guestrin]{ribeiro2016v7}
-Marco Tulio Ribeiro, Sameer Singh, and Carlos Guestrin.
-\newblock ``Why should I trust you?'': Explaining the predictions of any classifier.
-\newblock In \emph{Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, 2016.
-
-\bibitem[Petsiuk et~al.(2018)Petsiuk, Das, and Saenko]{petsiuk2018v7}
-Vitali Petsiuk, Abir Das, and Kate Saenko.
-\newblock {RISE}: Randomized input sampling for explanation of black-box models.
-\newblock In \emph{British Machine Vision Conference}, 2018.
-
-\bibitem[Howard et~al.(2021)Howard, Ramdas, McAuliffe, and Sekhon]{howard2021v7}
-Steven R. Howard, Aaditya Ramdas, Jon McAuliffe, and Jasjeet Sekhon.
-\newblock Time-uniform, nonparametric, nonasymptotic confidence sequences.
-\newblock \emph{The Annals of Statistics}, 49(2):1055--1080, 2021.
 
 \end{thebibliography}

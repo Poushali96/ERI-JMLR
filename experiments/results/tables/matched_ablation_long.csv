@@ -1,0 +1,865 @@
+model,seed,sigma,dist,filt,agg,rho,same_top,top,pair_cov,img_cov
+convnext_tiny,1,0.01,raw,all,mean,0.09999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.01,raw,all,max,0.09999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.01,relative,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.01,relative,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.01,ERI direction,all,mean,0.8999999999999998,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.01,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.01,raw,same class,mean,0.09999999999999999,True,SmoothGrad,0.948,0.9733333333333334
+convnext_tiny,1,0.01,raw,same class,max,0.09999999999999999,True,SmoothGrad,0.948,0.9733333333333334
+convnext_tiny,1,0.01,relative,same class,mean,0.9999999999999999,True,SmoothGrad,0.948,0.9733333333333334
+convnext_tiny,1,0.01,relative,same class,max,0.9999999999999999,True,SmoothGrad,0.948,0.9733333333333334
+convnext_tiny,1,0.01,ERI direction,same class,mean,0.8999999999999998,True,SmoothGrad,0.948,0.9733333333333334
+convnext_tiny,1,0.01,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.948,0.9733333333333334
+convnext_tiny,1,0.01,raw,admissible,mean,0.09999999999999999,True,SmoothGrad,0.892,0.9133333333333333
+convnext_tiny,1,0.01,raw,admissible,max,0.09999999999999999,True,SmoothGrad,0.892,0.9133333333333333
+convnext_tiny,1,0.01,relative,admissible,mean,0.9999999999999999,True,SmoothGrad,0.892,0.9133333333333333
+convnext_tiny,1,0.01,relative,admissible,max,0.9999999999999999,True,SmoothGrad,0.892,0.9133333333333333
+convnext_tiny,1,0.01,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.892,0.9133333333333333
+convnext_tiny,1,0.01,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.892,0.9133333333333333
+convnext_tiny,1,0.03,raw,all,mean,0.09999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.03,raw,all,max,0.09999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.03,relative,all,mean,0.7,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.03,relative,all,max,0.7,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.03,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.03,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.03,raw,same class,mean,0.09999999999999999,True,SmoothGrad,0.8546666666666667,0.9133333333333333
+convnext_tiny,1,0.03,raw,same class,max,0.09999999999999999,True,SmoothGrad,0.8546666666666667,0.9133333333333333
+convnext_tiny,1,0.03,relative,same class,mean,0.7,True,SmoothGrad,0.8546666666666667,0.9133333333333333
+convnext_tiny,1,0.03,relative,same class,max,0.7,True,SmoothGrad,0.8546666666666667,0.9133333333333333
+convnext_tiny,1,0.03,ERI direction,same class,mean,0.8999999999999998,True,SmoothGrad,0.8546666666666667,0.9133333333333333
+convnext_tiny,1,0.03,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.8546666666666667,0.9133333333333333
+convnext_tiny,1,0.03,raw,admissible,mean,0.09999999999999999,True,SmoothGrad,0.6746666666666666,0.7533333333333333
+convnext_tiny,1,0.03,raw,admissible,max,0.09999999999999999,True,SmoothGrad,0.6746666666666666,0.7533333333333333
+convnext_tiny,1,0.03,relative,admissible,mean,0.7,True,SmoothGrad,0.6746666666666666,0.7533333333333333
+convnext_tiny,1,0.03,relative,admissible,max,0.7,True,SmoothGrad,0.6746666666666666,0.7533333333333333
+convnext_tiny,1,0.03,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.6746666666666666,0.7533333333333333
+convnext_tiny,1,0.03,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.6746666666666666,0.7533333333333333
+convnext_tiny,1,0.05,raw,all,mean,0.09999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.05,raw,all,max,0.09999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.05,relative,all,mean,0.7,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.05,relative,all,max,0.7,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.05,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.05,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.05,raw,same class,mean,0.09999999999999999,True,SmoothGrad,0.8106666666666666,0.8733333333333333
+convnext_tiny,1,0.05,raw,same class,max,0.09999999999999999,True,SmoothGrad,0.8106666666666666,0.8733333333333333
+convnext_tiny,1,0.05,relative,same class,mean,0.7,True,SmoothGrad,0.8106666666666666,0.8733333333333333
+convnext_tiny,1,0.05,relative,same class,max,0.7,True,SmoothGrad,0.8106666666666666,0.8733333333333333
+convnext_tiny,1,0.05,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.8106666666666666,0.8733333333333333
+convnext_tiny,1,0.05,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.8106666666666666,0.8733333333333333
+convnext_tiny,1,0.05,raw,admissible,mean,0.09999999999999999,True,SmoothGrad,0.532,0.62
+convnext_tiny,1,0.05,raw,admissible,max,0.09999999999999999,True,SmoothGrad,0.532,0.62
+convnext_tiny,1,0.05,relative,admissible,mean,0.7,True,SmoothGrad,0.532,0.62
+convnext_tiny,1,0.05,relative,admissible,max,0.7,True,SmoothGrad,0.532,0.62
+convnext_tiny,1,0.05,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.532,0.62
+convnext_tiny,1,0.05,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.532,0.62
+convnext_tiny,1,0.1,raw,all,mean,0.09999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.1,raw,all,max,0.09999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.1,relative,all,mean,0.39999999999999997,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.1,relative,all,max,0.7,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.1,ERI direction,all,mean,0.7,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.1,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,1,0.1,raw,same class,mean,0.09999999999999999,True,SmoothGrad,0.6613333333333333,0.7533333333333333
+convnext_tiny,1,0.1,raw,same class,max,0.09999999999999999,True,SmoothGrad,0.6613333333333333,0.7533333333333333
+convnext_tiny,1,0.1,relative,same class,mean,0.39999999999999997,True,SmoothGrad,0.6613333333333333,0.7533333333333333
+convnext_tiny,1,0.1,relative,same class,max,0.7,True,SmoothGrad,0.6613333333333333,0.7533333333333333
+convnext_tiny,1,0.1,ERI direction,same class,mean,0.7,True,SmoothGrad,0.6613333333333333,0.7533333333333333
+convnext_tiny,1,0.1,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.6613333333333333,0.7533333333333333
+convnext_tiny,1,0.1,raw,admissible,mean,0.09999999999999999,True,SmoothGrad,0.31866666666666665,0.38
+convnext_tiny,1,0.1,raw,admissible,max,0.09999999999999999,True,SmoothGrad,0.31866666666666665,0.38
+convnext_tiny,1,0.1,relative,admissible,mean,0.39999999999999997,True,SmoothGrad,0.31866666666666665,0.38
+convnext_tiny,1,0.1,relative,admissible,max,0.7,True,SmoothGrad,0.31866666666666665,0.38
+convnext_tiny,1,0.1,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.31866666666666665,0.38
+convnext_tiny,1,0.1,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.31866666666666665,0.38
+convnext_tiny,2,0.01,raw,all,mean,0.09999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.01,raw,all,max,0.09999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.01,relative,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.01,relative,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.01,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.01,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.01,raw,same class,mean,0.09999999999999999,True,SmoothGrad,0.9373333333333334,0.9733333333333334
+convnext_tiny,2,0.01,raw,same class,max,0.09999999999999999,True,SmoothGrad,0.9373333333333334,0.9733333333333334
+convnext_tiny,2,0.01,relative,same class,mean,0.9999999999999999,True,SmoothGrad,0.9373333333333334,0.9733333333333334
+convnext_tiny,2,0.01,relative,same class,max,0.9999999999999999,True,SmoothGrad,0.9373333333333334,0.9733333333333334
+convnext_tiny,2,0.01,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.9373333333333334,0.9733333333333334
+convnext_tiny,2,0.01,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.9373333333333334,0.9733333333333334
+convnext_tiny,2,0.01,raw,admissible,mean,0.09999999999999999,True,SmoothGrad,0.8266666666666667,0.9
+convnext_tiny,2,0.01,raw,admissible,max,0.09999999999999999,True,SmoothGrad,0.8266666666666667,0.9
+convnext_tiny,2,0.01,relative,admissible,mean,0.9999999999999999,True,SmoothGrad,0.8266666666666667,0.9
+convnext_tiny,2,0.01,relative,admissible,max,0.9999999999999999,True,SmoothGrad,0.8266666666666667,0.9
+convnext_tiny,2,0.01,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.8266666666666667,0.9
+convnext_tiny,2,0.01,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.8266666666666667,0.9
+convnext_tiny,2,0.03,raw,all,mean,0.09999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.03,raw,all,max,0.09999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.03,relative,all,mean,0.7,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.03,relative,all,max,0.7,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.03,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.03,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.03,raw,same class,mean,0.09999999999999999,True,SmoothGrad,0.8346666666666667,0.9133333333333333
+convnext_tiny,2,0.03,raw,same class,max,0.09999999999999999,True,SmoothGrad,0.8346666666666667,0.9133333333333333
+convnext_tiny,2,0.03,relative,same class,mean,0.7,True,SmoothGrad,0.8346666666666667,0.9133333333333333
+convnext_tiny,2,0.03,relative,same class,max,0.7,True,SmoothGrad,0.8346666666666667,0.9133333333333333
+convnext_tiny,2,0.03,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.8346666666666667,0.9133333333333333
+convnext_tiny,2,0.03,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.8346666666666667,0.9133333333333333
+convnext_tiny,2,0.03,raw,admissible,mean,0.09999999999999999,True,SmoothGrad,0.584,0.6933333333333334
+convnext_tiny,2,0.03,raw,admissible,max,0.09999999999999999,True,SmoothGrad,0.584,0.6933333333333334
+convnext_tiny,2,0.03,relative,admissible,mean,0.7,True,SmoothGrad,0.584,0.6933333333333334
+convnext_tiny,2,0.03,relative,admissible,max,0.7,True,SmoothGrad,0.584,0.6933333333333334
+convnext_tiny,2,0.03,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.584,0.6933333333333334
+convnext_tiny,2,0.03,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.584,0.6933333333333334
+convnext_tiny,2,0.05,raw,all,mean,0.09999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.05,raw,all,max,0.09999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.05,relative,all,mean,0.7,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.05,relative,all,max,0.7,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.05,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.05,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.05,raw,same class,mean,0.09999999999999999,True,SmoothGrad,0.7653333333333333,0.8066666666666666
+convnext_tiny,2,0.05,raw,same class,max,0.09999999999999999,True,SmoothGrad,0.7653333333333333,0.8066666666666666
+convnext_tiny,2,0.05,relative,same class,mean,0.7,True,SmoothGrad,0.7653333333333333,0.8066666666666666
+convnext_tiny,2,0.05,relative,same class,max,0.7,True,SmoothGrad,0.7653333333333333,0.8066666666666666
+convnext_tiny,2,0.05,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.7653333333333333,0.8066666666666666
+convnext_tiny,2,0.05,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.7653333333333333,0.8066666666666666
+convnext_tiny,2,0.05,raw,admissible,mean,0.09999999999999999,True,SmoothGrad,0.5053333333333333,0.5666666666666667
+convnext_tiny,2,0.05,raw,admissible,max,0.09999999999999999,True,SmoothGrad,0.5053333333333333,0.5666666666666667
+convnext_tiny,2,0.05,relative,admissible,mean,0.7,True,SmoothGrad,0.5053333333333333,0.5666666666666667
+convnext_tiny,2,0.05,relative,admissible,max,0.7,True,SmoothGrad,0.5053333333333333,0.5666666666666667
+convnext_tiny,2,0.05,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.5053333333333333,0.5666666666666667
+convnext_tiny,2,0.05,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.5053333333333333,0.5666666666666667
+convnext_tiny,2,0.1,raw,all,mean,0.09999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.1,raw,all,max,0.09999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.1,relative,all,mean,0.39999999999999997,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.1,relative,all,max,0.7,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.1,ERI direction,all,mean,0.7,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.1,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,2,0.1,raw,same class,mean,0.09999999999999999,True,SmoothGrad,0.66,0.74
+convnext_tiny,2,0.1,raw,same class,max,0.09999999999999999,True,SmoothGrad,0.66,0.74
+convnext_tiny,2,0.1,relative,same class,mean,0.39999999999999997,True,SmoothGrad,0.66,0.74
+convnext_tiny,2,0.1,relative,same class,max,0.39999999999999997,True,SmoothGrad,0.66,0.74
+convnext_tiny,2,0.1,ERI direction,same class,mean,0.7,True,SmoothGrad,0.66,0.74
+convnext_tiny,2,0.1,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.66,0.74
+convnext_tiny,2,0.1,raw,admissible,mean,0.09999999999999999,True,SmoothGrad,0.31866666666666665,0.3933333333333333
+convnext_tiny,2,0.1,raw,admissible,max,0.09999999999999999,True,SmoothGrad,0.31866666666666665,0.3933333333333333
+convnext_tiny,2,0.1,relative,admissible,mean,0.39999999999999997,True,SmoothGrad,0.31866666666666665,0.3933333333333333
+convnext_tiny,2,0.1,relative,admissible,max,0.7,True,SmoothGrad,0.31866666666666665,0.3933333333333333
+convnext_tiny,2,0.1,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.31866666666666665,0.3933333333333333
+convnext_tiny,2,0.1,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.31866666666666665,0.3933333333333333
+convnext_tiny,3,0.01,raw,all,mean,0.3,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.01,raw,all,max,0.3,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.01,relative,all,mean,0.8999999999999998,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.01,relative,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.01,ERI direction,all,mean,0.8999999999999998,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.01,ERI direction,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.01,raw,same class,mean,0.3,True,SmoothGrad,0.9386666666666666,0.9733333333333334
+convnext_tiny,3,0.01,raw,same class,max,0.3,True,SmoothGrad,0.9386666666666666,0.9733333333333334
+convnext_tiny,3,0.01,relative,same class,mean,0.8999999999999998,True,SmoothGrad,0.9386666666666666,0.9733333333333334
+convnext_tiny,3,0.01,relative,same class,max,0.8999999999999998,True,SmoothGrad,0.9386666666666666,0.9733333333333334
+convnext_tiny,3,0.01,ERI direction,same class,mean,0.8999999999999998,True,SmoothGrad,0.9386666666666666,0.9733333333333334
+convnext_tiny,3,0.01,ERI direction,same class,max,0.8999999999999998,True,SmoothGrad,0.9386666666666666,0.9733333333333334
+convnext_tiny,3,0.01,raw,admissible,mean,0.3,True,SmoothGrad,0.8333333333333334,0.9066666666666666
+convnext_tiny,3,0.01,raw,admissible,max,0.3,True,SmoothGrad,0.8333333333333334,0.9066666666666666
+convnext_tiny,3,0.01,relative,admissible,mean,0.9999999999999999,True,SmoothGrad,0.8333333333333334,0.9066666666666666
+convnext_tiny,3,0.01,relative,admissible,max,0.8999999999999998,True,SmoothGrad,0.8333333333333334,0.9066666666666666
+convnext_tiny,3,0.01,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.8333333333333334,0.9066666666666666
+convnext_tiny,3,0.01,ERI direction,admissible,max,0.8999999999999998,True,SmoothGrad,0.8333333333333334,0.9066666666666666
+convnext_tiny,3,0.03,raw,all,mean,0.3,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.03,raw,all,max,0.3,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.03,relative,all,mean,0.6,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.03,relative,all,max,0.6,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.03,ERI direction,all,mean,0.8999999999999998,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.03,ERI direction,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.03,raw,same class,mean,0.3,True,SmoothGrad,0.8253333333333334,0.86
+convnext_tiny,3,0.03,raw,same class,max,0.3,True,SmoothGrad,0.8253333333333334,0.86
+convnext_tiny,3,0.03,relative,same class,mean,0.6,True,SmoothGrad,0.8253333333333334,0.86
+convnext_tiny,3,0.03,relative,same class,max,0.6,True,SmoothGrad,0.8253333333333334,0.86
+convnext_tiny,3,0.03,ERI direction,same class,mean,0.8999999999999998,True,SmoothGrad,0.8253333333333334,0.86
+convnext_tiny,3,0.03,ERI direction,same class,max,0.8999999999999998,True,SmoothGrad,0.8253333333333334,0.86
+convnext_tiny,3,0.03,raw,admissible,mean,0.3,True,SmoothGrad,0.6053333333333333,0.64
+convnext_tiny,3,0.03,raw,admissible,max,0.3,True,SmoothGrad,0.6053333333333333,0.64
+convnext_tiny,3,0.03,relative,admissible,mean,0.6,True,SmoothGrad,0.6053333333333333,0.64
+convnext_tiny,3,0.03,relative,admissible,max,0.6,True,SmoothGrad,0.6053333333333333,0.64
+convnext_tiny,3,0.03,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.6053333333333333,0.64
+convnext_tiny,3,0.03,ERI direction,admissible,max,0.8999999999999998,True,SmoothGrad,0.6053333333333333,0.64
+convnext_tiny,3,0.05,raw,all,mean,0.09999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.05,raw,all,max,0.09999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.05,relative,all,mean,0.7,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.05,relative,all,max,0.7,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.05,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.05,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.05,raw,same class,mean,0.09999999999999999,True,SmoothGrad,0.7693333333333333,0.82
+convnext_tiny,3,0.05,raw,same class,max,0.09999999999999999,True,SmoothGrad,0.7693333333333333,0.82
+convnext_tiny,3,0.05,relative,same class,mean,0.7,True,SmoothGrad,0.7693333333333333,0.82
+convnext_tiny,3,0.05,relative,same class,max,0.7,True,SmoothGrad,0.7693333333333333,0.82
+convnext_tiny,3,0.05,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.7693333333333333,0.82
+convnext_tiny,3,0.05,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.7693333333333333,0.82
+convnext_tiny,3,0.05,raw,admissible,mean,0.09999999999999999,True,SmoothGrad,0.5146666666666667,0.6
+convnext_tiny,3,0.05,raw,admissible,max,0.09999999999999999,True,SmoothGrad,0.5146666666666667,0.6
+convnext_tiny,3,0.05,relative,admissible,mean,0.7,True,SmoothGrad,0.5146666666666667,0.6
+convnext_tiny,3,0.05,relative,admissible,max,0.7,True,SmoothGrad,0.5146666666666667,0.6
+convnext_tiny,3,0.05,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.5146666666666667,0.6
+convnext_tiny,3,0.05,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.5146666666666667,0.6
+convnext_tiny,3,0.1,raw,all,mean,0.49999999999999994,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.1,raw,all,max,0.49999999999999994,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.1,relative,all,mean,0.09999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.1,relative,all,max,0.19999999999999998,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.1,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.1,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+convnext_tiny,3,0.1,raw,same class,mean,0.49999999999999994,True,SmoothGrad,0.6813333333333333,0.76
+convnext_tiny,3,0.1,raw,same class,max,0.49999999999999994,True,SmoothGrad,0.6813333333333333,0.76
+convnext_tiny,3,0.1,relative,same class,mean,0.09999999999999999,True,SmoothGrad,0.6813333333333333,0.76
+convnext_tiny,3,0.1,relative,same class,max,0.19999999999999998,True,SmoothGrad,0.6813333333333333,0.76
+convnext_tiny,3,0.1,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.6813333333333333,0.76
+convnext_tiny,3,0.1,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.6813333333333333,0.76
+convnext_tiny,3,0.1,raw,admissible,mean,0.49999999999999994,True,SmoothGrad,0.30533333333333335,0.36666666666666664
+convnext_tiny,3,0.1,raw,admissible,max,0.49999999999999994,True,SmoothGrad,0.30533333333333335,0.36666666666666664
+convnext_tiny,3,0.1,relative,admissible,mean,0.09999999999999999,True,SmoothGrad,0.30533333333333335,0.36666666666666664
+convnext_tiny,3,0.1,relative,admissible,max,0.19999999999999998,True,SmoothGrad,0.30533333333333335,0.36666666666666664
+convnext_tiny,3,0.1,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.30533333333333335,0.36666666666666664
+convnext_tiny,3,0.1,ERI direction,admissible,max,0.7,True,SmoothGrad,0.30533333333333335,0.36666666666666664
+densenet121,1,0.01,raw,all,mean,-0.09999999999999999,False,GradientSHAP,1.0,1.0
+densenet121,1,0.01,raw,all,max,0.19999999999999998,False,SmoothGrad,1.0,1.0
+densenet121,1,0.01,relative,all,mean,0.9999999999999999,True,IG,1.0,1.0
+densenet121,1,0.01,relative,all,max,0.9999999999999999,True,IG,1.0,1.0
+densenet121,1,0.01,ERI direction,all,mean,0.9999999999999999,True,IG,1.0,1.0
+densenet121,1,0.01,ERI direction,all,max,0.9999999999999999,True,IG,1.0,1.0
+densenet121,1,0.01,raw,same class,mean,-0.09999999999999999,False,GradientSHAP,0.9466666666666667,0.9866666666666667
+densenet121,1,0.01,raw,same class,max,-0.09999999999999999,False,GradientSHAP,0.9466666666666667,0.9866666666666667
+densenet121,1,0.01,relative,same class,mean,0.9999999999999999,True,IG,0.9466666666666667,0.9866666666666667
+densenet121,1,0.01,relative,same class,max,0.9999999999999999,True,IG,0.9466666666666667,0.9866666666666667
+densenet121,1,0.01,ERI direction,same class,mean,0.9999999999999999,True,IG,0.9466666666666667,0.9866666666666667
+densenet121,1,0.01,ERI direction,same class,max,0.9999999999999999,True,IG,0.9466666666666667,0.9866666666666667
+densenet121,1,0.01,raw,admissible,mean,-0.3,False,GradientSHAP,0.8773333333333333,0.9333333333333333
+densenet121,1,0.01,raw,admissible,max,0.19999999999999998,False,SmoothGrad,0.8773333333333333,0.9333333333333333
+densenet121,1,0.01,relative,admissible,mean,0.9999999999999999,True,IG,0.8773333333333333,0.9333333333333333
+densenet121,1,0.01,relative,admissible,max,0.9999999999999999,True,IG,0.8773333333333333,0.9333333333333333
+densenet121,1,0.01,ERI direction,admissible,mean,0.9999999999999999,True,IG,0.8773333333333333,0.9333333333333333
+densenet121,1,0.01,ERI direction,admissible,max,0.9999999999999999,True,IG,0.8773333333333333,0.9333333333333333
+densenet121,1,0.03,raw,all,mean,-0.09999999999999999,False,GradientSHAP,1.0,1.0
+densenet121,1,0.03,raw,all,max,-0.09999999999999999,False,GradientSHAP,1.0,1.0
+densenet121,1,0.03,relative,all,mean,0.8999999999999998,True,SmoothGrad,1.0,1.0
+densenet121,1,0.03,relative,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+densenet121,1,0.03,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+densenet121,1,0.03,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+densenet121,1,0.03,raw,same class,mean,-0.09999999999999999,False,GradientSHAP,0.8053333333333333,0.9
+densenet121,1,0.03,raw,same class,max,-0.09999999999999999,False,GradientSHAP,0.8053333333333333,0.9
+densenet121,1,0.03,relative,same class,mean,0.8999999999999998,True,SmoothGrad,0.8053333333333333,0.9
+densenet121,1,0.03,relative,same class,max,0.8999999999999998,True,SmoothGrad,0.8053333333333333,0.9
+densenet121,1,0.03,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.8053333333333333,0.9
+densenet121,1,0.03,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.8053333333333333,0.9
+densenet121,1,0.03,raw,admissible,mean,-0.09999999999999999,False,GradientSHAP,0.5266666666666666,0.6466666666666666
+densenet121,1,0.03,raw,admissible,max,-0.09999999999999999,False,GradientSHAP,0.5266666666666666,0.6466666666666666
+densenet121,1,0.03,relative,admissible,mean,0.8999999999999998,True,SmoothGrad,0.5266666666666666,0.6466666666666666
+densenet121,1,0.03,relative,admissible,max,0.8999999999999998,True,SmoothGrad,0.5266666666666666,0.6466666666666666
+densenet121,1,0.03,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.5266666666666666,0.6466666666666666
+densenet121,1,0.03,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.5266666666666666,0.6466666666666666
+densenet121,1,0.05,raw,all,mean,0.3,False,GradientSHAP,1.0,1.0
+densenet121,1,0.05,raw,all,max,0.3,False,GradientSHAP,1.0,1.0
+densenet121,1,0.05,relative,all,mean,0.7,True,SmoothGrad,1.0,1.0
+densenet121,1,0.05,relative,all,max,0.7,True,SmoothGrad,1.0,1.0
+densenet121,1,0.05,ERI direction,all,mean,0.8999999999999998,True,SmoothGrad,1.0,1.0
+densenet121,1,0.05,ERI direction,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+densenet121,1,0.05,raw,same class,mean,0.3,False,GradientSHAP,0.708,0.8066666666666666
+densenet121,1,0.05,raw,same class,max,0.3,False,GradientSHAP,0.708,0.8066666666666666
+densenet121,1,0.05,relative,same class,mean,0.7,True,SmoothGrad,0.708,0.8066666666666666
+densenet121,1,0.05,relative,same class,max,0.7,True,SmoothGrad,0.708,0.8066666666666666
+densenet121,1,0.05,ERI direction,same class,mean,0.8999999999999998,True,SmoothGrad,0.708,0.8066666666666666
+densenet121,1,0.05,ERI direction,same class,max,0.8999999999999998,True,SmoothGrad,0.708,0.8066666666666666
+densenet121,1,0.05,raw,admissible,mean,0.3,False,GradientSHAP,0.39866666666666667,0.49333333333333335
+densenet121,1,0.05,raw,admissible,max,0.3,False,GradientSHAP,0.39866666666666667,0.49333333333333335
+densenet121,1,0.05,relative,admissible,mean,0.7,True,SmoothGrad,0.39866666666666667,0.49333333333333335
+densenet121,1,0.05,relative,admissible,max,0.7,True,SmoothGrad,0.39866666666666667,0.49333333333333335
+densenet121,1,0.05,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.39866666666666667,0.49333333333333335
+densenet121,1,0.05,ERI direction,admissible,max,0.8999999999999998,True,SmoothGrad,0.39866666666666667,0.49333333333333335
+densenet121,1,0.1,raw,all,mean,0.49999999999999994,False,GradientSHAP,1.0,1.0
+densenet121,1,0.1,raw,all,max,0.49999999999999994,False,GradientSHAP,1.0,1.0
+densenet121,1,0.1,relative,all,mean,-0.6,False,Saliency,1.0,1.0
+densenet121,1,0.1,relative,all,max,-0.6,False,Saliency,1.0,1.0
+densenet121,1,0.1,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+densenet121,1,0.1,ERI direction,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+densenet121,1,0.1,raw,same class,mean,0.49999999999999994,False,GradientSHAP,0.5546666666666666,0.6733333333333333
+densenet121,1,0.1,raw,same class,max,0.49999999999999994,False,GradientSHAP,0.5546666666666666,0.6733333333333333
+densenet121,1,0.1,relative,same class,mean,-0.6,False,Saliency,0.5546666666666666,0.6733333333333333
+densenet121,1,0.1,relative,same class,max,-0.6,False,Saliency,0.5546666666666666,0.6733333333333333
+densenet121,1,0.1,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.5546666666666666,0.6733333333333333
+densenet121,1,0.1,ERI direction,same class,max,0.8999999999999998,True,SmoothGrad,0.5546666666666666,0.6733333333333333
+densenet121,1,0.1,raw,admissible,mean,0.49999999999999994,False,GradientSHAP,0.252,0.30666666666666664
+densenet121,1,0.1,raw,admissible,max,0.49999999999999994,False,GradientSHAP,0.252,0.30666666666666664
+densenet121,1,0.1,relative,admissible,mean,-0.6,False,Saliency,0.252,0.30666666666666664
+densenet121,1,0.1,relative,admissible,max,-0.6,False,Saliency,0.252,0.30666666666666664
+densenet121,1,0.1,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.252,0.30666666666666664
+densenet121,1,0.1,ERI direction,admissible,max,0.8999999999999998,True,SmoothGrad,0.252,0.30666666666666664
+densenet121,2,0.01,raw,all,mean,-0.3,False,GradientSHAP,1.0,1.0
+densenet121,2,0.01,raw,all,max,-0.3,False,GradientSHAP,1.0,1.0
+densenet121,2,0.01,relative,all,mean,0.9999999999999999,True,IG,1.0,1.0
+densenet121,2,0.01,relative,all,max,0.8999999999999998,True,IG,1.0,1.0
+densenet121,2,0.01,ERI direction,all,mean,0.9999999999999999,True,IG,1.0,1.0
+densenet121,2,0.01,ERI direction,all,max,0.9999999999999999,True,IG,1.0,1.0
+densenet121,2,0.01,raw,same class,mean,-0.3,False,GradientSHAP,0.9426666666666667,0.96
+densenet121,2,0.01,raw,same class,max,-0.3,False,GradientSHAP,0.9426666666666667,0.96
+densenet121,2,0.01,relative,same class,mean,0.9999999999999999,True,IG,0.9426666666666667,0.96
+densenet121,2,0.01,relative,same class,max,0.9999999999999999,True,IG,0.9426666666666667,0.96
+densenet121,2,0.01,ERI direction,same class,mean,0.9999999999999999,True,IG,0.9426666666666667,0.96
+densenet121,2,0.01,ERI direction,same class,max,0.9999999999999999,True,IG,0.9426666666666667,0.96
+densenet121,2,0.01,raw,admissible,mean,-0.3,False,GradientSHAP,0.896,0.9533333333333334
+densenet121,2,0.01,raw,admissible,max,-0.3,False,GradientSHAP,0.896,0.9533333333333334
+densenet121,2,0.01,relative,admissible,mean,0.9999999999999999,True,IG,0.896,0.9533333333333334
+densenet121,2,0.01,relative,admissible,max,0.9999999999999999,True,IG,0.896,0.9533333333333334
+densenet121,2,0.01,ERI direction,admissible,mean,0.9999999999999999,True,IG,0.896,0.9533333333333334
+densenet121,2,0.01,ERI direction,admissible,max,0.9999999999999999,True,IG,0.896,0.9533333333333334
+densenet121,2,0.03,raw,all,mean,-0.09999999999999999,False,GradientSHAP,1.0,1.0
+densenet121,2,0.03,raw,all,max,-0.09999999999999999,False,GradientSHAP,1.0,1.0
+densenet121,2,0.03,relative,all,mean,0.8999999999999998,True,SmoothGrad,1.0,1.0
+densenet121,2,0.03,relative,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+densenet121,2,0.03,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+densenet121,2,0.03,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+densenet121,2,0.03,raw,same class,mean,-0.09999999999999999,False,GradientSHAP,0.832,0.9133333333333333
+densenet121,2,0.03,raw,same class,max,-0.09999999999999999,False,GradientSHAP,0.832,0.9133333333333333
+densenet121,2,0.03,relative,same class,mean,0.8999999999999998,True,SmoothGrad,0.832,0.9133333333333333
+densenet121,2,0.03,relative,same class,max,0.8999999999999998,True,SmoothGrad,0.832,0.9133333333333333
+densenet121,2,0.03,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.832,0.9133333333333333
+densenet121,2,0.03,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.832,0.9133333333333333
+densenet121,2,0.03,raw,admissible,mean,-0.09999999999999999,False,GradientSHAP,0.5306666666666666,0.66
+densenet121,2,0.03,raw,admissible,max,-0.09999999999999999,False,GradientSHAP,0.5306666666666666,0.66
+densenet121,2,0.03,relative,admissible,mean,0.8999999999999998,True,SmoothGrad,0.5306666666666666,0.66
+densenet121,2,0.03,relative,admissible,max,0.8999999999999998,True,SmoothGrad,0.5306666666666666,0.66
+densenet121,2,0.03,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.5306666666666666,0.66
+densenet121,2,0.03,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.5306666666666666,0.66
+densenet121,2,0.05,raw,all,mean,-0.09999999999999999,False,GradientSHAP,1.0,1.0
+densenet121,2,0.05,raw,all,max,-0.09999999999999999,False,GradientSHAP,1.0,1.0
+densenet121,2,0.05,relative,all,mean,0.8999999999999998,True,SmoothGrad,1.0,1.0
+densenet121,2,0.05,relative,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+densenet121,2,0.05,ERI direction,all,mean,0.8999999999999998,True,SmoothGrad,1.0,1.0
+densenet121,2,0.05,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+densenet121,2,0.05,raw,same class,mean,-0.09999999999999999,False,GradientSHAP,0.7413333333333333,0.86
+densenet121,2,0.05,raw,same class,max,-0.09999999999999999,False,GradientSHAP,0.7413333333333333,0.86
+densenet121,2,0.05,relative,same class,mean,0.8999999999999998,True,SmoothGrad,0.7413333333333333,0.86
+densenet121,2,0.05,relative,same class,max,0.8999999999999998,True,SmoothGrad,0.7413333333333333,0.86
+densenet121,2,0.05,ERI direction,same class,mean,0.8999999999999998,True,SmoothGrad,0.7413333333333333,0.86
+densenet121,2,0.05,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.7413333333333333,0.86
+densenet121,2,0.05,raw,admissible,mean,-0.09999999999999999,False,GradientSHAP,0.3973333333333333,0.52
+densenet121,2,0.05,raw,admissible,max,-0.09999999999999999,False,GradientSHAP,0.3973333333333333,0.52
+densenet121,2,0.05,relative,admissible,mean,0.8999999999999998,True,SmoothGrad,0.3973333333333333,0.52
+densenet121,2,0.05,relative,admissible,max,0.8999999999999998,True,SmoothGrad,0.3973333333333333,0.52
+densenet121,2,0.05,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.3973333333333333,0.52
+densenet121,2,0.05,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.3973333333333333,0.52
+densenet121,2,0.1,raw,all,mean,0.49999999999999994,False,GradientSHAP,1.0,1.0
+densenet121,2,0.1,raw,all,max,0.49999999999999994,False,GradientSHAP,1.0,1.0
+densenet121,2,0.1,relative,all,mean,-0.6,False,Saliency,1.0,1.0
+densenet121,2,0.1,relative,all,max,-0.6,False,Saliency,1.0,1.0
+densenet121,2,0.1,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+densenet121,2,0.1,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+densenet121,2,0.1,raw,same class,mean,0.49999999999999994,False,GradientSHAP,0.556,0.6933333333333334
+densenet121,2,0.1,raw,same class,max,0.49999999999999994,False,GradientSHAP,0.556,0.6933333333333334
+densenet121,2,0.1,relative,same class,mean,-0.6,False,Saliency,0.556,0.6933333333333334
+densenet121,2,0.1,relative,same class,max,-0.6,False,Saliency,0.556,0.6933333333333334
+densenet121,2,0.1,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.556,0.6933333333333334
+densenet121,2,0.1,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.556,0.6933333333333334
+densenet121,2,0.1,raw,admissible,mean,0.49999999999999994,False,GradientSHAP,0.228,0.31333333333333335
+densenet121,2,0.1,raw,admissible,max,0.49999999999999994,False,GradientSHAP,0.228,0.31333333333333335
+densenet121,2,0.1,relative,admissible,mean,-0.6,False,Saliency,0.228,0.31333333333333335
+densenet121,2,0.1,relative,admissible,max,-0.6,False,Saliency,0.228,0.31333333333333335
+densenet121,2,0.1,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.228,0.31333333333333335
+densenet121,2,0.1,ERI direction,admissible,max,0.8999999999999998,True,SmoothGrad,0.228,0.31333333333333335
+densenet121,3,0.01,raw,all,mean,-0.3,False,GradientSHAP,1.0,1.0
+densenet121,3,0.01,raw,all,max,-0.3,False,GradientSHAP,1.0,1.0
+densenet121,3,0.01,relative,all,mean,0.9999999999999999,True,IG,1.0,1.0
+densenet121,3,0.01,relative,all,max,0.9999999999999999,True,IG,1.0,1.0
+densenet121,3,0.01,ERI direction,all,mean,0.9999999999999999,True,IG,1.0,1.0
+densenet121,3,0.01,ERI direction,all,max,0.9999999999999999,True,IG,1.0,1.0
+densenet121,3,0.01,raw,same class,mean,-0.3,False,GradientSHAP,0.9066666666666666,0.9533333333333334
+densenet121,3,0.01,raw,same class,max,-0.3,False,GradientSHAP,0.9066666666666666,0.9533333333333334
+densenet121,3,0.01,relative,same class,mean,0.9999999999999999,True,IG,0.9066666666666666,0.9533333333333334
+densenet121,3,0.01,relative,same class,max,0.9999999999999999,True,IG,0.9066666666666666,0.9533333333333334
+densenet121,3,0.01,ERI direction,same class,mean,0.9999999999999999,True,IG,0.9066666666666666,0.9533333333333334
+densenet121,3,0.01,ERI direction,same class,max,0.9999999999999999,True,IG,0.9066666666666666,0.9533333333333334
+densenet121,3,0.01,raw,admissible,mean,-0.3,False,GradientSHAP,0.848,0.9333333333333333
+densenet121,3,0.01,raw,admissible,max,-0.3,False,GradientSHAP,0.848,0.9333333333333333
+densenet121,3,0.01,relative,admissible,mean,0.9999999999999999,True,IG,0.848,0.9333333333333333
+densenet121,3,0.01,relative,admissible,max,0.9999999999999999,True,IG,0.848,0.9333333333333333
+densenet121,3,0.01,ERI direction,admissible,mean,0.9999999999999999,True,IG,0.848,0.9333333333333333
+densenet121,3,0.01,ERI direction,admissible,max,0.9999999999999999,True,IG,0.848,0.9333333333333333
+densenet121,3,0.03,raw,all,mean,-0.09999999999999999,False,GradientSHAP,1.0,1.0
+densenet121,3,0.03,raw,all,max,-0.09999999999999999,False,GradientSHAP,1.0,1.0
+densenet121,3,0.03,relative,all,mean,0.8999999999999998,True,SmoothGrad,1.0,1.0
+densenet121,3,0.03,relative,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+densenet121,3,0.03,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+densenet121,3,0.03,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+densenet121,3,0.03,raw,same class,mean,-0.09999999999999999,False,GradientSHAP,0.7586666666666667,0.8466666666666667
+densenet121,3,0.03,raw,same class,max,-0.09999999999999999,False,GradientSHAP,0.7586666666666667,0.8466666666666667
+densenet121,3,0.03,relative,same class,mean,0.8999999999999998,True,SmoothGrad,0.7586666666666667,0.8466666666666667
+densenet121,3,0.03,relative,same class,max,0.8999999999999998,True,SmoothGrad,0.7586666666666667,0.8466666666666667
+densenet121,3,0.03,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.7586666666666667,0.8466666666666667
+densenet121,3,0.03,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.7586666666666667,0.8466666666666667
+densenet121,3,0.03,raw,admissible,mean,-0.09999999999999999,False,GradientSHAP,0.536,0.6466666666666666
+densenet121,3,0.03,raw,admissible,max,-0.09999999999999999,False,GradientSHAP,0.536,0.6466666666666666
+densenet121,3,0.03,relative,admissible,mean,0.8999999999999998,True,SmoothGrad,0.536,0.6466666666666666
+densenet121,3,0.03,relative,admissible,max,0.8999999999999998,True,SmoothGrad,0.536,0.6466666666666666
+densenet121,3,0.03,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.536,0.6466666666666666
+densenet121,3,0.03,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.536,0.6466666666666666
+densenet121,3,0.05,raw,all,mean,0.49999999999999994,False,GradientSHAP,1.0,1.0
+densenet121,3,0.05,raw,all,max,0.49999999999999994,False,GradientSHAP,1.0,1.0
+densenet121,3,0.05,relative,all,mean,0.3,True,SmoothGrad,1.0,1.0
+densenet121,3,0.05,relative,all,max,0.3,True,SmoothGrad,1.0,1.0
+densenet121,3,0.05,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+densenet121,3,0.05,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+densenet121,3,0.05,raw,same class,mean,0.49999999999999994,False,GradientSHAP,0.7066666666666667,0.7866666666666666
+densenet121,3,0.05,raw,same class,max,0.49999999999999994,False,GradientSHAP,0.7066666666666667,0.7866666666666666
+densenet121,3,0.05,relative,same class,mean,0.3,True,SmoothGrad,0.7066666666666667,0.7866666666666666
+densenet121,3,0.05,relative,same class,max,0.3,True,SmoothGrad,0.7066666666666667,0.7866666666666666
+densenet121,3,0.05,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.7066666666666667,0.7866666666666666
+densenet121,3,0.05,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.7066666666666667,0.7866666666666666
+densenet121,3,0.05,raw,admissible,mean,0.49999999999999994,False,GradientSHAP,0.38666666666666666,0.49333333333333335
+densenet121,3,0.05,raw,admissible,max,0.49999999999999994,False,GradientSHAP,0.38666666666666666,0.49333333333333335
+densenet121,3,0.05,relative,admissible,mean,0.6,True,SmoothGrad,0.38666666666666666,0.49333333333333335
+densenet121,3,0.05,relative,admissible,max,0.6,True,SmoothGrad,0.38666666666666666,0.49333333333333335
+densenet121,3,0.05,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.38666666666666666,0.49333333333333335
+densenet121,3,0.05,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.38666666666666666,0.49333333333333335
+densenet121,3,0.1,raw,all,mean,0.49999999999999994,False,GradientSHAP,1.0,1.0
+densenet121,3,0.1,raw,all,max,0.49999999999999994,False,GradientSHAP,1.0,1.0
+densenet121,3,0.1,relative,all,mean,-0.6,False,Saliency,1.0,1.0
+densenet121,3,0.1,relative,all,max,-0.6,False,Saliency,1.0,1.0
+densenet121,3,0.1,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+densenet121,3,0.1,ERI direction,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+densenet121,3,0.1,raw,same class,mean,0.49999999999999994,False,GradientSHAP,0.552,0.68
+densenet121,3,0.1,raw,same class,max,0.49999999999999994,False,GradientSHAP,0.552,0.68
+densenet121,3,0.1,relative,same class,mean,-0.6,False,Saliency,0.552,0.68
+densenet121,3,0.1,relative,same class,max,-0.6,False,Saliency,0.552,0.68
+densenet121,3,0.1,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.552,0.68
+densenet121,3,0.1,ERI direction,same class,max,0.8999999999999998,True,SmoothGrad,0.552,0.68
+densenet121,3,0.1,raw,admissible,mean,0.49999999999999994,False,GradientSHAP,0.244,0.34
+densenet121,3,0.1,raw,admissible,max,0.49999999999999994,False,GradientSHAP,0.244,0.34
+densenet121,3,0.1,relative,admissible,mean,-0.6,False,Saliency,0.244,0.34
+densenet121,3,0.1,relative,admissible,max,-0.6,False,Saliency,0.244,0.34
+densenet121,3,0.1,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.244,0.34
+densenet121,3,0.1,ERI direction,admissible,max,0.8999999999999998,True,SmoothGrad,0.244,0.34
+resnet50,1,0.01,raw,all,mean,0.0,False,SmoothGrad,1.0,1.0
+resnet50,1,0.01,raw,all,max,0.0,False,SmoothGrad,1.0,1.0
+resnet50,1,0.01,relative,all,mean,0.8999999999999998,True,IG,1.0,1.0
+resnet50,1,0.01,relative,all,max,0.8999999999999998,True,IG,1.0,1.0
+resnet50,1,0.01,ERI direction,all,mean,0.9999999999999999,True,IG,1.0,1.0
+resnet50,1,0.01,ERI direction,all,max,0.9999999999999999,True,IG,1.0,1.0
+resnet50,1,0.01,raw,same class,mean,0.0,False,SmoothGrad,0.944,0.9733333333333334
+resnet50,1,0.01,raw,same class,max,0.0,False,SmoothGrad,0.944,0.9733333333333334
+resnet50,1,0.01,relative,same class,mean,0.8999999999999998,True,IG,0.944,0.9733333333333334
+resnet50,1,0.01,relative,same class,max,0.8999999999999998,True,IG,0.944,0.9733333333333334
+resnet50,1,0.01,ERI direction,same class,mean,0.9999999999999999,True,IG,0.944,0.9733333333333334
+resnet50,1,0.01,ERI direction,same class,max,0.9999999999999999,True,IG,0.944,0.9733333333333334
+resnet50,1,0.01,raw,admissible,mean,0.0,False,SmoothGrad,0.9053333333333333,0.9533333333333334
+resnet50,1,0.01,raw,admissible,max,0.0,False,SmoothGrad,0.9053333333333333,0.9533333333333334
+resnet50,1,0.01,relative,admissible,mean,0.8999999999999998,True,IG,0.9053333333333333,0.9533333333333334
+resnet50,1,0.01,relative,admissible,max,0.8999999999999998,True,IG,0.9053333333333333,0.9533333333333334
+resnet50,1,0.01,ERI direction,admissible,mean,0.9999999999999999,True,IG,0.9053333333333333,0.9533333333333334
+resnet50,1,0.01,ERI direction,admissible,max,0.9999999999999999,True,IG,0.9053333333333333,0.9533333333333334
+resnet50,1,0.03,raw,all,mean,0.0,False,SmoothGrad,1.0,1.0
+resnet50,1,0.03,raw,all,max,0.0,False,SmoothGrad,1.0,1.0
+resnet50,1,0.03,relative,all,mean,0.8999999999999998,True,IG,1.0,1.0
+resnet50,1,0.03,relative,all,max,0.8999999999999998,True,IG,1.0,1.0
+resnet50,1,0.03,ERI direction,all,mean,0.8999999999999998,False,SmoothGrad,1.0,1.0
+resnet50,1,0.03,ERI direction,all,max,0.7999999999999999,False,SmoothGrad,1.0,1.0
+resnet50,1,0.03,raw,same class,mean,0.0,False,SmoothGrad,0.864,0.94
+resnet50,1,0.03,raw,same class,max,0.0,False,SmoothGrad,0.864,0.94
+resnet50,1,0.03,relative,same class,mean,0.8999999999999998,True,IG,0.864,0.94
+resnet50,1,0.03,relative,same class,max,0.8999999999999998,True,IG,0.864,0.94
+resnet50,1,0.03,ERI direction,same class,mean,0.9999999999999999,True,IG,0.864,0.94
+resnet50,1,0.03,ERI direction,same class,max,0.7999999999999999,False,SmoothGrad,0.864,0.94
+resnet50,1,0.03,raw,admissible,mean,0.0,False,SmoothGrad,0.6893333333333334,0.8333333333333334
+resnet50,1,0.03,raw,admissible,max,0.0,False,SmoothGrad,0.6893333333333334,0.8333333333333334
+resnet50,1,0.03,relative,admissible,mean,0.8999999999999998,True,IG,0.6893333333333334,0.8333333333333334
+resnet50,1,0.03,relative,admissible,max,0.8999999999999998,True,IG,0.6893333333333334,0.8333333333333334
+resnet50,1,0.03,ERI direction,admissible,mean,0.9999999999999999,True,IG,0.6893333333333334,0.8333333333333334
+resnet50,1,0.03,ERI direction,admissible,max,0.8999999999999998,True,IG,0.6893333333333334,0.8333333333333334
+resnet50,1,0.05,raw,all,mean,0.49999999999999994,True,SmoothGrad,1.0,1.0
+resnet50,1,0.05,raw,all,max,0.49999999999999994,True,SmoothGrad,1.0,1.0
+resnet50,1,0.05,relative,all,mean,0.09999999999999999,False,Saliency,1.0,1.0
+resnet50,1,0.05,relative,all,max,0.7,True,SmoothGrad,1.0,1.0
+resnet50,1,0.05,ERI direction,all,mean,0.8999999999999998,True,SmoothGrad,1.0,1.0
+resnet50,1,0.05,ERI direction,all,max,0.7,True,SmoothGrad,1.0,1.0
+resnet50,1,0.05,raw,same class,mean,0.49999999999999994,True,SmoothGrad,0.8053333333333333,0.8933333333333333
+resnet50,1,0.05,raw,same class,max,0.49999999999999994,True,SmoothGrad,0.8053333333333333,0.8933333333333333
+resnet50,1,0.05,relative,same class,mean,0.09999999999999999,False,Saliency,0.8053333333333333,0.8933333333333333
+resnet50,1,0.05,relative,same class,max,0.49999999999999994,True,SmoothGrad,0.8053333333333333,0.8933333333333333
+resnet50,1,0.05,ERI direction,same class,mean,0.8999999999999998,True,SmoothGrad,0.8053333333333333,0.8933333333333333
+resnet50,1,0.05,ERI direction,same class,max,0.7,True,SmoothGrad,0.8053333333333333,0.8933333333333333
+resnet50,1,0.05,raw,admissible,mean,0.49999999999999994,True,SmoothGrad,0.49733333333333335,0.64
+resnet50,1,0.05,raw,admissible,max,0.49999999999999994,True,SmoothGrad,0.49733333333333335,0.64
+resnet50,1,0.05,relative,admissible,mean,-0.09999999999999999,False,IG,0.49733333333333335,0.64
+resnet50,1,0.05,relative,admissible,max,0.3,False,IG,0.49733333333333335,0.64
+resnet50,1,0.05,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.49733333333333335,0.64
+resnet50,1,0.05,ERI direction,admissible,max,0.7,True,SmoothGrad,0.49733333333333335,0.64
+resnet50,1,0.1,raw,all,mean,0.49999999999999994,True,SmoothGrad,1.0,1.0
+resnet50,1,0.1,raw,all,max,0.49999999999999994,True,SmoothGrad,1.0,1.0
+resnet50,1,0.1,relative,all,mean,-0.7,False,Saliency,1.0,1.0
+resnet50,1,0.1,relative,all,max,-0.7999999999999999,False,Saliency,1.0,1.0
+resnet50,1,0.1,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+resnet50,1,0.1,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+resnet50,1,0.1,raw,same class,mean,0.49999999999999994,True,SmoothGrad,0.6106666666666667,0.7333333333333333
+resnet50,1,0.1,raw,same class,max,0.49999999999999994,True,SmoothGrad,0.6106666666666667,0.7333333333333333
+resnet50,1,0.1,relative,same class,mean,-0.7,False,Saliency,0.6106666666666667,0.7333333333333333
+resnet50,1,0.1,relative,same class,max,-0.7999999999999999,False,Saliency,0.6106666666666667,0.7333333333333333
+resnet50,1,0.1,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.6106666666666667,0.7333333333333333
+resnet50,1,0.1,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.6106666666666667,0.7333333333333333
+resnet50,1,0.1,raw,admissible,mean,0.49999999999999994,True,SmoothGrad,0.244,0.35333333333333333
+resnet50,1,0.1,raw,admissible,max,0.49999999999999994,True,SmoothGrad,0.244,0.35333333333333333
+resnet50,1,0.1,relative,admissible,mean,-0.7999999999999999,False,Saliency,0.244,0.35333333333333333
+resnet50,1,0.1,relative,admissible,max,-0.7999999999999999,False,Saliency,0.244,0.35333333333333333
+resnet50,1,0.1,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.244,0.35333333333333333
+resnet50,1,0.1,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.244,0.35333333333333333
+resnet50,2,0.01,raw,all,mean,0.0,False,SmoothGrad,1.0,1.0
+resnet50,2,0.01,raw,all,max,0.0,False,SmoothGrad,1.0,1.0
+resnet50,2,0.01,relative,all,mean,0.8999999999999998,True,IG,1.0,1.0
+resnet50,2,0.01,relative,all,max,0.8999999999999998,True,IG,1.0,1.0
+resnet50,2,0.01,ERI direction,all,mean,0.9999999999999999,True,IG,1.0,1.0
+resnet50,2,0.01,ERI direction,all,max,0.9999999999999999,True,IG,1.0,1.0
+resnet50,2,0.01,raw,same class,mean,0.0,False,SmoothGrad,0.912,0.9666666666666667
+resnet50,2,0.01,raw,same class,max,0.0,False,SmoothGrad,0.912,0.9666666666666667
+resnet50,2,0.01,relative,same class,mean,0.8999999999999998,True,IG,0.912,0.9666666666666667
+resnet50,2,0.01,relative,same class,max,0.8999999999999998,True,IG,0.912,0.9666666666666667
+resnet50,2,0.01,ERI direction,same class,mean,0.9999999999999999,True,IG,0.912,0.9666666666666667
+resnet50,2,0.01,ERI direction,same class,max,0.9999999999999999,True,IG,0.912,0.9666666666666667
+resnet50,2,0.01,raw,admissible,mean,0.0,False,SmoothGrad,0.8893333333333333,0.9533333333333334
+resnet50,2,0.01,raw,admissible,max,0.0,False,SmoothGrad,0.8893333333333333,0.9533333333333334
+resnet50,2,0.01,relative,admissible,mean,0.7,True,IG,0.8893333333333333,0.9533333333333334
+resnet50,2,0.01,relative,admissible,max,0.8999999999999998,True,IG,0.8893333333333333,0.9533333333333334
+resnet50,2,0.01,ERI direction,admissible,mean,0.9999999999999999,True,IG,0.8893333333333333,0.9533333333333334
+resnet50,2,0.01,ERI direction,admissible,max,0.9999999999999999,True,IG,0.8893333333333333,0.9533333333333334
+resnet50,2,0.03,raw,all,mean,0.0,False,SmoothGrad,1.0,1.0
+resnet50,2,0.03,raw,all,max,0.0,False,SmoothGrad,1.0,1.0
+resnet50,2,0.03,relative,all,mean,0.8999999999999998,True,IG,1.0,1.0
+resnet50,2,0.03,relative,all,max,0.8999999999999998,True,IG,1.0,1.0
+resnet50,2,0.03,ERI direction,all,mean,0.9999999999999999,True,IG,1.0,1.0
+resnet50,2,0.03,ERI direction,all,max,0.9999999999999999,True,IG,1.0,1.0
+resnet50,2,0.03,raw,same class,mean,0.0,False,SmoothGrad,0.832,0.9
+resnet50,2,0.03,raw,same class,max,0.0,False,SmoothGrad,0.832,0.9
+resnet50,2,0.03,relative,same class,mean,0.8999999999999998,True,IG,0.832,0.9
+resnet50,2,0.03,relative,same class,max,0.8999999999999998,True,IG,0.832,0.9
+resnet50,2,0.03,ERI direction,same class,mean,0.9999999999999999,True,IG,0.832,0.9
+resnet50,2,0.03,ERI direction,same class,max,0.9999999999999999,True,IG,0.832,0.9
+resnet50,2,0.03,raw,admissible,mean,0.0,False,SmoothGrad,0.6853333333333333,0.7933333333333333
+resnet50,2,0.03,raw,admissible,max,0.0,False,SmoothGrad,0.6853333333333333,0.7933333333333333
+resnet50,2,0.03,relative,admissible,mean,0.8999999999999998,True,IG,0.6853333333333333,0.7933333333333333
+resnet50,2,0.03,relative,admissible,max,0.8999999999999998,True,IG,0.6853333333333333,0.7933333333333333
+resnet50,2,0.03,ERI direction,admissible,mean,0.9999999999999999,True,IG,0.6853333333333333,0.7933333333333333
+resnet50,2,0.03,ERI direction,admissible,max,0.9999999999999999,True,IG,0.6853333333333333,0.7933333333333333
+resnet50,2,0.05,raw,all,mean,0.7,True,SmoothGrad,1.0,1.0
+resnet50,2,0.05,raw,all,max,0.7,True,SmoothGrad,1.0,1.0
+resnet50,2,0.05,relative,all,mean,0.09999999999999999,False,IG,1.0,1.0
+resnet50,2,0.05,relative,all,max,0.49999999999999994,False,IG,1.0,1.0
+resnet50,2,0.05,ERI direction,all,mean,0.8999999999999998,True,SmoothGrad,1.0,1.0
+resnet50,2,0.05,ERI direction,all,max,0.7,True,SmoothGrad,1.0,1.0
+resnet50,2,0.05,raw,same class,mean,0.7,True,SmoothGrad,0.7733333333333333,0.8266666666666667
+resnet50,2,0.05,raw,same class,max,0.7,True,SmoothGrad,0.7733333333333333,0.8266666666666667
+resnet50,2,0.05,relative,same class,mean,-0.19999999999999998,False,IG,0.7733333333333333,0.8266666666666667
+resnet50,2,0.05,relative,same class,max,0.09999999999999999,False,IG,0.7733333333333333,0.8266666666666667
+resnet50,2,0.05,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.7733333333333333,0.8266666666666667
+resnet50,2,0.05,ERI direction,same class,max,0.7,True,SmoothGrad,0.7733333333333333,0.8266666666666667
+resnet50,2,0.05,raw,admissible,mean,0.7,True,SmoothGrad,0.5066666666666667,0.6333333333333333
+resnet50,2,0.05,raw,admissible,max,0.7,True,SmoothGrad,0.5066666666666667,0.6333333333333333
+resnet50,2,0.05,relative,admissible,mean,-0.19999999999999998,False,IG,0.5066666666666667,0.6333333333333333
+resnet50,2,0.05,relative,admissible,max,-0.19999999999999998,False,IG,0.5066666666666667,0.6333333333333333
+resnet50,2,0.05,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.5066666666666667,0.6333333333333333
+resnet50,2,0.05,ERI direction,admissible,max,0.7,True,SmoothGrad,0.5066666666666667,0.6333333333333333
+resnet50,2,0.1,raw,all,mean,0.49999999999999994,True,SmoothGrad,1.0,1.0
+resnet50,2,0.1,raw,all,max,0.49999999999999994,True,SmoothGrad,1.0,1.0
+resnet50,2,0.1,relative,all,mean,-0.7,False,Saliency,1.0,1.0
+resnet50,2,0.1,relative,all,max,-0.7999999999999999,False,Saliency,1.0,1.0
+resnet50,2,0.1,ERI direction,all,mean,0.8999999999999998,True,SmoothGrad,1.0,1.0
+resnet50,2,0.1,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+resnet50,2,0.1,raw,same class,mean,0.49999999999999994,True,SmoothGrad,0.6266666666666667,0.7266666666666667
+resnet50,2,0.1,raw,same class,max,0.49999999999999994,True,SmoothGrad,0.6266666666666667,0.7266666666666667
+resnet50,2,0.1,relative,same class,mean,-0.7,False,Saliency,0.6266666666666667,0.7266666666666667
+resnet50,2,0.1,relative,same class,max,-0.7999999999999999,False,Saliency,0.6266666666666667,0.7266666666666667
+resnet50,2,0.1,ERI direction,same class,mean,0.8999999999999998,True,SmoothGrad,0.6266666666666667,0.7266666666666667
+resnet50,2,0.1,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.6266666666666667,0.7266666666666667
+resnet50,2,0.1,raw,admissible,mean,0.49999999999999994,True,SmoothGrad,0.25333333333333335,0.36
+resnet50,2,0.1,raw,admissible,max,0.49999999999999994,True,SmoothGrad,0.25333333333333335,0.36
+resnet50,2,0.1,relative,admissible,mean,-0.8999999999999998,False,Saliency,0.25333333333333335,0.36
+resnet50,2,0.1,relative,admissible,max,-0.7999999999999999,False,Saliency,0.25333333333333335,0.36
+resnet50,2,0.1,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.25333333333333335,0.36
+resnet50,2,0.1,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.25333333333333335,0.36
+resnet50,3,0.01,raw,all,mean,0.0,False,SmoothGrad,1.0,1.0
+resnet50,3,0.01,raw,all,max,0.0,False,SmoothGrad,1.0,1.0
+resnet50,3,0.01,relative,all,mean,0.6,True,IG,1.0,1.0
+resnet50,3,0.01,relative,all,max,0.8999999999999998,True,IG,1.0,1.0
+resnet50,3,0.01,ERI direction,all,mean,0.9999999999999999,True,IG,1.0,1.0
+resnet50,3,0.01,ERI direction,all,max,0.9999999999999999,True,IG,1.0,1.0
+resnet50,3,0.01,raw,same class,mean,0.0,False,SmoothGrad,0.9186666666666666,0.9733333333333334
+resnet50,3,0.01,raw,same class,max,0.0,False,SmoothGrad,0.9186666666666666,0.9733333333333334
+resnet50,3,0.01,relative,same class,mean,0.7,True,IG,0.9186666666666666,0.9733333333333334
+resnet50,3,0.01,relative,same class,max,0.8999999999999998,True,IG,0.9186666666666666,0.9733333333333334
+resnet50,3,0.01,ERI direction,same class,mean,0.9999999999999999,True,IG,0.9186666666666666,0.9733333333333334
+resnet50,3,0.01,ERI direction,same class,max,0.9999999999999999,True,IG,0.9186666666666666,0.9733333333333334
+resnet50,3,0.01,raw,admissible,mean,0.0,False,SmoothGrad,0.872,0.9533333333333334
+resnet50,3,0.01,raw,admissible,max,0.0,False,SmoothGrad,0.872,0.9533333333333334
+resnet50,3,0.01,relative,admissible,mean,0.7,True,IG,0.872,0.9533333333333334
+resnet50,3,0.01,relative,admissible,max,0.8999999999999998,True,IG,0.872,0.9533333333333334
+resnet50,3,0.01,ERI direction,admissible,mean,0.9999999999999999,True,IG,0.872,0.9533333333333334
+resnet50,3,0.01,ERI direction,admissible,max,0.9999999999999999,True,IG,0.872,0.9533333333333334
+resnet50,3,0.03,raw,all,mean,0.0,False,SmoothGrad,1.0,1.0
+resnet50,3,0.03,raw,all,max,0.0,False,SmoothGrad,1.0,1.0
+resnet50,3,0.03,relative,all,mean,0.8999999999999998,True,IG,1.0,1.0
+resnet50,3,0.03,relative,all,max,0.8999999999999998,True,IG,1.0,1.0
+resnet50,3,0.03,ERI direction,all,mean,0.8999999999999998,False,SmoothGrad,1.0,1.0
+resnet50,3,0.03,ERI direction,all,max,0.8999999999999998,False,SmoothGrad,1.0,1.0
+resnet50,3,0.03,raw,same class,mean,0.0,False,SmoothGrad,0.8413333333333334,0.8933333333333333
+resnet50,3,0.03,raw,same class,max,0.0,False,SmoothGrad,0.8413333333333334,0.8933333333333333
+resnet50,3,0.03,relative,same class,mean,0.8999999999999998,True,IG,0.8413333333333334,0.8933333333333333
+resnet50,3,0.03,relative,same class,max,0.8999999999999998,True,IG,0.8413333333333334,0.8933333333333333
+resnet50,3,0.03,ERI direction,same class,mean,0.8999999999999998,False,SmoothGrad,0.8413333333333334,0.8933333333333333
+resnet50,3,0.03,ERI direction,same class,max,0.8999999999999998,False,SmoothGrad,0.8413333333333334,0.8933333333333333
+resnet50,3,0.03,raw,admissible,mean,0.0,False,SmoothGrad,0.664,0.7866666666666666
+resnet50,3,0.03,raw,admissible,max,0.0,False,SmoothGrad,0.664,0.7866666666666666
+resnet50,3,0.03,relative,admissible,mean,0.6,True,IG,0.664,0.7866666666666666
+resnet50,3,0.03,relative,admissible,max,0.7,True,IG,0.664,0.7866666666666666
+resnet50,3,0.03,ERI direction,admissible,mean,0.9999999999999999,True,IG,0.664,0.7866666666666666
+resnet50,3,0.03,ERI direction,admissible,max,0.9999999999999999,True,IG,0.664,0.7866666666666666
+resnet50,3,0.05,raw,all,mean,0.49999999999999994,False,GradientSHAP,1.0,1.0
+resnet50,3,0.05,raw,all,max,0.49999999999999994,False,GradientSHAP,1.0,1.0
+resnet50,3,0.05,relative,all,mean,-0.7,False,Saliency,1.0,1.0
+resnet50,3,0.05,relative,all,max,-0.6,False,Saliency,1.0,1.0
+resnet50,3,0.05,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+resnet50,3,0.05,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+resnet50,3,0.05,raw,same class,mean,0.49999999999999994,False,GradientSHAP,0.7533333333333333,0.8333333333333334
+resnet50,3,0.05,raw,same class,max,0.49999999999999994,False,GradientSHAP,0.7533333333333333,0.8333333333333334
+resnet50,3,0.05,relative,same class,mean,-0.7,False,Saliency,0.7533333333333333,0.8333333333333334
+resnet50,3,0.05,relative,same class,max,-0.7,False,Saliency,0.7533333333333333,0.8333333333333334
+resnet50,3,0.05,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.7533333333333333,0.8333333333333334
+resnet50,3,0.05,ERI direction,same class,max,0.8999999999999998,True,SmoothGrad,0.7533333333333333,0.8333333333333334
+resnet50,3,0.05,raw,admissible,mean,0.7,True,SmoothGrad,0.5026666666666667,0.62
+resnet50,3,0.05,raw,admissible,max,0.7,True,SmoothGrad,0.5026666666666667,0.62
+resnet50,3,0.05,relative,admissible,mean,-0.7,False,Saliency,0.5026666666666667,0.62
+resnet50,3,0.05,relative,admissible,max,-0.7,False,Saliency,0.5026666666666667,0.62
+resnet50,3,0.05,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.5026666666666667,0.62
+resnet50,3,0.05,ERI direction,admissible,max,0.7,True,SmoothGrad,0.5026666666666667,0.62
+resnet50,3,0.1,raw,all,mean,0.3,False,GradientSHAP,1.0,1.0
+resnet50,3,0.1,raw,all,max,0.3,False,GradientSHAP,1.0,1.0
+resnet50,3,0.1,relative,all,mean,-0.8999999999999998,False,Saliency,1.0,1.0
+resnet50,3,0.1,relative,all,max,-0.8999999999999998,False,Saliency,1.0,1.0
+resnet50,3,0.1,ERI direction,all,mean,0.8999999999999998,True,SmoothGrad,1.0,1.0
+resnet50,3,0.1,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+resnet50,3,0.1,raw,same class,mean,0.3,False,GradientSHAP,0.66,0.78
+resnet50,3,0.1,raw,same class,max,0.3,False,GradientSHAP,0.66,0.78
+resnet50,3,0.1,relative,same class,mean,-0.8999999999999998,False,Saliency,0.66,0.78
+resnet50,3,0.1,relative,same class,max,-0.8999999999999998,False,Saliency,0.66,0.78
+resnet50,3,0.1,ERI direction,same class,mean,0.8999999999999998,True,SmoothGrad,0.66,0.78
+resnet50,3,0.1,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.66,0.78
+resnet50,3,0.1,raw,admissible,mean,0.3,False,GradientSHAP,0.2613333333333333,0.38
+resnet50,3,0.1,raw,admissible,max,0.3,False,GradientSHAP,0.2613333333333333,0.38
+resnet50,3,0.1,relative,admissible,mean,-0.8999999999999998,False,Saliency,0.2613333333333333,0.38
+resnet50,3,0.1,relative,admissible,max,-0.8999999999999998,False,Saliency,0.2613333333333333,0.38
+resnet50,3,0.1,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.2613333333333333,0.38
+resnet50,3,0.1,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.2613333333333333,0.38
+swin_t,1,0.01,raw,all,mean,0.0,True,SmoothGrad,1.0,1.0
+swin_t,1,0.01,raw,all,max,0.09999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,1,0.01,relative,all,mean,0.8999999999999998,True,SmoothGrad,1.0,1.0
+swin_t,1,0.01,relative,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+swin_t,1,0.01,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,1,0.01,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,1,0.01,raw,same class,mean,0.0,True,SmoothGrad,0.9426666666666667,0.9666666666666667
+swin_t,1,0.01,raw,same class,max,0.09999999999999999,True,SmoothGrad,0.9426666666666667,0.9666666666666667
+swin_t,1,0.01,relative,same class,mean,0.8999999999999998,True,SmoothGrad,0.9426666666666667,0.9666666666666667
+swin_t,1,0.01,relative,same class,max,0.8999999999999998,True,SmoothGrad,0.9426666666666667,0.9666666666666667
+swin_t,1,0.01,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.9426666666666667,0.9666666666666667
+swin_t,1,0.01,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.9426666666666667,0.9666666666666667
+swin_t,1,0.01,raw,admissible,mean,0.0,True,SmoothGrad,0.832,0.8933333333333333
+swin_t,1,0.01,raw,admissible,max,0.09999999999999999,True,SmoothGrad,0.832,0.8933333333333333
+swin_t,1,0.01,relative,admissible,mean,0.8999999999999998,True,SmoothGrad,0.832,0.8933333333333333
+swin_t,1,0.01,relative,admissible,max,0.8999999999999998,True,SmoothGrad,0.832,0.8933333333333333
+swin_t,1,0.01,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.832,0.8933333333333333
+swin_t,1,0.01,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.832,0.8933333333333333
+swin_t,1,0.03,raw,all,mean,0.0,True,SmoothGrad,1.0,1.0
+swin_t,1,0.03,raw,all,max,0.0,True,SmoothGrad,1.0,1.0
+swin_t,1,0.03,relative,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,1,0.03,relative,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+swin_t,1,0.03,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,1,0.03,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,1,0.03,raw,same class,mean,0.0,True,SmoothGrad,0.8706666666666667,0.92
+swin_t,1,0.03,raw,same class,max,0.0,True,SmoothGrad,0.8706666666666667,0.92
+swin_t,1,0.03,relative,same class,mean,0.8999999999999998,True,SmoothGrad,0.8706666666666667,0.92
+swin_t,1,0.03,relative,same class,max,0.8999999999999998,True,SmoothGrad,0.8706666666666667,0.92
+swin_t,1,0.03,ERI direction,same class,mean,0.8999999999999998,True,SmoothGrad,0.8706666666666667,0.92
+swin_t,1,0.03,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.8706666666666667,0.92
+swin_t,1,0.03,raw,admissible,mean,0.0,True,SmoothGrad,0.6253333333333333,0.72
+swin_t,1,0.03,raw,admissible,max,0.0,True,SmoothGrad,0.6253333333333333,0.72
+swin_t,1,0.03,relative,admissible,mean,0.8999999999999998,True,SmoothGrad,0.6253333333333333,0.72
+swin_t,1,0.03,relative,admissible,max,0.8999999999999998,True,SmoothGrad,0.6253333333333333,0.72
+swin_t,1,0.03,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.6253333333333333,0.72
+swin_t,1,0.03,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.6253333333333333,0.72
+swin_t,1,0.05,raw,all,mean,0.0,True,SmoothGrad,1.0,1.0
+swin_t,1,0.05,raw,all,max,0.0,True,SmoothGrad,1.0,1.0
+swin_t,1,0.05,relative,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,1,0.05,relative,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,1,0.05,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,1,0.05,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,1,0.05,raw,same class,mean,0.0,True,SmoothGrad,0.8053333333333333,0.8933333333333333
+swin_t,1,0.05,raw,same class,max,0.0,True,SmoothGrad,0.8053333333333333,0.8933333333333333
+swin_t,1,0.05,relative,same class,mean,0.9999999999999999,True,SmoothGrad,0.8053333333333333,0.8933333333333333
+swin_t,1,0.05,relative,same class,max,0.9999999999999999,True,SmoothGrad,0.8053333333333333,0.8933333333333333
+swin_t,1,0.05,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.8053333333333333,0.8933333333333333
+swin_t,1,0.05,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.8053333333333333,0.8933333333333333
+swin_t,1,0.05,raw,admissible,mean,0.0,True,SmoothGrad,0.548,0.6333333333333333
+swin_t,1,0.05,raw,admissible,max,0.0,True,SmoothGrad,0.548,0.6333333333333333
+swin_t,1,0.05,relative,admissible,mean,0.9999999999999999,True,SmoothGrad,0.548,0.6333333333333333
+swin_t,1,0.05,relative,admissible,max,0.9999999999999999,True,SmoothGrad,0.548,0.6333333333333333
+swin_t,1,0.05,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.548,0.6333333333333333
+swin_t,1,0.05,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.548,0.6333333333333333
+swin_t,1,0.1,raw,all,mean,0.3,True,SmoothGrad,1.0,1.0
+swin_t,1,0.1,raw,all,max,0.3,True,SmoothGrad,1.0,1.0
+swin_t,1,0.1,relative,all,mean,0.19999999999999998,True,SmoothGrad,1.0,1.0
+swin_t,1,0.1,relative,all,max,-0.49999999999999994,False,Saliency,1.0,1.0
+swin_t,1,0.1,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,1,0.1,ERI direction,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+swin_t,1,0.1,raw,same class,mean,0.3,True,SmoothGrad,0.6653333333333333,0.7866666666666666
+swin_t,1,0.1,raw,same class,max,0.3,True,SmoothGrad,0.6653333333333333,0.7866666666666666
+swin_t,1,0.1,relative,same class,mean,-0.49999999999999994,False,Saliency,0.6653333333333333,0.7866666666666666
+swin_t,1,0.1,relative,same class,max,-0.6,False,Saliency,0.6653333333333333,0.7866666666666666
+swin_t,1,0.1,ERI direction,same class,mean,0.7,True,SmoothGrad,0.6653333333333333,0.7866666666666666
+swin_t,1,0.1,ERI direction,same class,max,0.7,True,SmoothGrad,0.6653333333333333,0.7866666666666666
+swin_t,1,0.1,raw,admissible,mean,0.3,True,SmoothGrad,0.3973333333333333,0.4666666666666667
+swin_t,1,0.1,raw,admissible,max,0.3,True,SmoothGrad,0.3973333333333333,0.4666666666666667
+swin_t,1,0.1,relative,admissible,mean,-0.6,False,Saliency,0.3973333333333333,0.4666666666666667
+swin_t,1,0.1,relative,admissible,max,-0.09999999999999999,False,IG,0.3973333333333333,0.4666666666666667
+swin_t,1,0.1,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.3973333333333333,0.4666666666666667
+swin_t,1,0.1,ERI direction,admissible,max,0.7,True,SmoothGrad,0.3973333333333333,0.4666666666666667
+swin_t,2,0.01,raw,all,mean,0.3,True,SmoothGrad,1.0,1.0
+swin_t,2,0.01,raw,all,max,0.3,True,SmoothGrad,1.0,1.0
+swin_t,2,0.01,relative,all,mean,0.8999999999999998,True,SmoothGrad,1.0,1.0
+swin_t,2,0.01,relative,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+swin_t,2,0.01,ERI direction,all,mean,0.8999999999999998,True,SmoothGrad,1.0,1.0
+swin_t,2,0.01,ERI direction,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+swin_t,2,0.01,raw,same class,mean,0.3,True,SmoothGrad,0.9253333333333333,0.96
+swin_t,2,0.01,raw,same class,max,0.3,True,SmoothGrad,0.9253333333333333,0.96
+swin_t,2,0.01,relative,same class,mean,0.8999999999999998,True,SmoothGrad,0.9253333333333333,0.96
+swin_t,2,0.01,relative,same class,max,0.8999999999999998,True,SmoothGrad,0.9253333333333333,0.96
+swin_t,2,0.01,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.9253333333333333,0.96
+swin_t,2,0.01,ERI direction,same class,max,0.8999999999999998,True,SmoothGrad,0.9253333333333333,0.96
+swin_t,2,0.01,raw,admissible,mean,0.3,True,SmoothGrad,0.8493333333333334,0.9133333333333333
+swin_t,2,0.01,raw,admissible,max,0.3,True,SmoothGrad,0.8493333333333334,0.9133333333333333
+swin_t,2,0.01,relative,admissible,mean,0.8999999999999998,True,SmoothGrad,0.8493333333333334,0.9133333333333333
+swin_t,2,0.01,relative,admissible,max,0.8999999999999998,True,SmoothGrad,0.8493333333333334,0.9133333333333333
+swin_t,2,0.01,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.8493333333333334,0.9133333333333333
+swin_t,2,0.01,ERI direction,admissible,max,0.8999999999999998,True,SmoothGrad,0.8493333333333334,0.9133333333333333
+swin_t,2,0.03,raw,all,mean,0.3,True,SmoothGrad,1.0,1.0
+swin_t,2,0.03,raw,all,max,0.3,True,SmoothGrad,1.0,1.0
+swin_t,2,0.03,relative,all,mean,0.7,True,SmoothGrad,1.0,1.0
+swin_t,2,0.03,relative,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+swin_t,2,0.03,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,2,0.03,ERI direction,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+swin_t,2,0.03,raw,same class,mean,0.3,True,SmoothGrad,0.824,0.8866666666666667
+swin_t,2,0.03,raw,same class,max,0.3,True,SmoothGrad,0.824,0.8866666666666667
+swin_t,2,0.03,relative,same class,mean,0.6,True,SmoothGrad,0.824,0.8866666666666667
+swin_t,2,0.03,relative,same class,max,0.8999999999999998,True,SmoothGrad,0.824,0.8866666666666667
+swin_t,2,0.03,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.824,0.8866666666666667
+swin_t,2,0.03,ERI direction,same class,max,0.8999999999999998,True,SmoothGrad,0.824,0.8866666666666667
+swin_t,2,0.03,raw,admissible,mean,0.09999999999999999,True,SmoothGrad,0.6253333333333333,0.7533333333333333
+swin_t,2,0.03,raw,admissible,max,0.09999999999999999,True,SmoothGrad,0.6253333333333333,0.7533333333333333
+swin_t,2,0.03,relative,admissible,mean,0.8999999999999998,True,SmoothGrad,0.6253333333333333,0.7533333333333333
+swin_t,2,0.03,relative,admissible,max,0.8999999999999998,True,SmoothGrad,0.6253333333333333,0.7533333333333333
+swin_t,2,0.03,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.6253333333333333,0.7533333333333333
+swin_t,2,0.03,ERI direction,admissible,max,0.8999999999999998,True,SmoothGrad,0.6253333333333333,0.7533333333333333
+swin_t,2,0.05,raw,all,mean,0.09999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,2,0.05,raw,all,max,0.3,True,SmoothGrad,1.0,1.0
+swin_t,2,0.05,relative,all,mean,0.6,True,SmoothGrad,1.0,1.0
+swin_t,2,0.05,relative,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+swin_t,2,0.05,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,2,0.05,ERI direction,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+swin_t,2,0.05,raw,same class,mean,0.09999999999999999,True,SmoothGrad,0.78,0.8733333333333333
+swin_t,2,0.05,raw,same class,max,0.3,True,SmoothGrad,0.78,0.8733333333333333
+swin_t,2,0.05,relative,same class,mean,0.6,True,SmoothGrad,0.78,0.8733333333333333
+swin_t,2,0.05,relative,same class,max,0.8999999999999998,True,SmoothGrad,0.78,0.8733333333333333
+swin_t,2,0.05,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.78,0.8733333333333333
+swin_t,2,0.05,ERI direction,same class,max,0.8999999999999998,True,SmoothGrad,0.78,0.8733333333333333
+swin_t,2,0.05,raw,admissible,mean,0.09999999999999999,True,SmoothGrad,0.516,0.64
+swin_t,2,0.05,raw,admissible,max,0.3,True,SmoothGrad,0.516,0.64
+swin_t,2,0.05,relative,admissible,mean,0.8999999999999998,True,SmoothGrad,0.516,0.64
+swin_t,2,0.05,relative,admissible,max,0.8999999999999998,True,SmoothGrad,0.516,0.64
+swin_t,2,0.05,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.516,0.64
+swin_t,2,0.05,ERI direction,admissible,max,0.8999999999999998,True,SmoothGrad,0.516,0.64
+swin_t,2,0.1,raw,all,mean,0.0,True,SmoothGrad,1.0,1.0
+swin_t,2,0.1,raw,all,max,0.0,True,SmoothGrad,1.0,1.0
+swin_t,2,0.1,relative,all,mean,0.7,True,SmoothGrad,1.0,1.0
+swin_t,2,0.1,relative,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,2,0.1,ERI direction,all,mean,0.7,True,SmoothGrad,1.0,1.0
+swin_t,2,0.1,ERI direction,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+swin_t,2,0.1,raw,same class,mean,0.0,True,SmoothGrad,0.648,0.8133333333333334
+swin_t,2,0.1,raw,same class,max,0.0,True,SmoothGrad,0.648,0.8133333333333334
+swin_t,2,0.1,relative,same class,mean,0.19999999999999998,False,Saliency,0.648,0.8133333333333334
+swin_t,2,0.1,relative,same class,max,0.8999999999999998,False,IG,0.648,0.8133333333333334
+swin_t,2,0.1,ERI direction,same class,mean,0.7,True,SmoothGrad,0.648,0.8133333333333334
+swin_t,2,0.1,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.648,0.8133333333333334
+swin_t,2,0.1,raw,admissible,mean,0.09999999999999999,True,SmoothGrad,0.35333333333333333,0.4533333333333333
+swin_t,2,0.1,raw,admissible,max,0.09999999999999999,True,SmoothGrad,0.35333333333333333,0.4533333333333333
+swin_t,2,0.1,relative,admissible,mean,0.09999999999999999,False,Saliency,0.35333333333333333,0.4533333333333333
+swin_t,2,0.1,relative,admissible,max,0.7999999999999999,False,IG,0.35333333333333333,0.4533333333333333
+swin_t,2,0.1,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.35333333333333333,0.4533333333333333
+swin_t,2,0.1,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.35333333333333333,0.4533333333333333
+swin_t,3,0.01,raw,all,mean,0.0,True,SmoothGrad,1.0,1.0
+swin_t,3,0.01,raw,all,max,0.09999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,3,0.01,relative,all,mean,0.8999999999999998,True,SmoothGrad,1.0,1.0
+swin_t,3,0.01,relative,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+swin_t,3,0.01,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,3,0.01,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,3,0.01,raw,same class,mean,0.0,True,SmoothGrad,0.9373333333333334,0.96
+swin_t,3,0.01,raw,same class,max,0.09999999999999999,True,SmoothGrad,0.9373333333333334,0.96
+swin_t,3,0.01,relative,same class,mean,0.8999999999999998,True,SmoothGrad,0.9373333333333334,0.96
+swin_t,3,0.01,relative,same class,max,0.8999999999999998,True,SmoothGrad,0.9373333333333334,0.96
+swin_t,3,0.01,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.9373333333333334,0.96
+swin_t,3,0.01,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.9373333333333334,0.96
+swin_t,3,0.01,raw,admissible,mean,0.0,True,SmoothGrad,0.8306666666666667,0.9133333333333333
+swin_t,3,0.01,raw,admissible,max,0.09999999999999999,True,SmoothGrad,0.8306666666666667,0.9133333333333333
+swin_t,3,0.01,relative,admissible,mean,0.8999999999999998,True,SmoothGrad,0.8306666666666667,0.9133333333333333
+swin_t,3,0.01,relative,admissible,max,0.8999999999999998,True,SmoothGrad,0.8306666666666667,0.9133333333333333
+swin_t,3,0.01,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.8306666666666667,0.9133333333333333
+swin_t,3,0.01,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.8306666666666667,0.9133333333333333
+swin_t,3,0.03,raw,all,mean,0.0,True,SmoothGrad,1.0,1.0
+swin_t,3,0.03,raw,all,max,0.0,True,SmoothGrad,1.0,1.0
+swin_t,3,0.03,relative,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,3,0.03,relative,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,3,0.03,ERI direction,all,mean,0.8999999999999998,True,SmoothGrad,1.0,1.0
+swin_t,3,0.03,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,3,0.03,raw,same class,mean,0.0,True,SmoothGrad,0.9013333333333333,0.9466666666666667
+swin_t,3,0.03,raw,same class,max,0.0,True,SmoothGrad,0.9013333333333333,0.9466666666666667
+swin_t,3,0.03,relative,same class,mean,0.9999999999999999,True,SmoothGrad,0.9013333333333333,0.9466666666666667
+swin_t,3,0.03,relative,same class,max,0.9999999999999999,True,SmoothGrad,0.9013333333333333,0.9466666666666667
+swin_t,3,0.03,ERI direction,same class,mean,0.8999999999999998,True,SmoothGrad,0.9013333333333333,0.9466666666666667
+swin_t,3,0.03,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.9013333333333333,0.9466666666666667
+swin_t,3,0.03,raw,admissible,mean,0.0,True,SmoothGrad,0.6466666666666666,0.76
+swin_t,3,0.03,raw,admissible,max,0.0,True,SmoothGrad,0.6466666666666666,0.76
+swin_t,3,0.03,relative,admissible,mean,0.9999999999999999,True,SmoothGrad,0.6466666666666666,0.76
+swin_t,3,0.03,relative,admissible,max,0.9999999999999999,True,SmoothGrad,0.6466666666666666,0.76
+swin_t,3,0.03,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.6466666666666666,0.76
+swin_t,3,0.03,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.6466666666666666,0.76
+swin_t,3,0.05,raw,all,mean,0.09999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,3,0.05,raw,all,max,0.09999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,3,0.05,relative,all,mean,0.8999999999999998,True,SmoothGrad,1.0,1.0
+swin_t,3,0.05,relative,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+swin_t,3,0.05,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,3,0.05,ERI direction,all,max,0.8999999999999998,True,SmoothGrad,1.0,1.0
+swin_t,3,0.05,raw,same class,mean,0.09999999999999999,True,SmoothGrad,0.8493333333333334,0.9333333333333333
+swin_t,3,0.05,raw,same class,max,0.09999999999999999,True,SmoothGrad,0.8493333333333334,0.9333333333333333
+swin_t,3,0.05,relative,same class,mean,0.8999999999999998,True,SmoothGrad,0.8493333333333334,0.9333333333333333
+swin_t,3,0.05,relative,same class,max,0.8999999999999998,True,SmoothGrad,0.8493333333333334,0.9333333333333333
+swin_t,3,0.05,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.8493333333333334,0.9333333333333333
+swin_t,3,0.05,ERI direction,same class,max,0.8999999999999998,True,SmoothGrad,0.8493333333333334,0.9333333333333333
+swin_t,3,0.05,raw,admissible,mean,0.09999999999999999,True,SmoothGrad,0.56,0.6466666666666666
+swin_t,3,0.05,raw,admissible,max,0.09999999999999999,True,SmoothGrad,0.56,0.6466666666666666
+swin_t,3,0.05,relative,admissible,mean,0.8999999999999998,True,SmoothGrad,0.56,0.6466666666666666
+swin_t,3,0.05,relative,admissible,max,0.8999999999999998,True,SmoothGrad,0.56,0.6466666666666666
+swin_t,3,0.05,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.56,0.6466666666666666
+swin_t,3,0.05,ERI direction,admissible,max,0.8999999999999998,True,SmoothGrad,0.56,0.6466666666666666
+swin_t,3,0.1,raw,all,mean,0.3,True,SmoothGrad,1.0,1.0
+swin_t,3,0.1,raw,all,max,0.3,True,SmoothGrad,1.0,1.0
+swin_t,3,0.1,relative,all,mean,0.09999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,3,0.1,relative,all,max,-0.09999999999999999,False,Saliency,1.0,1.0
+swin_t,3,0.1,ERI direction,all,mean,0.9999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,3,0.1,ERI direction,all,max,0.9999999999999999,True,SmoothGrad,1.0,1.0
+swin_t,3,0.1,raw,same class,mean,0.3,True,SmoothGrad,0.6906666666666667,0.8333333333333334
+swin_t,3,0.1,raw,same class,max,0.3,True,SmoothGrad,0.6906666666666667,0.8333333333333334
+swin_t,3,0.1,relative,same class,mean,-0.49999999999999994,False,Saliency,0.6906666666666667,0.8333333333333334
+swin_t,3,0.1,relative,same class,max,-0.6,False,Saliency,0.6906666666666667,0.8333333333333334
+swin_t,3,0.1,ERI direction,same class,mean,0.9999999999999999,True,SmoothGrad,0.6906666666666667,0.8333333333333334
+swin_t,3,0.1,ERI direction,same class,max,0.9999999999999999,True,SmoothGrad,0.6906666666666667,0.8333333333333334
+swin_t,3,0.1,raw,admissible,mean,0.3,True,SmoothGrad,0.39866666666666667,0.52
+swin_t,3,0.1,raw,admissible,max,0.3,True,SmoothGrad,0.39866666666666667,0.52
+swin_t,3,0.1,relative,admissible,mean,-0.6,False,Saliency,0.39866666666666667,0.52
+swin_t,3,0.1,relative,admissible,max,-0.6,False,Saliency,0.39866666666666667,0.52
+swin_t,3,0.1,ERI direction,admissible,mean,0.9999999999999999,True,SmoothGrad,0.39866666666666667,0.52
+swin_t,3,0.1,ERI direction,admissible,max,0.9999999999999999,True,SmoothGrad,0.39866666666666667,0.52

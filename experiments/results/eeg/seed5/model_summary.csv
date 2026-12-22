@@ -1,0 +1,2 @@
+dataset,seed,test_acc,val_acc,n_features,redundancy_pairs,seconds
+EEG-EyeState,5,0.7977373003959656,0.7229087352752686,14,"[(0, 13, 1.0), (10, 12, 1.0)]",254.19771909713745
