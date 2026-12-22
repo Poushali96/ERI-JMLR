@@ -1,7 +1,8 @@
 \documentclass[twoside,11pt]{article}
 \usepackage{jmlr2e}
 \input{preamble}
-\externaldocument[M-]{main}
+\newcommand{\extref}[1]{\ifcsname ext@#1\endcsname\csname ext@#1\endcsname\else\textbf{??}\fi}
+\input{labels_main}
 \hypersetup{pdftitle={Online Appendix: Explanation Reliability Index}}
 \ShortHeadings{Explanation Reliability Index: Online Appendix}{Sengupta, Maharjan, Eliassen, Pandey and Zhang}
 \firstpageno{1}
@@ -21,17 +22,16 @@
 {\bf Poushali Sengupta, Sabita Maharjan, Frank Eliassen, Shashi Raj Pandey, and Yan Zhang}\end{center}
 \vskip 0.2in
 
-This Online Appendix supports the paper ``Explanation Reliability Index: A Five-Axis Framework for Evaluating Feature Attributions, Self-Noise, and Noise-Corrected Stability.'' It contains the general theory, full protocols, additional results, and negative results. References without the prefix S, such as \cref*{M-prop:corrected}, point to the main paper. We use its notation and its abbreviations. Studies labeled exploratory were not used to select the methods or the claims of the main paper.
+This Online Appendix supports the paper ``Explanation Reliability Index: A Five-Axis Framework for Evaluating Feature Attributions, Self-Noise, and Noise-Corrected Stability.'' It contains the general theory, full protocols, additional results, and negative results. References without the prefix S, such as \extref{M-prop:corrected}, point to the main paper. We use its notation and its abbreviations. Studies labeled exploratory were not used to select the methods or the claims of the main paper. For random explainers, $\Delta_k$ and $\eri_k$ always denote the operational quantities of \extref{M-eq:index}. The corrected distance $\hat d$ targets the population change $\Delta_k^{\mathrm{pop}}$ of \extref{M-eq:pop}.
 
 \paragraph{Contents.}
 \begin{itemize}\setlength\itemsep{0pt}
 \item \emph{Framework:} \cref{app:framework} gives general theory, \cref{app:fiveaxis} evaluates all five axes, and \cref{sec:v9-crossaxis} reports further studies.
-\item \emph{Input stability:} \cref{app:novelty,app:sim,app:snrtests,app:pooled} cover related measures, simulations, and tests of the theory. \cref{app:refacc,app:twolab,app:quantus,app:openxai} cover the ImageNet reference, ranking agreement, and other benchmarks. \cref{app:scalefull,app:plantedfull,app:supporting_main,app:ckptmain,app:mtwocall,app:tables,app:setupmore} give further results and settings.
+\item \emph{Input stability:} \cref{app:novelty,app:sim,app:snrtests,app:pooled} cover related measures, simulations, and tests of the theory. \cref{app:refacc,app:twolab,app:fullrule,app:quantus,app:openxai} cover the ImageNet reference, ranking agreement with its admissibility and selection checks, and other benchmarks. \cref{app:scalefull,app:plantedfull,app:supporting_main,app:ckptmain,app:mtwocall,app:tables,app:setupmore} give further results and settings.
 \item \emph{Bounds and black-box explainers:} \cref{sec:v7}.
-\item \emph{Changes over time:} \cref{sec:temporal-v3,sec:temporal-v6,app:journalstream}.
 \end{itemize}
 
-\paragraph{Additional abbreviations.} AP: average precision (within result tables). AUC and AUROC: area under the receiver operating characteristic curve. CI: confidence interval. EEG: electroencephalography. HAR: human activity recognition. JS and JSD: Jensen--Shannon divergence. MAE: mean absolute error. MSE: mean squared error. RelMax: maximum relative sensitivity over draws. RISE: Randomized Input Sampling for Explanation. SD: standard deviation. TV: total variation. NordicDat and CICV5G are names of network measurement data sets.
+\paragraph{Additional abbreviations.} AP: average precision (within result tables). AUC and AUROC: area under the receiver operating characteristic curve. CI: confidence interval. EEG: electroencephalography. HAR: human activity recognition. JS and JSD: Jensen--Shannon divergence. MAE: mean absolute error. MSE: mean squared error. RelMax: maximum relative sensitivity over draws. RISE: Randomized Input Sampling for Explanation. SD: standard deviation. TV: total variation. NordicDat is the name of a network measurement data set.
 
 \section{General Theory of the Framework}
 \label{app:framework}
@@ -51,7 +51,7 @@ and $\mathrm{ERI}_k=\psi(\Delta_k)$ with $\psi(u)=1/(1+u)$.
 \item \textbf{ERI-D} (distribution shift): $\omega$ is a natural corruption (blur, noise, JPEG, brightness, contrast, shift).
 \item \textbf{ERI-M} (model): the input is fixed and the model changes, $G_\omega=G_{\theta'}$ for a nearby checkpoint $\theta'$; agreement is required up to a tolerance $\eta$ on the prediction.
 \end{itemize}
-For stochastic explainers each $\Delta_k$ contains self-noise (\cref*{M-sec:eris}); the corrected estimator applies to every axis.
+For stochastic explainers each $\Delta_k$ contains self-noise (\extref{M-sec:eris}); the corrected estimator applies to every axis.
 
 \subsection{Conditional Stability Principles}
 The framework rests on four Conditional Stability Principles (CSPs). Two of them (CSP~1 and CSP~4) follow from Lipschitz assumptions, so we state them as lemmas; CSP~2 and CSP~3 are design requirements.
@@ -98,7 +98,7 @@ The condition $P_RG(C_1x)\ne0$ is needed under $\ell_2$ normalization.
 Let $p=\Pr(\mathcal A_k)$ and $\Delta_{\mathrm{all}}$ the unconditional expected change. Then $p\Delta_k\le\Delta_{\mathrm{all}}\le p\Delta_k+2(1-p)$.
 \end{proposition}
 \begin{proof}
-Property (iii) in \cref*{M-app:proofs}.
+Property (iii) in \extref{M-app:proofs}.
 \end{proof}
 At low coverage the admissible score therefore says little about the whole transformation law, which is why we report coverage beside every score.
 
@@ -108,7 +108,7 @@ Let $\hat\Delta=\frac1N\sum_{i=1}^N d_i$ with $d_i$ i.i.d.\ admissible draws in 
 \begin{proof}
 Hoeffding's inequality for variables in an interval of length 2 gives $2\exp(-2Nt^2/4)$. $\psi'(u)=-(1+u)^{-2}$ has absolute value at most 1 on $[0,2]$, so $\psi$ is 1-Lipschitz.
 \end{proof}
-\textbf{Scope.} The theorem applies to one-call scores, whose terms are bounded and independent across images. It does not apply to the corrected $\hat d$, a nonlinear ratio whose denominator can be near zero (\cref*{M-app:denom}); for $\hat d$ we use the image-cluster bootstrap. Draws that share an image are not independent, so $N$ counts images, not pairs.
+\textbf{Scope.} The theorem applies to one-call scores, whose terms are bounded and independent across images. It does not apply to the corrected $\hat d$, a nonlinear ratio whose denominator can be near zero (\extref{M-app:denom}); for $\hat d$ we use the image-cluster bootstrap. Draws that share an image are not independent, so $N$ counts images, not pairs.
 
 \begin{proposition}[Calibration is not unique, ranking is; CSP 3]\label{prop:calib}
 Any strictly decreasing $\psi$ yields the same ranking of explainers by $\Delta_k$; the numerical ERI values, and differences between them, depend on $\psi$.
@@ -410,22 +410,6 @@ attribution-only controls, not trained-model transitions.
 \caption{(Left) WDBC directional evidence correlations within calibration-defined input-change strata, IG; (right) model-pair attribution discrepancy for guardrail-passing method rows, correct and incorrect redundancy groups. The targets are model-derived or probe-defined; the panels do not establish explanation faithfulness.}\label{fig:dr-v3}
 \end{figure}
 
-\subsection{Monitoring a fixed input over time}
-A fixed-input reference monitoring study uses constructed streams of
-held-out WDBC and Wine covariates, with a scheduled coefficient change
-after observation 48 of 96. This is distinct from consecutive-observation
-ERI-T and complements, rather than replaces, the natural-window evidence.
-For each detector there are 900 paths per condition. The sign mixture
-alarms in 29 exact-law null paths and 22 unequal-law equal-mean null paths.
-For scheduled changes it detects 761 paths after the change, with 21
-premature alarms. At 64 draws median post-change detection delay is 25
-observations on each dataset. Hoeffding and Bennett detectors produce
-no alarms in any condition, including scheduled changes. Exact-law
-conditional symmetry justifies sign betting; equal means alone do not.
-The observed unequal-law false-alarm frequency cannot establish a
-general guarantee. Repeated paths share trained models and covariates,
-so independent-binomial inference across paths is not justified.
-
 \subsection{Official KernelSHAP replication}
 We use the official SHAP 0.50.0 \texttt{KernelExplainer} implementation \citep{lundberg2017shap} on held-out Digits and Wisconsin Diagnostic Breast Cancer inputs. For each dataset, seeds 83 and 84 specify stratified 70/30 splits, training-only standardization and independently trained 64--32 MLPs. Model test accuracies range from .928 to .959. Twenty test candidates per split receive Gaussian perturbations with standard deviation .2 in standardized coordinates; 78/80 satisfy the original prediction-admissibility rule. The first three admissible candidates in the seeded draw order are selected per dataset--seed combination, giving 12 distinct evaluated input pairs (three per combination). This is a deliberately small pilot, not a representative evaluation of all admissible inputs. Twelve fixed contiguous coordinate groups define a binary mask game; masking replaces standardized features by zero. The explained scalar is the original predicted-class probability, held fixed for both endpoints. Each endpoint uses an all-zero mask as background and an all-one mask as the query. This is official KernelExplainer on a grouped game, not ungrouped pixel-level SHAP. The library's feature-selection regularization is disabled (\texttt{l1\_reg=0}).
 
@@ -478,7 +462,7 @@ change score.}
 \label{tab:novelty}
 \end{table*}
 Relative sensitivity divides by the norm of the first map but still mixes
-direction and magnitude (\cref*{M-eq:identity}). Hasnain et al.\ and FASS filter
+direction and magnitude (\extref{M-eq:identity}). Hasnain et al.\ and FASS filter
 for preserved predictions but do not report the share of pairs kept. Conti et
 al.\ characterize the spread of attributions under explainer randomness for a
 single input, which is close to our self-noise, but do not relate it to change
@@ -523,19 +507,19 @@ with $|\hat c|>1$.}
 
 \textbf{Test 2: ImageNet audit (existing two-call data).} Plug-in $\hat\rho=2/\mathrm{sn}_{\mathrm{rel}}^2-1$ per input; predicted $d_{\mathrm{avg}}=(2-2\hat\kappa\hat c)^{1/2}$. Median per-call $\hat\rho$ at $n=4$/16/64: GradientSHAP 0.13/0.40/1.39, SmoothGrad 0.36/1.33/5.29. Predicted vs observed $d_{\mathrm{avg}}$ (mean over models and seeds; the prediction applies $\sqrt{2-2\hat\kappa\hat c}$ per image, so it relies on the concentration and Jensen steps above and on a noisy plug-in $\hat c$; we read the agreement as empirical, not as a test of an exact identity): GradientSHAP 1.31/1.29/1.21 vs 1.37/1.29/1.20; SmoothGrad 1.14/0.85/0.60 vs 1.12/0.83/0.59; mean absolute error 0.022 (largest, 0.06, for GradientSHAP at $n=4$, where 12\% of $\hat d$ are undefined and 21\% clipped). The averaging--correction gap shrinks with $\hat\rho$ (0.74, 0.44, 0.19 for SmoothGrad), as predicted.
 
-\section{Prospective test of \cref*{M-prop:kappa} and the pooled corrected distance}\label{app:pooled}
-\textbf{Prospective test.} The protocol was fixed before the data existed (file \texttt{PROSPECTIVE\_SNR\_} \texttt{VALIDATION\_PLAN.md}); one amendment replaced an out-of-memory ViT-B/16 setting by HAR before any data were produced. Setting not used to develop the theory: an HAR MLP (test accuracy 93.7\%) with Expected Gradients (baselines drawn from training rows), plus Saliency, IG and SmoothGrad. SNR and reference cosines were estimated on 100 calibration windows at $n=8$ only; predictions for unseen budgets $n=4$ and 32 (assuming $\rho\propto n$) were fixed in a commit before the 400 final windows were evaluated. Results: (i) the pooled moment ratio of averaged calls, the quantity for which \cref*{M-prop:kappa} is exact, was predicted within the pre-set tolerance of 0.03 in all four conditions (Expected Gradients $n=4$: predicted 0.820 [0.787, 0.851], observed 0.842); the observed SNR scaled roughly linearly in $n$ (2.66 vs 2.34 predicted at $n=4$). (ii) The predicted averaging reversal occurred: averaging ranks Expected Gradients below IG at both budgets although the reference ranks it above. (iii) For Expected Gradients the correction had far lower squared error than averaging, as predicted (0.049 vs 0.245 at $n=4$; 0.0095 vs 0.0235 at $n=32$). Failures: distance-level predictions were poor for SmoothGrad, whose maps are nearly identical (predicted averaged distance 0.10, observed 0.05; the concentration and Jensen steps fail there); the predicted \emph{corrected} rankings were wrong because the prediction used a pooled-moment target while the observed ranking used per-pair means (a construction error on our part); and the per-pair correction clipped 36--67\% of pairs at high similarity \emph{even at high SNR}, which no prediction anticipated. Classification: partial validation.
+\section{Prospective test of \extref{M-prop:kappa} and the pooled corrected distance}\label{app:pooled}
+\textbf{Prospective test.} The protocol was fixed before the data existed (file \texttt{PROSPECTIVE\_SNR\_} \texttt{VALIDATION\_PLAN.md}); one amendment replaced an out-of-memory ViT-B/16 setting by HAR before any data were produced. Setting not used to develop the theory: an HAR MLP (test accuracy 93.7\%) with Expected Gradients (baselines drawn from training rows), plus Saliency, IG and SmoothGrad. SNR and reference cosines were estimated on 100 calibration windows at $n=8$ only; predictions for unseen budgets $n=4$ and 32 (assuming $\rho\propto n$) were fixed in a commit before the 400 final windows were evaluated. Results: (i) the pooled moment ratio of averaged calls, the quantity for which \extref{M-prop:kappa} is exact, was predicted within the pre-set tolerance of 0.03 in all four conditions (Expected Gradients $n=4$: predicted 0.820 [0.787, 0.851], observed 0.842); the observed SNR scaled roughly linearly in $n$ (2.66 vs 2.34 predicted at $n=4$). (ii) The predicted averaging reversal occurred: averaging ranks Expected Gradients below IG at both budgets although the reference ranks it above. (iii) For Expected Gradients the correction had far lower squared error than averaging, as predicted (0.049 vs 0.245 at $n=4$; 0.0095 vs 0.0235 at $n=32$). Failures: distance-level predictions were poor for SmoothGrad, whose maps are nearly identical (predicted averaged distance 0.10, observed 0.05; the concentration and Jensen steps fail there); the predicted \emph{corrected} rankings were wrong because the prediction used a pooled-moment target while the observed ranking used per-pair means (a construction error on our part); and the per-pair correction clipped 36--67\% of pairs at high similarity \emph{even at high SNR}, which no prediction anticipated. Classification: partial validation.
 
 \textbf{Pooled corrected distance.} To remove per-pair clipping we estimate one explainer-level quantity, $c_{\mathrm{pool}}=\sum_i\langle\mu_i,\mu'_i\rangle/(\sum_i\|\mu_i\|^2\sum_i\|\mu'_i\|^2)^{1/2}$, by $\sum P/(\sum M\sum M')^{1/2}$, a ratio of unbiased sums that is consistent under an integrable independent-cluster law of large numbers with declared weights; $\hat D=(2-2\hat c)^{1/2}$. \textbf{Which quantity is estimated?} $c_{\mathrm{pool}}$ is invariant to one common rescaling of all maps of an explainer, but \emph{not} to per-input rescaling: pair $i$ enters the numerator with weight $\|\mu_i\|\|\mu'_i\|$ and the denominator through $\|\mu_i\|^2,\|\mu'_i\|^2$, so inputs with large attributions dominate. It is therefore a different estimand from the mean per-pair distance $\frac1N\sum_i d(\mu_i,\mu'_i)$ (which weights inputs equally and is per-input scale-invariant); lower squared error for $c_{\mathrm{pool}}$ is \emph{not} evidence of better estimation of the per-pair mean, and the two can rank explainers differently when attribution norms vary across inputs. We report it as a supplementary explainer-level estimator; the per-pair $\hat d$ remains the paper's main estimator. Plan fixed before outputs (\texttt{ANALYSIS\_PLAN\_pooled.md}). \emph{Synthetic check} (known truth, power-law noise, 20 replicate sets of 150 pairs): squared error of pooled correction vs pooled averaging is $0.031$ vs $1.04$ ($c=0.99$, per-call $\rho=0.25$) down to $<10^{-4}$ vs $0.02$ ($\rho=16$); aggregate clipping is 0\% at $\rho\ge4$ where per-pair clipping is 14--41\%, but remains 20--45\% at $\rho\le1$ with $c=0.99$. \emph{Untouched HAR confirmation} (1200 new windows in 12 chunks of 100): squared error against the $n=512$ reference, pooled correction vs pooled averaging: Expected Gradients $n=4$ 0.0086 vs 0.215, $n=32$ 0.0012 vs 0.0177 (12/12 chunks); SmoothGrad $n=4$ 0.0002 vs 0.0016; all $p_{\mathrm{Holm}}<0.001$; SmoothGrad $n=32$ (where $\hat\kappa=0.9997$) not significant, as the SNR rule predicts. \textbf{Two pre-declared criteria failed}: aggregate clipping was 8--17\% of chunk-level estimates (criterion $\le1\%$; per-pair 33--68\%), because the true distances here are small (0.045--0.09) relative to the noise of 100 pairs; and the between-budget ranking agreement of the pooled correction was lower than that of averaging ($\tau=0.67$ vs 0.81) among nearly tied explainers, although its agreement with the reference ranking was higher (0.67 vs 0.42). On already-seen Quantus data the pooled correction matched its reference to within 0.002. \textbf{Conclusion.} Pooling estimates the declared norm-weighted explainer-level target; in these tests it improved accuracy over averaging and reduced clipping at adequate SNR. It does not make near-ties rankable, and with nearly identical maps at low SNR it still clips; there the honest report is that the explainers cannot be separated at that budget.
 
-\paragraph{Norm shifts in the real-model evidence test.} By \cref*{M-eq:identity}, direction and relative
+\paragraph{Norm shifts in the real-model evidence test.} By \extref{M-eq:identity}, direction and relative
 change differ only through the change of attribution norm. Norm shifts are
 small for deterministic explainers and SmoothGrad (median $|\log a|\le0.18$)
 and largest for GradientSHAP (0.26--0.31), which is where the gains appear;
 ResNet-50 GradientSHAP has similar shifts but no gain, so a norm shift is
 needed but not sufficient. Deterministic explainers tie. Raw sensitivity correlates best with this
 magnitude-type outcome on ConvNeXt-T and Swin-T: direction and magnitude
-answer different questions (\cref*{M-eq:identity}).
+answer different questions (\extref{M-eq:identity}).
 
 \section{Independent-reference accuracy on ImageNet}\label{app:refacc}
 Reference: corrected distance at $n_{\mathrm{ref}}=256$ per call (four plus four calls, pooled); the two reference halves differ by at most 0.037. The study uses 20 images per model. Error is $|\text{estimate}-\text{reference}|$; both estimators use $2n$ samples. Image-cluster bootstrap, Holm over 8 cells.
@@ -555,6 +539,56 @@ For GradientSHAP at $n=4$, 7--12\% of pairs are undefined and 15--18\% clipped; 
 
 \section{Two-Seed ranking agreement: full statistics}\label{app:twolab}
 The analysis plan (in the code release) was written before these statistics were computed but after the runs existed, so it is not a preregistration. 17 of 20 conditions (3 had an older output schema and are excluded); 756 of 757 images at $n=16$, 696 at $n=4$. Kendall $\tau$ with $n=64$ (95\% CI) at $n=4$: toolkit relative 0.25, one-call $d$ 0.51, two-call relative 0.49, two-call direction 0.31, corrected $\hat d$ 0.98 [0.94, 0.98]. At $n=16$: 0.86, 0.65, 0.84, 0.73, 0.98. Contrasts of $\hat d$ over the three equal-compute alternatives at $n=4$: $+0.73$, $+0.49$, $+0.67$, all $p_{\mathrm{Holm}}=0.0015$; at $n=16$: $+0.12$ ($p_{\mathrm{Holm}}=0.0025$), $+0.14$, $+0.25$ (0.0015). Saliency and IG are deterministic, so their pair is always concordant. Removing that fixed pair, the \emph{concordance among the five non-fixed explainer pairs} (share of those pairs ordered the same way at $n$ and at 64; not a Kendall $\tau$) at $n=4$ is 55.3\% for the toolkit score, 70.6\% for one-call direction, 69.4\% for two-call relative, 58.8\% for two-call direction and 98.8\% [96.5, 98.8] for $\hat d$; at $n=16$ it is 91.8\%, 78.8\%, 90.6\%, 83.5\% and 98.8\%. There are no tied scores, so these equal $(3(1+\tau)-1)/5$ per condition; we verified them from the pairwise reversal counts. Same top explainer at $n=4$: 0\%, 53\%, 24\%, 53\%, 100\% of the 17 conditions. \textbf{Inference.} The bootstrap resamples images within each condition, with the same resample for both runs and all scores (paired), and averages over the 17 fixed conditions. The intervals therefore reflect image sampling only, not variation across architectures or seeds; with 2000 bootstrap replicates, unadjusted $p$-values cannot be smaller than $1/2000$; each budget forms its own Holm family of 3 contrasts. The result shows that rankings are reproducible across the tested budgets, not that every score is budget-invariant. The claim concerns rankings: GradientSHAP's corrected value itself still moves with $n$ (0.80 at $n=4$ vs 1.08 at 64).
+
+\section{Ranking Agreement: Admissibility and Excluded Images}\label{app:fullrule}
+These checks were planned after the results in \cref{app:twolab} were known, but before any number below was computed (\texttt{ANALYSIS\_PLAN\_revision.md}).
+
+\paragraph{Full admissibility rule.} The original study kept perturbations with the same predicted class. We recreated its inputs and perturbations from the stored seeds and computed the confidence change and the Jensen--Shannon divergence for every draw. The recomputed number of same-class draws matches the stored number for all 890 images of the 20 model--seed conditions. Of all draws, 85\% keep the class and 63\% pass the full rule. The stored scores are means over the same-class draws of an image. They equal the full-rule scores when all of these draws are admissible, which holds for 580 of the 890 images. The analysis keeps these images. It is therefore exact for them, but it leaves out images with a mixture of admissible and other draws. \cref{tab:fullrule} shows that the conclusions do not change.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccccc@{}}\toprule
+Rule & $n$ & Toolkit & $d$, one call & Rel., two calls & $d$, two calls & $\hat d$\\\midrule
+Same class & 4 & 0.25 [0.20, 0.29] & 0.51 [0.39, 0.51] & 0.49 [0.39, 0.57] & 0.31 [0.27, 0.33] & 0.98 [0.94, 0.98]\\
+ & 16 & 0.86 [0.80, 0.92] & 0.65 [0.55, 0.69] & 0.84 [0.75, 0.88] & 0.73 [0.69, 0.78] & 0.98 [0.96, 0.98]\\
+Full & 4 & 0.25 [0.22, 0.31] & 0.49 [0.43, 0.51] & 0.41 [0.33, 0.47] & 0.31 [0.29, 0.37] & 0.98 [0.94, 0.98]\\
+ & 16 & 0.82 [0.80, 0.88] & 0.63 [0.59, 0.69] & 0.86 [0.80, 0.90] & 0.71 [0.67, 0.78] & 0.98 [0.96, 0.98]\\\bottomrule
+\end{tabular}
+\caption{Kendall's $\tau$ with the ranking at $n=64$ under both rules, with 95\% image-bootstrap intervals (2{,}000 resamples, 17 conditions). All differences between $\hat d$ and the toolkit score or a two-call average have $p_{\mathrm{Holm}}=0.0015$.}
+\label{tab:fullrule}
+\end{table}
+
+\paragraph{Excluded images.} \cref{tab:selection} gives the failure rates on all 757 images of the 17 conditions. Failures concentrate in GradientSHAP at $n=4$, so the images with a defined $\hat d$ are a selected subset. \cref{tab:allimages} repeats the ranking comparison on all images in three ways. In the first, each score is averaged over all its defined images, without requiring a common set. In the second, undefined values of $\hat d$ are replaced by $\sqrt2$, the distance of two unrelated maps. In the third, the corrected terms are summed over images before the ratio is formed, which leaves no undefined value but gives images with large attributions more weight. The agreement of the corrected rankings stays between 0.98 and 1.00.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Explainer & $n$ & Pairs undefined & Pairs clipped & Images undefined\\\midrule
+GradientSHAP & 4 & 12.0\% & 21.2\% & 8.1\%\\
+ & 16 & 0.4\% & 5.2\% & 0.1\%\\
+ & 64 & 0.1\% & 0.4\% & 0.0\%\\
+SmoothGrad & 4 & 0.0\% & 3.4\% & 0.0\%\\
+ & 16 & 0.0\% & 0.3\% & 0.0\%\\
+ & 64 & 0.0\% & 0.2\% & 0.0\%\\\bottomrule
+\end{tabular}
+\caption{Failure rates of $\hat d$ on all images with at least one same-class draw. ``Images undefined'' counts images without any defined pair.}
+\label{tab:selection}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Score, on all available images & $n=4$ & $n=16$\\\midrule
+Toolkit score, one call & 0.27 & 0.86\\
+Relative, average of two calls & 0.49 & 0.84\\
+Distance $d$, average of two calls & 0.31 & 0.73\\
+$\hat d$, mean over defined images & 0.98 & 0.98\\
+$\hat d$, undefined replaced by $\sqrt2$ & 0.98 & 0.98\\
+Pooled corrected distance & 1.00 & 1.00\\\bottomrule
+\end{tabular}
+\caption{Kendall's $\tau$ with the ranking at $n=64$ without excluding images.}
+\label{tab:allimages}
+\end{table}
 
 \section{Independent benchmark replication (Quantus)}\label{app:quantus}
 \textbf{Selection and protocol.} The protocol (\texttt{ANALYSIS\_PLAN\_quantus.md}) was fixed in the project before outcomes were computed; it is not an external preregistration. Candidates were screened for feasibility only (OpenXAI could not be installed from the package index; Quantus on ImageNet was too costly); no other benchmark was run. This is a benchmark-inspired replication, independent of our ImageNet pipeline in dataset, model family, perturbation and metric implementation; it does not reproduce a published ranking.
@@ -641,7 +675,7 @@ which ERI-S estimates separately.
 
 \textbf{Raw sensitivity measures scale.} On every ImageNet model the ranking
 of explainers by raw $\MaxSens$ is exactly their ranking by mean attribution
-norm ($\rho=1.00$, \cref*{M-fig:imagenet}a), and its correlation with the
+norm ($\rho=1.00$, \extref{M-fig:imagenet}a), and its correlation with the
 scale-free change $\Delta_S$ is between $-0.10$ and $0.40$. Max-sensitivity
 selects SmoothGrad or GradientSHAP, the explainers with the smallest maps, as
 most stable. The same holds on CIFAR-10, where max-sensitivity and ERI pick a
@@ -651,7 +685,7 @@ removes this: the toolkit RelMax agrees with $\Delta_S$ on every model
 ($\rho=0.90$). On tabular data, where explainer norms differ by at most
 $1.7\times$, raw and normalized scores agree ($\rho=0.83$--$0.94$,
 \cref{tab:ranking}). The scale confound therefore concerns the raw
-definition, while the self-noise confound of \cref*{M-sec:sweep} also affects
+definition, while the self-noise confound of \extref{M-sec:sweep} also affects
 normalized scores.
 
 \begin{table}[t]
@@ -674,7 +708,7 @@ each with three pair filters. The pair filter barely matters; the distance
 does. At $\sigma\le0.03$ relative change and ERI direction pick the same most
 stable explainer in 12 of 12 cases. At larger perturbations they part ways ($\rho=0.50$ at
 $\sigma=0.05$; $-0.18$ to $-0.38$ at $\sigma=0.10$, with the same top
-explainer in only 3--6 of 12 cases). By \cref*{M-eq:identity} the difference is
+explainer in only 3--6 of 12 cases). By \extref{M-eq:identity} the difference is
 the magnitude term: at larger $\sigma$ attribution norms change between $x$
 and $x'$, and relative change counts that as instability while the
 directional distance does not. Which of the two is the useful signal is an
@@ -1085,7 +1119,7 @@ version of this analysis resampled each comparison independently; it gave
 the same pooled mean with a narrower interval and two significant cells. No
 high-sample reference for real-data estimation error was computed: our
 cached runs store distances, not maps, and a one-call map at $n=256$ still
-contains self-noise (\cref*{M-fig:intro}), so estimator accuracy rests on the
+contains self-noise (\extref{M-fig:intro}), so estimator accuracy rests on the
 simulation (\cref{app:sim}).
 
 \paragraph{Replication protocol.} The plan
@@ -1502,248 +1536,6 @@ This bound does not infer the correct alignment from correlations. Near cancella
 \caption{Correlation-only group discovery stress test on real diagnostic data. High correlation is insufficient for independently trained models to agree; lower aligned distance is not itself evidence of functional equivalence.}\label{fig:v7-rstress}
 \end{figure}
 \FloatBarrier
-
-
-\section{Temporal Change with an Updated Model}\label{sec:temporal-v3}
-The five-axis ERI definitions in \cref{app:framework} and \cref*{M-sec:protocol} are retained. This section develops a complementary temporal diagnostic when both the input and the model can change. Its purpose is not to turn ERI-T into a generic anomaly detector, nor to reinterpret ERI-M as an intrinsically temporal quantity. Explanation distributions have previously been used to monitor shifts \citep{mougan2025shift}, and feature importance to explain model updates \citep{muschalik2022change}. Sequential inference is also established \citep{adams2007bocd,howard2020uniform}. Our proposed scope is more specific: pointwise directional changes under a fixed explanation protocol, their partial identification when a model is unavailable, and an explicit distinction between descriptive reliability and probabilistic alarm guarantees. The underlying triangle inequalities, Bayesian filtering, and supermartingale argument are standard.
-
-\subsection{Identification of input and model effects}
-Let $U_f(x)=G_f(x)/\|G_f(x)\|$ for a nonzero attribution vector produced by a fixed deterministic protocol (or the normalized population mean for a stochastic protocol). Fix the target, feature coordinates and explanation baseline across models. For a pair of observations, write $a=U_{f_{t-1}}(x_{t-1})$, $b=U_{f_t}(x_t)$ and $c=U_{f_{t-1}}(x_t)$. Apply the original prediction-preservation criteria where appropriate and report coverage; an inadmissible pair is not a reliable pair. The observed temporal directional difference is $\delta=b-a$. Define the input component $I=c-a$ and the model component $J=b-c$. Then
-\begin{equation}\label{eq:temporal-decomp-v3}
- \delta=I+J,\qquad \|\delta\|^2=\|I\|^2+\|J\|^2+2\langle I,J\rangle.
-\end{equation}
-The model component is a same-input model comparison of the type used by ERI-M; its role here is to identify contributions to the observed ERI-T transition. These are path-specific contrasts, not causal effects of the data-generating system. Reversing the order (first updating the model and then changing the input) generally gives another decomposition. In particular, $\|\delta\|<\|J\|$ holds if and only if $2\langle I,J\rangle<-\|I\|^2$.
-
-\begin{proposition}[Non-identification from endpoints]\label{prop:temporal-nonid}
-In the unrestricted class of unit-valued explanation maps in dimension $d\geq2$, observation of $a,b$ at distinct input points does not identify $J$ or its norm. With no restriction on the unobserved $c$, the identified set for $\|J\|$ is $[0,2]$. If the old model and its explanation protocol are retained, $c$ is computable and both components in \eqref{eq:temporal-decomp-v3} are identified. If the input has not changed, $c=a$ even without a historical model.
-\end{proposition}
-\begin{proof}
-For distinct inputs the old map is specified at the previous point by $a$, but its value $c$ at the new point is unconstrained by these two observed endpoints. Choose any unit vector $e$ orthogonal to $b$. For $\gamma\in[0,\pi]$, set $c_\gamma=b\cos\gamma+e\sin\gamma$; this leaves the observed endpoints unchanged and yields $\|b-c_\gamma\|=2\sin(\gamma/2)$, covering $[0,2]$. The norm of two unit vectors cannot exceed 2, so the set is exact for this unrestricted class. Retaining the old model supplies the missing evaluation. Equal inputs give the last assertion immediately. This argument makes no claim that every $c_\gamma$ is realizable under a particular restricted architecture, completeness constraint or additional known structural property of an explainer.
-\end{proof}
-
-\begin{proposition}[Sharp angular partial identification]\label{prop:temporal-interval}
-Suppose $r$ is a unit historical reference and the angle $\angle(c,r)$ is known to be at most $\varepsilon\in[0,\pi]$. Put $\theta=\angle(b,r)$. In dimension $d\geq2$ the sharp identified interval for the model component norm is
-\begin{equation}\label{eq:temporal-interval}
- [L,H]=\left[2\sin\frac{\max(0,\theta-\varepsilon)}2,
- 2\sin\frac{\min(\pi,\theta+\varepsilon)}2\right].
-\end{equation}
-For an arbitrary, possibly non-unit approximate reference $r'$, the simpler bound $\big|\|b-r'\|-\|b-c\|\big|\leq\|r'-c\|$ holds. If the unit old map is $K$-Lipschitz on the relevant support and $r'=\sum_i w_i\widehat U_i$ is a convex combination of archived directions at $z_i$ with $\|\widehat U_i-U_{f_{t-1}}(z_i)\|\leq e_i$, then
-\begin{equation}\label{eq:archive-bound-v3}
- \|r'-c\|\leq\sum_i w_i(K\|z_i-x_t\|+e_i).
-\end{equation}
-\end{proposition}
-\begin{proof}
-Angular distance on the sphere is a metric. Its triangle and reverse triangle inequalities constrain $\angle(b,c)$ to $[\max(0,\theta-\varepsilon),\min(\pi,\theta+\varepsilon)]$. The extremal points are attained on the great circle through $r$ and $b$ (choose any great circle containing them if coincident or antipodal), moving toward or away from $b$ until $\varepsilon$ is exhausted or an endpoint $b$ or $-b$ is reached. Every intervening angle is attainable along these arcs. Applying the monotone chord map $2\sin(\cdot/2)$ proves sharpness. The non-unit bound is the reverse triangle inequality; \eqref{eq:archive-bound-v3} follows by the triangle inequality, convex weights and the assumed Lipschitz and archive-error bounds.
-\end{proof}
-The interval translates uncertainty about the reference into uncertainty about reliability. At a fixed discrepancy tolerance $\tau$, declare a change only if $L>\tau$, declare stability only if $H\leq\tau$, and otherwise abstain. If the angular cap is valid then neither declaration can be wrong relative to this directional estimand. It is not a claim about attribution faithfulness. If archived maps are noisy, \eqref{eq:archive-bound-v3} explicitly includes their error; the ERI-S analysis of the main paper covers the estimation of expected maps. Near-zero population norms can invalidate a direction estimate. For example, for nonzero $g$ and $\hat g$, $\|\hat g/\|\hat g\|-g/\|g\|\|\leq 2\|\hat g-g\|/\|g\|$, by adding and subtracting $\hat g/\|g\|$. No finite-sample population direction claim follows without a norm lower bound and an error bound.
-
-\paragraph{Calibration is not automatic.} A radius estimated from the $k=\lceil(n+1)(1-\alpha)\rceil$ order statistic of held-out angular errors (use $\pi$ if $k>n$) covers a new error with probability at least $1-\alpha$ when calibration and test errors are exchangeable conditional on the fitted archive; this follows from the uniform rank of the new error under random tie-breaking. This is marginal coverage for the specified population, not conditional coverage after arbitrary selection. Chronological drift, model changes and prediction-admissibility filtering can violate the required exchangeability. Thus our chronological experiment below is an empirical stress test, not a conformal guarantee. A deterministic radius or a separately justified time-uniform error envelope is needed for a certificate.
-
-\subsection{Conditional stochastic ERI-T candidate}\label{sec:stochastic-eri-t}
-Let $Z_t=\mathbf 1\{\|J_t\|>\tau\}$ on eligible observations. This operational definition is a thresholded discrepancy relative to a specified retained model, not an unobservable semantic claim that reasoning is harmful. The candidate reliability estimand is
-\begin{equation} R_t=1-\Pr(Z_t=1\mid\mathcal F_t),\label{eq:posterior-v3}\end{equation}
-where $\mathcal F_t$ comprises observations, active-model outputs and explanations, and any available archived reference information through $t$. One may replace $Z_t$ by a specified window event, such as at least one exceedance during a window; that is a different estimand and is not evaluated here. For a two-state Markov model with known conditional transitions $p_{ij,t}$ and emission densities $\ell_{j,t}(o_t)$, assume $p_{ij,t}$ is measurable with respect to the information before the current emission, and $o_t$ is conditionally independent of past observations given the current state and that context. If $\pi_{t-1}=\Pr(Z_{t-1}=1\mid\mathcal F_{t-1})$, then
-\begin{equation}\label{eq:filter-v3}
- q_t=(1-\pi_{t-1})p_{01,t}+\pi_{t-1}p_{11,t},\qquad
- \pi_t=\frac{q_t\ell_{1,t}(o_t)}{q_t\ell_{1,t}(o_t)+(1-q_t)\ell_{0,t}(o_t)}.
-\end{equation}
-This follows by total probability and Bayes' rule wherever the denominator is positive. With the correct joint model and filtration, $\pi_t$ is calibrated in the sense $\mathbb E[Z_t\mid \pi_t]=\pi_t$ by iterated expectation. Neither correctness nor calibration is implied by a fitted HMM or by high AUROC. The replay uses a logistic estimate of emission odds divided by the training prevalence odds, constant transitions estimated from past labels, and explicit resets at session or admissibility gaps. This is only an approximate filter; the emission assumptions are not established, and the paired replay prevalence is artificial. We therefore retain ERI-T rather than use \eqref{eq:posterior-v3} on the basis of the present results.
-
-\begin{proposition}[Conditional sequential alarm bound]\label{prop:temporal-eprocess}
-Let $S_t\in[0,1]$ be an adapted, prespecified score, e.g., $L_t/2$ including a fixed convention for ineligible observations. Under a null satisfying $\mathbb E[S_t\mid\mathcal F_{t-1}]\leq m_t$, for predictable $m_t\in(0,1]$ and predictable $0\leq\lambda_t\leq1/m_t$, the process
-\begin{equation} E_0=1,\qquad E_t=E_{t-1}\{1+\lambda_t(S_t-m_t)\}\label{eq:eprocess-v3}\end{equation}
-is a nonnegative supermartingale and $\Pr_0(\sup_t E_t\geq 1/\alpha)\leq\alpha$.
-\end{proposition}
-\begin{proof}
-The factor is nonnegative because $S_t\geq0$ and $\lambda_t m_t\leq1$. Its conditional expectation is at most one. Multiplying by the nonnegative predictable $E_{t-1}$ establishes the supermartingale property. Stop at the first crossing of $1/\alpha$ or at a finite horizon $n$; the stopped expectation is at most one and nonnegativity gives crossing probability at most $\alpha$. Let $n$ increase and use monotone convergence of the crossing events. This is the standard nonnegative-supermartingale argument \citep{howard2020uniform}, applied to a specified explanation score. The null bound must hold for the actual sequential protocol, including selection; fitting $m_t$ from the same stream does not automatically establish it. No real-data anytime-valid alarm guarantee is asserted in this paper.
-\end{proof}
-
-\subsection{Operational replay and reference-approximation results}\label{sec:temporal-replay-v3}
-We evaluate the above diagnostics on recorded NordicDat and deduplicated CICV5G covariates and measured delay outcomes. Older and updated 64-by-32 MLPs are fit on earlier days and on those days plus the next day, respectively. Updates are retrospective interventions, not recorded deployment updates. For the original paired diagnostic we cap each test day at 4000 observations; common prediction admissibility and nonzero maps leave 39,790 of 46,174 chronological comparisons over 13 days. The decomposition holds numerically to $2.22\times10^{-16}$. Mean day-level cancellation fractions, $\Pr(\|\delta\|<\|J\|)$, are 0.361 and 0.330 for NordicDat and CICV5G respectively (\cref{fig:shadow-v3}). This shows the interpretation problem, not that a detector has found harmful changes. ERI-T, historical-window, regime calibration and sequential EWMA/CUSUM comparisons on actual cell or delay-state transitions remain mixed. Physical events are not labels of explanation failure.
-
-\begin{figure}[!htbp]
-\centering\includegraphics[width=.88\linewidth]{figures_v3/shadow.pdf}
-\caption{Retained-model replay: mean day-level directional discrepancy for the input component, update component, and total temporal change. The cancellation fraction is measured separately; the norms are not additive. Retrospective model updates, not deployment logs.}\label{fig:shadow-v3}
-\end{figure}
-
-\paragraph{Archive-only approximation.} When the historical model is unavailable at monitoring time, approximate $c$ by the average direction of five nearest archived input--map pairs. Earlier-day archives and a fixed standardized feature representation are used; the actual old model is retained for evaluation. Mean day-level Spearman correlations with exact $\|J\|$ are 0.433 on NordicDat, 0.483 on CICV5G and 0.206 on a separate El Ni\~no monthly series (1950--2010; predict next-month sea-surface temperature exceeding 25$^\circ$C, with a purged training boundary). This last task is longitudinal and has good predictive discrimination in the later replay, but updates are still experimental, not independently recorded regime changes. The previous-old-map oracle-history baseline has respective correlations 0.720, 0.988 and 0.415; that baseline is not available in a general reference-free deployment. We do not claim that nearest-neighbor archives resolve identification.
-
-\paragraph{Empirical interval stress test.} For each day we fit the archive on the first 70\% of the preceding day and estimate a nominal 90\% angular radius on the remaining 30\%, before evaluating up to 2000 chronologically held-out observations. The same-input admissibility rule is applied to test pairs. Mean day-level discrepancy-interval coverage is 0.860 (NordicDat), 0.730 (CICV5G), and 0.982 (El Ni\~no); mean interval widths on the $[0,2]$ scale are 1.406, 0.503, and 0.846. The low coverage on some days is decisive evidence against treating historical calibration as a distribution-free certificate. Across the respective datasets, the observed false-declaration counts among decisive pairs are 147/458, 3561/7326, and 3/5 (descriptive, dependent observations); the small El Ni\~no denominator should not be generalized. \Cref{fig:interval-v3} reports every day, including catastrophic failure. The conditional assumptions of \cref{prop:temporal-interval,prop:temporal-eprocess} are deliberately not claimed to hold here.
-\begin{figure}[!htbp]
-\centering\includegraphics[width=.96\linewidth]{figures_v3/interval.pdf}
-\caption{Empirical coverage and decisive fraction of the archive-only angular interval across chronological evaluation blocks. The horizontal line denotes the nominal radius coverage, not a guaranteed test coverage.}\label{fig:interval-v3}
-\end{figure}
-
-\paragraph{Stochastic replay.} To test the proposed score, replay each held-out network day in unchanged and updated branches on identical inputs (up to 2000 observations per branch). The label is a same-input old-to-new directional discrepancy greater than $\tau=0.30$; unchanged-branch labels are zero. We require common same-input and adjacent active-model admissibility and nonzero maps. The reference approximation uses only maps from the earlier archive; the exact old-model evaluation on current inputs supplies labels in the updated branch, not predictor features. The probability model is trained on at least two prior nonempty replay days. We compare conventional features (input, prediction, raw attribution, magnitude, archived raw discrepancy and neighbor radius), directional features (consecutive directional discrepancy, archived directional discrepancy and radius), and their combination, with identical logistic calibration and transition-filter machinery. Only seven test days contain eligible two-class evaluation (six CICV5G, one NordicDat; 25,050 branch-observation records). Several delay predictors have poor AUROC or one-class test days, and no labels reflect naturally deployed harmful changes. Mean day-level metrics are in \cref{tab:stochastic-v3} and \cref{fig:stochastic-v3}. The CICV5G directional filter improves discrimination modestly relative to the directional logistic model, but worsens Brier score and log loss; it fails to generalize on NordicDat. The very persistent state transitions and day-dependent prevalence can induce extreme probabilities. Directional features add information in one dataset, but the posterior cannot be considered calibrated or externally validated. We preserve all results, including the conventional and combined-feature filters.
-\begin{table}[t]\centering\small
-
-\input{tables/stochastic_v3.tex}
-\caption{Exploratory stochastic replay, day-macro-averaged AUROC, AP, Brier score and log loss. Lower is better for the latter two. Six CICV5G days versus one NordicDat day; no independent packet-level significance tests.}\label{tab:stochastic-v3}
-\end{table}
-\begin{figure}[!htbp]\centering\includegraphics[width=.96\linewidth]{figures_v3/stochastic.pdf}
-\caption{Day-level discrimination and probability loss for the stochastic candidate and its memoryless directional baseline. Improving ranking need not improve calibration.}\label{fig:stochastic-v3}
-\end{figure}
-
-
-\subsection{Window-level conditional discrepancy: recognition and forecasting}\label{sec:window-v3}
-A pointwise event is not the same as persistent drift. For nonoverlapping complete windows of $w$ eligible observations, let $C_{t} = \sum_{s\in W_t}Z_s$ and $Y_t=\mathbf 1\{C_t\geq k\}$. The window-level reliability estimand for recognition is $1-\Pr(Y_t=1\mid\mathcal F_t)$, and its forecast counterpart is $1-\Pr(Y_{t+1}=1\mid\mathcal F_t)$, where $\mathcal F_t$ now ends at the last observation of window $W_t$. These are distinct tasks; neither may use future observations. Their interpretation is tied to the chosen discrepancy threshold and count rule, not to an unspecified notion of trust.
-
-\paragraph{Exact count-state recursion under a specified model.} The two-state model in \eqref{eq:filter-v3} can be augmented with the count within the current window. At observation $s$ within a window, let $A_s(j,c)=\Pr(Z_s=j,C_s=c\mid\mathcal F_s)$, where $C_s$ counts exceedances since the window began. Reset the count to zero just before the first observation while retaining the previous filtered state probabilities. Under the stated Markov and emission assumptions,
-\begin{equation}\label{eq:count-filter-v3}
- A_s(j,c)=\frac{\ell_{j,s}(o_s)\sum_{i=0}^1 p_{ij,s} A_{s-1}(i,c-j)}
- {\sum_{j'=0}^1\sum_{c'}\ell_{j',s}(o_s)\sum_{i=0}^1 p_{ij',s} A_{s-1}(i,c'-j')},
-\end{equation}
-with out-of-range counts assigned zero. Indeed, the prior for $(j,c)$ is the sum over states $i$ with previous count $c-j$; multiplying by the conditional likelihood and normalizing is Bayes' rule. Induction gives the joint filtered law. At the end of the window, $\Pr(Y_t=1\mid\mathcal F_t)=\sum_{j=0}^1\sum_{c\geq k} A_s(j,c)$. Forecasting the next complete window without its emissions uses the analogous transition-only recursion with known future transition probabilities (or integration over future context under a specified model). This is a standard state augmentation, not a novelty claim about hidden Markov models. It is not the estimator evaluated below.
-
-\paragraph{Direct conditional window test.} Given the pointwise filter's calibration failure, we also fit a simpler discriminative model that estimates the two window probabilities directly, avoiding an assumption that consecutive score emissions are conditionally independent. This exploratory follow-up uses the same saved replay records. Break trajectories at branch, session, day, missing index or gap exceeding 5 seconds, then form nonoverlapping windows of ten consecutive eligible observations. Discard incomplete windows. The target is $k=5$ or more exact retained-model directional discrepancies exceeding 0.30 within a window. All methods require a previous complete window; next-window forecasts require the next window to be in the same contiguous segment. Each feature family is given the same mean and maximum descriptors, and the history version additionally uses the preceding window's descriptors and differences of means. Fit separate logistic models on earlier replay days, with a minimum of two earlier days; no test window's labels enter the predictor. Compare a training-prevalence baseline, conventional, directional and joint descriptors, with and without history. The window length and threshold are fixed design choices, not identified physical timescales.
-
-Of 3,922 complete windows constructed before history and split restrictions, evaluation includes 2,666 CICV5G and 62 NordicDat recognition windows; the corresponding forecast counts are 2,630 and 48. On CICV5G, directional history recognition has mean day-level AUROC 0.896 and Brier 0.128 versus conventional history 0.548 and 0.242; directional current-window recognition gives 0.878 and 0.129. For the next-window forecast, directional history yields 0.861 and 0.125, directional current-window descriptors yield 0.876 and 0.126, and conventional history yields 0.508 and 0.229. Thus history does not consistently improve over simpler directional descriptors. On NordicDat, directional history yields AUROC 0.477 (recognition) and 0.497 (forecast); the single eligible evaluation day has very few windows. Training-prevalence Brier scores are 0.139/0.138 on CICV5G and 0.247/0.249 on NordicDat, for recognition/forecast respectively. The history model beats the prevalence baseline on CICV5G but not on NordicDat. The proper-score means include all seven CICV5G test days, while AUROC and AP omit the single-class day. These are macro-averages over held-out replay days, with correlated paired branches and artificially defined labels. The data were already examined in the earlier experiments; these results cannot confirm generalization or deployment probability calibration. No new estimator replaces ERI-T. The main evidence is that directional information can support conditional forecasting in a particular setting, while model/source shift and reference uncertainty remain unresolved.
-\begin{figure}[!htbp]\centering\includegraphics[width=.96\linewidth]{figures_v3/window_followup.pdf}
-\caption{Direct conditional window recognition and next-window forecasting. All feature families use the same ten-observation windows and logistic models. CICV5G has seven evaluation days (six with both classes for AUROC and AP); NordicDat has only one. The history variant uses two complete windows, and no future features. Results are exploratory and use scheduled retrospective model updates on real data.}\label{fig:window-v3}
-\end{figure}
-\FloatBarrier
-
-
-\section{Temporal Inference with Random Explainers}\label{sec:temporal-v6}
-This section applies the correction of the main paper to changes over time. It separates three questions: estimating a change of the expected map, classifying changes, and inferring physical events.
-
-\begin{proposition}[Mean and variance of the replicate statistic]\label{prop:temp-replicate-v6}
-Conditional on a fixed pair of inputs, models and explanation protocol, let $D_1,D_2$ be independent replicate differences with common mean $\delta$ and finite covariance matrices $C_1,C_2$. Then $Q=D_1^\top D_2$ satisfies
-\[
-\E Q=\|\delta\|^2,\qquad
-\operatorname{Var}(Q)=\delta^\top(C_1+C_2)\delta+\tr(C_1 C_2).
-\]
-The equal-compute averaged statistic $A=\|(D_1+D_2)/2\|^2$ has expectation $\|\delta\|^2+\tr(C_1+C_2)/4$.
-\end{proposition}
-\begin{proof}
-Write $D_j=\delta+e_j$ with independent mean-zero $e_j$. Expand $Q=\|\delta\|^2+\delta^\top e_1+\delta^\top e_2+e_1^\top e_2$. The last three terms have zero expectation and are pairwise uncorrelated by independence and zero means. Their variances are $\delta^\top C_1\delta$, $\delta^\top C_2\delta$ and $\E[e_1^\top C_2 e_1]=\tr(C_1C_2)$. Expanding the averaged statistic yields the stated trace bias.
-\end{proof}
-For a retained reference model, the same proposition applies to the same-input model contrast, with independent replicate differences across the two models. It targets squared \emph{raw population} change; it is not an unbiased estimator of normalized population direction, nor does it replace directional ERI-T. Normalized population quantities require separate norm estimates and denominator diagnostics as in ERI-S. Negative $Q$ values remain in the analysis.
-
-\begin{proposition}[Conditional sequential alarm for bounded replicates]\label{prop:temp-alarm-v6}
-Suppose every attribution call has Euclidean norm at most $B$, with $B$ known, positive and fixed. At each step the input pair, model pair and tolerance $\tau_t\geq0$ are selected before fresh independent replicate draws, and the conditional null is $\E[Q_t\mid\mathcal F_{t-1}]\leq\tau_t$. For predictable $\lambda_t\geq0$, define
-\[
-E_0=1,\qquad E_t=E_{t-1}\exp\{\lambda_t(Q_t-\tau_t)-8\lambda_t^2 B^4\}.
-\]
-Under the conditional null at every step, $\Pr(\sup_t E_t\geq1/\alpha)\leq\alpha$ for $0<\alpha<1$.
-\end{proposition}
-\begin{proof}
-By the triangle and Cauchy--Schwarz inequalities, $Q_t\in[-4B^2,4B^2]$. Conditional Hoeffding's lemma for a variable in an interval of length $8B^2$ bounds its centered exponential moment by $\exp(8\lambda_t^2B^4)$. Combining this with the conditional mean bound yields a conditional expected factor at most one. The product is a nonnegative supermartingale starting at one; Ville's inequality gives the claimed crossing bound.
-\end{proof}
-This result permits nonstationary inputs and models under the stated conditional null. It does not assert that this null describes a real deployment or that a practically tight $B$ is available. Reusing the previous noisy explanation across successive comparisons may violate the conditional mean assumption: fresh calls at both endpoints are required by this construction. The guarantee concerns the probability of crossing at least once under the global null, not detection power or the false-discovery rate after repeated resets. For stochastic gradient maps of a fixed finite ReLU network a deterministic bound on the logit gradient is the product of layer spectral norms, which may be loose. The sequential guarantee has not been empirically validated here.
-
-\paragraph{Matched-compute real-covariate pilot.} On the four NordicDat and nine deduplicated CICV5G evaluation days, train a 64--32 ReLU MLP on days preceding the immediately previous day, with 6,000 randomly sampled training observations at most and 16 passes. The target is measured delay exceeding 100 ms. For the first 1,200 test rows per day select up to 384 evenly spaced same-session adjacent pairs satisfying the prediction-admissibility rule and time gap at most five seconds. Evaluate SmoothGrad of the logit with independent Gaussian noise of standard deviation 0.5 in standardized coordinates. For each of five explainer seeds, compare $Q$ against $A$ at the same $2n$ draws per endpoint for $n=4,16,64$. The reference squared distance uses independent 512-draw means per endpoint, not an exact oracle. A second independent 512-draw reference measures reference variability. A same-input control uses fresh independent draws at both endpoints. AUROC distinguishes this control from actual consecutive-input comparisons; these are not labels of real model changes or explanation failure.
-
-\begin{table}[htbp]\centering\small
-
-\begin{tabular}{llrrr}\toprule
-Dataset & $n$ & Signed error & RMSE & AUROC\\\midrule
-CICV5G & 4 & .1533/-.0019 & .2314/.2244 & .503/.501\\
- &16 & .0371/-.0021 & .0625/.0611 & .509/.505\\
- &64 & .0075/-.0022 & .0202/.0211 & .506/.506\\
-NordicDat &4 & .0540/.0003 & .0849/.0731 & .757/.723\\
- &16 & .0120/-.0015 & .0310/.0296 & .853/.834\\
- &64 & .0025/-.0007 & .0153/.0152 & .911/.901\\\bottomrule
-\end{tabular}
-\caption{Macro-average over day and explainer seed; 384 selected comparisons per day. Signed errors and RMSE relative to the finite reference. Each entry gives averaged/corrected.}\label{tab:temp-noise-v6}
-\end{table}
-\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{figures_v6/self_noise.pdf}
-\caption{Temporal self-noise audit at matched compute. Correction removes much of the average positive error at low budget but does not improve discrimination of same-input controls versus consecutive observations. Results are descriptive, not independent pair-level inference.}\label{fig:temp-noise-v6}
-\end{figure}
-Correction reduces absolute signed error at all tested budgets in both datasets and lowers RMSE at budgets 4 and 16. At 64 samples the CICV5G RMSE is worse. Approximately half the corrected CICV5G estimates are negative. The CICV5G discrimination is near chance and NordicDat discrimination is lower after correction at every tested budget. Several day-level predictors have poor AUROC or only one class in the evaluated prefix; the finite reference is noisy, particularly relative to small CICV5G changes. This pilot uses previously examined datasets, a fixed model per day, real chronological covariates but controlled explainer noise, and no independent deployment labels. It establishes neither calibrated stochastic reliability probabilities nor a superior alarm. Estimation and detection objectives must remain separate.
-
-\paragraph{Retained-model replay at matched compute.} A separate follow-up trains the old model as above and a new model on all days strictly before the test day, using the old model's feature preprocessing. Compare their SmoothGrad maps at identical real test inputs against a same-model, same-input null using fresh replicate draws. Select up to 384 evenly spaced prediction-admissible rows from the first 1,200 observations of each held-out day. One NordicDat split has fewer than 16 admissible rows and is omitted by the predeclared block-size rule, leaving 12 evaluation days and 4,608 selected input comparisons. Each of five seeds uses $n=4,16,64$ draws per replicate and independent 512-draw reference estimates. Compare individual scores and means of 16 disjoint consecutive selected rows within each day. Blocks are not fixed-duration windows, and may cross session boundaries. The target is a scheduled retraining intervention versus an unchanged model, not a ground-truth label of harmful explanation drift. On CICV5G at $n=4$, averaged versus corrected pointwise AUROC is .960/.942 and block AUROC .9988/.9998; on NordicDat the corresponding pointwise AUROC is .988/.977 and both block AUROCs are 1.000. The signed errors at that budget are .1379/-.0016 (CICV5G) and .0534/-.0011 (NordicDat), supporting the noise-bias argument. At $n=16,64$ both methods discriminate the controlled comparison almost perfectly. The strong block result is not evidence that correction universally improves detection: averaging has nearly the same block performance. Predictive quality and coverage vary, with some test prefixes containing a single class or yielding poor AUROC. These are exploratory retrospective model-update replays.
-\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{figures_v6/model_update.pdf}
-\caption{Same-input retained-model comparison with stochastic explanations. Both equal-compute methods distinguish substantial scheduled model updates from same-model controls; the main advantage of correction is reduced average signed error, not discrimination. Block AUROC uses 16 selected rows per block and is not a prospective alarm metric.}\label{fig:temp-update-v6}
-\end{figure}
-\paragraph{Sequential power boundary.} Use the spectral-norm product bound $B$ (maximum over the two models), $\tau_t=0$, fixed $\lambda_t=1/(8B^4)$ and threshold $1/\alpha=20$. Under the unchanged-model control, fresh same-input replicate differences have mean zero. The implemented corrected alarm crosses the threshold in none of the 180 day--budget--seed null paths and also in none of the corresponding update paths. This is an empirical power failure, not a successful detector: the deterministic bounds (approximately 7.1--10.8) yield a conservative exponential penalty. The experiment does not validate an arbitrary estimated norm bound, nor establish independent null-path inference. It motivates variance-adaptive, conditionally justified evidence processes rather than arbitrary reductions of $B$ or tuning the threshold on test outcomes.
-\FloatBarrier
-
-\FloatBarrier
-
-\subsection{Two null hypotheses for sequential monitoring}
-We now distinguish a mean-change null from a stronger unchanged-explanation-law null. The $Q_t$ statistic and independent-call assumptions are those in \cref{prop:temp-replicate-v6,prop:temp-alarm-v6}. The results below apply standard martingale concentration and betting ideas (see \citealp{howard2021v7}) to the temporal replicate experiment; the novelty of generic sequential inference is not claimed.
-\begin{proposition}[Variance-envelope sequential evidence]\label{prop:v7-bennett}
-At each time step, condition on the past and the chosen comparison before fresh draws. Suppose $\E[Q_t\mid\mathcal F_{t-1}]=q_t\le\tau_t$, $Q_t-q_t\le c_t$ for predictable $c_t>0$, and $\operatorname{Var}(Q_t\mid\mathcal F_{t-1})\le v_t$ for a predictable valid variance envelope. For predictable $\lambda_t\ge0$, define
-\[
- E_t=\prod_{s=1}^t\exp\left\{\lambda_s(Q_s-\tau_s)-\frac{v_s}{c_s^2}\big(e^{\lambda_s c_s}-1-\lambda_s c_s\big)\right\}.
-\]
-Then $\Pr(\sup_t E_t\ge1/\alpha)\le\alpha$ under the conditional null at every step. For fresh independent means of $n_t$ i.i.d. atomic vectors of norm at most $B$, chosen predictably, the replicate differences obey $\tr C_j\le2B^2/n_t$. Under the raw squared-mean-change null $q_t\le\tau_t$, valid choices are
-\[
- c_t=4B^2,\qquad v_t=4\tau_t B^2/n_t+4B^4/n_t^2.
-\]
-\end{proposition}
-\begin{proof}
-Let $X=Q_t-q_t$. Taylor's integral remainder gives, for $x\le c_t$ and $\lambda\ge0$,
-\[
- e^{\lambda x}-1-\lambda x
- =\lambda^2x^2\int_0^1(1-u)e^{\lambda u x}\,du
- \le\frac{x^2}{c_t^2}(e^{\lambda c_t}-1-\lambda c_t).
-\]
-Conditional mean zero and the variance upper bound, followed by $1+x\le e^x$, give a conditional moment bound. Since $q_t\le\tau_t$, each factor has conditional expectation at most one. The nonnegative product supermartingale and Ville's inequality yield the crossing guarantee. For the specified sample means, $Q_t\le4B^2$ and $q_t\ge0$, so the centered upper bound holds. From \cref{prop:temp-replicate-v6}, $\delta^\top(C_1+C_2)\delta\le\tau_t(\tr C_1+\tr C_2)$ and $\tr(C_1C_2)\le\tr C_1\tr C_2$. Substitute the trace bounds. Predictable sampling is allowed; reusing a sampled endpoint across steps or plugging in an unverified same-step variance estimate is not justified by this proof.
-\end{proof}
-The variance envelope exploits the $n_t^{-2}$ null variance for identical means, but a large deterministic norm bound and one-sided support may still yield low power. A fixed mixture of valid evidence processes is also valid; choosing the best process after observing the path is not.
-\begin{proposition}[Exact-law sequential sign evidence]\label{prop:v7-sign}
-Under the stronger conditional null that the two endpoint call distributions are identical, with fresh independent replicate differences at each step, let $S_t=\operatorname{sign}(Q_t)$, with ties equal to zero. For any predictable $0\le\gamma_t<1$,
-\[
- E_t^{\rm sign}=\prod_{s=1}^t (1+\gamma_s S_s)
-\]
-is a nonnegative martingale starting at one and has the same anytime crossing bound. A fixed mixture over several such bets retains the guarantee.
-\end{proposition}
-\begin{proof}
-A difference of independent identically distributed endpoint draws is symmetric about zero. Conditional on the independent second difference, the inner product $Q_t$ is symmetric. Thus its sign has conditional mean zero including ties. Each betting factor is nonnegative and has conditional expectation one; use the martingale property and Ville's inequality. The mixture result follows by linearity of conditional expectation.
-\end{proof}
-The exact-law null is strictly narrower than equality of population means. As a counterexample to extending this guarantee to arbitrary mean-zero differences, let each independent scalar difference equal 1 with probability .9 and $-9$ with probability .1. Its mean is zero, but the product sign is positive with probability .82 and negative with probability .18, so the sign bet has positive mean drift. The two endpoint laws can generate this example with one endpoint deterministic. The sign process tests a distributional equality null and is not a calibrated probability of harmful change, a test of arbitrary bounded mean shifts, or a measure of explanation faithfulness. Failure to reject neither null proves stability.
-
-\paragraph{Sequential replay.} Repeat the retained-model protocol above on 12 eligible measurement days (9 CICV5G, 3 NordicDat), using the same fixed sampled inputs, training procedure, explainer seeds, budgets $n=4,16,64$ and fresh calls per comparison. The changed condition is a scheduled retrospective training update on actual measured-delay data; the null is an unchanged model evaluated twice on the same input. Each path has 384 observations. Compare the original fixed Hoeffding rule, the variance-envelope Bennett mixture with six fixed values $\lambda c\in\{.125,.25,.5,1,2,4\}$, and the exact-law sign mixture with four fixed bets $\gamma\in\{.1,.25,.5,.75\}$. All mixtures are equally weighted and the threshold is 20 for each detector separately; no combined-test guarantee or multiple-reset claim. Use the product of model-layer spectral norms as $B$ for the logit gradient. No testing of an external deployment record is implied.
-\begin{table}[htbp]\centering\small
-
-\begin{tabular}{lrrr}\toprule
-Detector & Null alarms & Update alarms & Median update crossing\\\midrule
-Hoeffding&0&0&--\\
-Bennett mixture&0&10&310.5\\
-Exact-law sign mixture&5&180&8\\\bottomrule
-\end{tabular}
-\caption{Replay alarm counts (180 null paths and 180 update paths per detector); conditional nulls differ as described in the text. Median first crossing is conditional on an alarm, in selected-observation units.}\label{tab:v7-t}
-\end{table}
-\begin{figure}[htbp]\centering\includegraphics[width=.95\linewidth]{figures_v7/sequential_detection.pdf}
-\caption{Retrospective same-input retraining replay. The exact-law sign process has high power against these large controlled updates at all budgets. Its null is narrower than the population-mean null of the other processes. Alarm proportions are descriptive over correlated days, budgets and explainer seeds, not independent Bernoulli coverage estimates.}\label{fig:v7-t}
-\end{figure}
-The Bennett mixture crosses on 10 of 45 CICV5G paths at $n=64$ and no other updates, so the general mean-null guarantee still has a significant power limitation. The sign mixture detects every update path and has five null alarms, with a median first crossing of eight selected observations. This is a useful controlled result, not proof of power for subtle, function-preserving or harmful changes. For large changes both ordinary averaging and correction already showed strong block discrimination; the new result is the sequential exact-law test with a stated conditional guarantee. Predictive quality varies in the replay. The signs alone lose magnitude information, and a change in stochastic explanation noise can invalidate the exact-law null without a population directional change. External longitudinal validation, comparison against matched established sequential distribution tests, and calibrated practical uncertainty sets remain open. We retain ERI-T and present these as conditional monitoring diagnostics rather than a replacement scalar.
-\FloatBarrier
-
-
-\section{Exploratory Studies on Chronological Data}
-\label{app:journalstream}
-These exploratory tests follow plans written before execution. They are not independent confirmatory replications, and they do not change the failed CIFAR-10 criterion for ERI-D in \cref{app:axisval}. We use two historical series from the Statsmodels package: weekly Mauna Loa atmospheric carbon dioxide observations and quarterly US macroeconomic observations. The data are replayed in chronological order, not collected live from a user device. All measurement corruptions are controlled transformations of real observations, not evidence of naturally occurring distribution shifts. The data sources, code, all seed-level results and fixed-seed block-bootstrap outputs accompany this supplement.
-
-\paragraph{Protocol.} For carbon dioxide, the task is the sign of the next weekly change using 12 past weekly differences (four groups of three); windows with missing observations are discarded. For macroeconomics, the task is the sign of next-quarter real GDP growth, with two lags of seven log-differenced economic variables and three differenced variables (ten groups). We use ordered train/calibration/test segments with purges of 13 and 3 raw time indices respectively. Training/calibration/test sample counts are 1194/389/403 and 117/37/40; the calibration segment is reserved and not used for tuning. Normalization uses training statistics only. Regularized logistic regression and ten independently initialized tanh MLPs per stream use fixed hyperparameters. The ten seeds quantify variation across initialization, not ten independent datasets. Test AUROC for logistic/MLP is 0.763/0.750 on carbon dioxide and 0.494/0.621 on macroeconomics (MLP means); the small macroeconomic test and weak predictive discrimination limit interpretation.
-
-\paragraph{ERI-D.} Six transformations are applied to standardized input windows: additive Gaussian measurement noise, uniform additive offset, multiplicative scale, temporal smoothing, group removal, and a single-coordinate impulse. For each, we evaluate signed-logit Saliency, Grad$\times$Input and 64-midpoint integrated gradients (IG), plus Random and Constant controls. The original normalized Euclidean attribution distance and admissibility thresholds are unchanged. The model-only target is total-variation change of the normalized absolute group-ablation logit-drop profile. Two reference interventions are used: zero in training-standardized coordinates, and a within-window relative mean (across all lag values for carbon dioxide, within each variable for macroeconomics). The latter is not equivalent to zero and can make the evidence profile degenerate. Zero-sum profiles are excluded from the association, not from the admissibility coverage. Distances are pooled over admissible pairs with one transformation per input (joint estimand). Correlations compare identical valid pairs; constant scores or targets are undefined. All seeds, references and methods are in the repository.
-
-\begin{table}[ht]
-\centering\small
-
-\begin{tabular}{lccccc}\toprule
- & \multicolumn{2}{c}{Zero reference} & \multicolumn{2}{c}{Relative reference} & Coverage\\
-Transformation & IG & Input & IG & Input & \\\midrule
-Noise & .42 & .17 & .37 & .19 & .69\\
-Offset & .40 & -- & .29 & -- & .59\\
-Scale & .34 & -.14 & .18 & -.13 & .89\\
-Smoothing & .33 & .20 & .27 & .24 & .59\\
-Group removal & .46 & .26 & .37 & .30 & .59\\
-Impulse & .40 & -- & .33 & -- & .74\\
-Natural next window (T) & .19 & .11 & .14 & .15 & .43\\\bottomrule
-\end{tabular}
-\caption{Exploratory ERI-D and ERI-T on real carbon dioxide observations: ten-seed mean Spearman correlation of IG and input distance with model-evidence change, and admissibility coverage (MLP). Dashes indicate an undefined constant-input-distance comparison.}\label{tab:journalstream}
-\end{table}
-For the fixed representative MLP seed 0, paired moving-block bootstrap contrasts for IG minus input-distance correlation (500 draws; 12 retained test rows per block) on carbon dioxide were positive under noise, scale and group removal for both references. For example noise gave 0.319 [0.200,0.461] for zero and 0.140 [0.047,0.260] for relative fill. Smoothing and natural-next-window contrasts included zero for both references. The block intervals are descriptive, unadjusted, conditional on this fitted model and the observed series; gaps among retained windows and overlap across lagged inputs motivate sensitivity to longer blocks in a future study. Seed-mean results in \cref{tab:journalstream} are not the same estimand as the seed-0 intervals. The fixed-norm transformations cannot be compared to input distance by rank correlation; probability-change comparisons are in the repository. Linear Saliency is constant and cannot track evidence shifts. On macroeconomics, IG--evidence associations are often stronger for zero fill than for relative fill, but the test size is only 40 and the linear model has near-chance AUROC. We do not claim the ERI-D criterion is met, nor that ERI-D measures explanation quality independent of the chosen evidence intervention.
-
-\paragraph{ERI-T.} We compare naturally consecutive retained windows only when the underlying raw indices are consecutive. On carbon dioxide, ten-seed mean IG correlation is 0.19/0.14 for zero/relative reference versus 0.11/0.15 for input distance. In macroeconomics, the corresponding values are 0.15/$-0.29$ versus 0.32/0.05. These results provide external exploratory evidence of the difficulty of interpreting ordinary temporal change, not a successful replication of the controlled evidence-switch test. Coverage is approximately 0.43 and 0.67 for the MLPs respectively.
-
-\paragraph{ERI-R.} We select the most positively correlated feature pair using training data only (correlations 0.318 and 0.828). With the original exact-copy reference and sum projection, ten-seed MLP IG unprojected distances on carbon dioxide are 0.286, 0.167, 0.036, 0 for interpolation strengths 0, 0.5, 0.9, 1; projected values are 0.287, 0.169, 0.038, 0. Macroeconomic distances are 0.031, 0.015, 0.003, 0, with nearly identical projected distances. The interpolation converges to its reference as expected; there is no demonstrated advantage of projection in these models. Feature correlation alone does not establish causal redundancy, and the test is a controlled modification of real windows rather than a natural credit-switch test.
-
-\paragraph{ERI-M.} Fixed-input comparisons of successive saved training checkpoints (epochs 80--120 and 120--160) keep the original prediction-compatibility rule. Carbon dioxide IG--evidence correlations are 0.496/0.383 under zero fill and 0.395/0.305 under relative fill; probability-change correlations are 0.140/0.111 and 0.093/0.108. Macroeconomic correlations are positive for both references (0.645/0.689 and 0.392/0.275), but the held-out sample is small. Exact hidden-unit permutation at epoch 160 preserves the function and deterministic maps up to numerical precision in all seeds. These tests complement the earlier controlled studies; they do not establish prospective model-selection benefit.
 
 
 \bibliography{refs}

@@ -9,7 +9,6 @@
 \usepackage{placeins}
 \usepackage{algorithm}
 \usepackage{algorithmic}
-\usepackage{xr}
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{mathtools}
@@ -30,27 +29,23 @@
 \input{tables/numbers_rw}
 \input{tables/numbers_rep}
 \input{tables/numbers_ho}
-% link borders off; correct names for theorem-like environments in cross-references
+% link borders off
 \hypersetup{pdfborder={0 0 0}}
-\makeatletter
-\@for\@tempa:=lemma,proposition,remark,corollary,definition\do{%
-  \expandafter\let\csname\@tempa\endcsname\relax
-  \expandafter\let\csname end\@tempa\endcsname\relax}
-\makeatother
+% Correct names ("Proposition 2", not "Theorem 2") in cross-references.
+% LaTeX from 2026 on creates the alias counters itself; older versions need aliascnt.
 \usepackage{aliascnt}
-\newaliascnt{lemma}{theorem}
-\newtheorem{lemma}[lemma]{Lemma}
-\aliascntresetthe{lemma}
-\newaliascnt{proposition}{theorem}
-\newtheorem{proposition}[proposition]{Proposition}
-\aliascntresetthe{proposition}
-\newaliascnt{remark}{theorem}
-\newtheorem{remark}[remark]{Remark}
-\aliascntresetthe{remark}
-\newaliascnt{corollary}{theorem}
-\newtheorem{corollary}[corollary]{Corollary}
-\aliascntresetthe{corollary}
-\newaliascnt{definition}{theorem}
-\newtheorem{definition}[definition]{Definition}
-\aliascntresetthe{definition}
+\makeatletter
+\newcommand{\erialias}[2]{%
+  \@ifundefined{c@#1}{%
+    \expandafter\let\csname #1\endcsname\relax
+    \expandafter\let\csname end#1\endcsname\relax
+    \newaliascnt{#1}{theorem}%
+    \newtheorem{#1}[#1]{#2}%
+    \aliascntresetthe{#1}}{}}
+\makeatother
+\erialias{lemma}{Lemma}
+\erialias{proposition}{Proposition}
+\erialias{remark}{Remark}
+\erialias{corollary}{Corollary}
+\erialias{definition}{Definition}
 \raggedbottom

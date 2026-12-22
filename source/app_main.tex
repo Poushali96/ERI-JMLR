@@ -70,6 +70,14 @@ $N=\tfrac14\sum_{i,j}\|A_i-B_j\|^2-\tfrac12\|A_1-A_2\|^2-\tfrac12\|B_1-B_2\|^2$,
 \paragraph{Consistency.} If the inputs are independent, the terms are integrable, and $\E\|\mu\|^2>0$, the law of large numbers applies to the numerator and the denominator of $\hat R$ separately. The continuous mapping theorem then gives consistency of the ratio and its root. For a fixed pair with nonzero means, the same argument applies to $\hat d$ as the noise per call vanishes.
 
 
+\noindent\textbf{Proof of \cref{prop:shrink}.}
+We have $\E\|\bar A\|^2=\|\mu\|^2+\tr(S)/r$ and $\E\tr(S_A)=\tr S$, which gives the expectation. For Gaussian calls, $\bar A$ and $S_A$ are independent, and $\mathrm{Var}\,\tr(S_A)=2\tr(S^2)/(r-1)$. The mean squared error is therefore
+\[
+\mathrm{Var}\,\|\bar A\|^2+(1-\lambda)^2\frac{(\tr S)^2}{r^2}+\lambda^2\,\frac{2\tr(S^2)}{r^2(r-1)} .
+\]
+The first term does not depend on $\lambda$. The other two form a convex quadratic function, and setting its derivative to zero gives $\lambda^\star$. \hfill\BlackBox\\[2mm]
+In simulations with $r=2$ and $r=8$ and $D_{\mathrm{eff}}$ between 5 and 2{,}000, the best $\lambda$ on a grid of width 0.01 agreed with $\lambda^\star$ to within 0.01.
+
 \subsection{Finite-sample reliability of the denominator}
 \label{app:denom}
 \begin{proposition}[Denominator reliability]
@@ -114,7 +122,7 @@ For Gaussian errors, $\mathrm{Var}\,Q=4\mu^\top\Sigma\mu/m+2\tr(\Sigma^2)/m^2$. 
 \]
 It vanishes at fixed SNR as $D_{\mathrm{eff}}$ grows, and the same holds at $x'$. Bounded fourth moments alone are not sufficient. For example, let $\mu=\mu'$ be a unit vector and let the errors be $RZ/\sqrt D$ with $Z\sim\mathcal N(0,I_D)$ and an independent $R\in\{0,\sqrt2\}$, both values equally likely. Then $\rho=1$ and $D_{\mathrm{eff}}=D$, but $\E C\to[(1+1/\sqrt3)/2]^2\approx0.62$ instead of $\kappa c=1/2$.
 
-Attribution maps have thousands of coordinates, but their noise can lie in few directions. The effective dimension, not $D$, therefore decides how good the approximation is. In simulations with $c=0.8$, the error $|\E C-\kappa c|$ was 0.04--0.12 for $D_{\mathrm{eff}}\le2$, at most $0.009$ for $D_{\mathrm{eff}}=10$, and at most $0.002$ for $D_{\mathrm{eff}}=100$. A predicted \emph{distance} needs one more step: by Jensen's inequality $\E\sqrt{2-2C}\le\sqrt{2-2\E C}$, with equality only when $C$ is constant. Simulations, an audit of the ImageNet data, and the prospective test are in \cref*{S-app:snrtests,S-app:pooled} of the Online Appendix.
+Attribution maps have thousands of coordinates, but their noise can lie in few directions. The effective dimension, not $D$, therefore decides how good the approximation is. In simulations with $c=0.8$, the error $|\E C-\kappa c|$ was 0.04--0.12 for $D_{\mathrm{eff}}\le2$, at most $0.009$ for $D_{\mathrm{eff}}=10$, and at most $0.002$ for $D_{\mathrm{eff}}=100$. A predicted \emph{distance} needs one more step: by Jensen's inequality $\E\sqrt{2-2C}\le\sqrt{2-2\E C}$, with equality only when $C$ is constant. Simulations, an audit of the ImageNet data, and the prospective test are in \extref{S-app:snrtests,S-app:pooled} of the Online Appendix.
 
 \section{Experimental Setup}
 \label{app:setup}
@@ -161,7 +169,7 @@ unchanged). GradientSHAP: $n$ samples over the baseline set, no added noise.
 SmoothGrad: $n$ samples, noise standard deviation $0.1$ (pixels). The target is always the predicted class of the
 reference input.
 
-\paragraph{Other experiments.} Settings for the planted-patch models and the tabular models are in \cref*{S-app:setupmore} of the Online Appendix.
+\paragraph{Other experiments.} Settings for the planted-patch models and the tabular models are in \extref{S-app:setupmore} of the Online Appendix.
 
 \paragraph{Compute.} One Apple M1 GPU (PyTorch, MPS backend). One ResNet-18 epoch
 takes about 135\,s; the matched ImageNet study took about four days.
@@ -183,14 +191,16 @@ where $\Phi$ is the standard normal distribution function. The CNN has one convo
 
 \paragraph{Target and estimators.} The target is
 \begin{equation}
-R_\infty=\left(
+R_{\mathrm{pool}}=\left(
 \frac{\E_{x,x'}\|\mu(x)-\mu(x')\|_2^2}
 {\E_{x}\|\mu(x)\|_2^2}\right)^{1/2}.
 \label{eq:digits_target}
 \end{equation}
 The corrected estimator uses the product of independent changes, $\langle B_1-A_1,B_2-A_2\rangle$, in the numerator and $\langle A_1,A_2\rangle$ in the denominator, pooled over inputs. This numerator has the same expectation as $N$ in \cref{prop:corrected}. Averaging uses the same two calls. The budgets are nested: a larger budget extends the samples of a smaller one within a set of draws.
 
-\paragraph{Uncertainty and scope.} We resampled the ten sets of random draws 10{,}000 times. The error reduction relative to averaging is 86.1\% (95\% interval $[83.8,88.3]$) for the MLPs and 90.4\% ($[89.2,91.5]$) for the CNNs. These intervals are conditional on the trained models and the inputs. We ran the ten MLP sets after a favorable pilot, and we fixed the CNN protocol after that pilot but before seeing CNN results. The most stable setting is SmoothGrad with noise 0.3 for all six models. Its distance to the runner-up in $R_\infty$ is 0.024--0.025 for the MLPs and 0.030--0.037 for the CNNs. The two pairs that correction orders wrongly occur at $n=4$ and do not change the winner. No estimate was undefined.
+\paragraph{Uncertainty and scope.} We resampled the ten sets of random draws 10{,}000 times. The error reduction relative to averaging is 86.1\% (95\% interval $[83.8,88.3]$) for the MLPs and 90.4\% ($[89.2,91.5]$) for the CNNs. These intervals are conditional on the trained models and the inputs. We ran the ten MLP sets after a favorable pilot, and we fixed the CNN protocol after that pilot but before seeing CNN results. The most stable setting is SmoothGrad with noise 0.3 for all six models. Its distance to the runner-up in $R_{\mathrm{pool}}$ is 0.024--0.025 for the MLPs and 0.030--0.037 for the CNNs. The two pairs that correction orders wrongly occur at $n=4$ and do not change the winner. No estimate was undefined.
+
+\paragraph{Extended test.} The extended test (\cref{tab:extended}) uses the same architecture, split, and rules, with new training seeds 10--19, the Digits, Wisconsin Diagnostic Breast Cancer, and Wine data, and SmoothGrad with noise 0.1, 0.3, and 0.5. Wine has only 45 test inputs, and all are used. Test accuracies are 94.7--96.4\%, 95.8--98.6\%, and 97.8--100\%. SmoothGrad with noise 0.5 is the most stable setting for every network and both targets, so the test asks whether an estimator can recognize the smoothest explainer in spite of its noise. For $R_{\mathrm{pool}}$, correction succeeds in 84, 71, and 70 of 90 evaluations on the three data sets, and averaging in 30, 26, and 26. For $\Delta_S^{\mathrm{pop}}$, the numbers are 70, 63, and 58 against 29, 11, and 6. No estimate was undefined.
 \section{Additional Tables}
 \label{app:maintables}
 \cref{tab:sweep} gives the values behind \cref{fig:sweep}, and \cref{tab:imagenet,tab:sigma} those behind \cref{fig:imagenet}.
@@ -247,7 +257,9 @@ Result & Script\\
 Distance and admissibility rule; corrected estimators & \texttt{eribench/protocol.py}; \texttt{eribench/noisecorr.py}\\
 CIFAR-10 training and evaluation & \texttt{scripts/train\_cifar.py}, \texttt{scripts/eval\_cifar.py}\\
 Budget sweep (\cref{fig:sweep}) & \texttt{scripts/eval\_selfnoise.py}\\
-Ranking agreement (\cref{tab:tau}) & \texttt{scripts/analyze\_twolab.py}\\
+Ranking agreement (\cref{tab:tau}), same class & \texttt{scripts/analyze\_twolab.py}\\
+Ranking agreement (\cref{tab:tau}), full rule: inputs & \texttt{scripts/admissibility\_twolab.py}\\
+Ranking agreement (\cref{tab:tau}), full rule: analysis & \texttt{scripts/analyze\_twolab\_fullrule.py}\\
 Independent ImageNet reference & \texttt{scripts/eval\_imagenet\_reference.py}\\
 Five ImageNet models (\cref{tab:imagenet}) & \texttt{scripts/eval\_imagenet.py}\\
 Perturbation sizes (\cref{tab:sigma}) & \texttt{runner\_upgrade\_v3/eval\_imagenet\_matched.py}\\
@@ -256,6 +268,7 @@ Controlled tests of the four axes (\cref{tab:otheraxes}) & \texttt{scripts/eval\
 \midrule
 \multicolumn{2}{@{}l}{\emph{In} \texttt{experiments/digits/}}\\
 Exact-reference test (\cref{tab:digits_exact}) & \texttt{run\_mlp.py}, \texttt{run\_cnn.py}\\
+Extended exact-reference test (\cref{tab:extended}) & \texttt{run\_extended.py}\\
 \midrule
 \multicolumn{2}{@{}l}{\emph{In} \texttt{evidence/eri\_v9/}}\\
 Redundancy with identical functions & \texttt{r\_functional.py}\\

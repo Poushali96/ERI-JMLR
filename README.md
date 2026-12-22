@@ -13,9 +13,9 @@ Many explainers use random sampling and return different attributions for the sa
 
 1. measures how much an explanation changes along five axes: input noise (**S**), feature redundancy (**R**), time (**T**), distribution shift (**D**), and model updates (**M**);
 2. reports the self-noise by calling the explainer twice on the same input;
-3. estimates the change of the *expected* explanation from these calls, and reports when the estimate is undefined or clipped.
+3. estimates the change of the *expected* explanation from these calls, and abstains when too many estimates are undefined or clipped.
 
-ERI measures consistency, not correctness. The evidence is strongest for ERI-S. The other axes are tested in controlled settings, and the pre-declared criterion for ERI-D failed.
+ERI measures consistency, not correctness. ERI-S is the validated core. The other axes are explored in controlled settings, and the pre-declared criterion for ERI-D failed.
 
 ## Installation
 Python 3.10 or newer. The package needs only NumPy.
@@ -54,7 +54,7 @@ See `software/README.md` for all five axes.
 | `experiments/*.md` | Analysis plans |
 | `evidence/` | Further studies, mainly for the Online Appendix |
 | `source/` | LaTeX source and PDFs of the paper and the Online Appendix |
-| `docs/` | Data sources and reproduction notes |
+| `docs/` | Data sources, reproduction notes, and `extended_notes.pdf` (earlier, longer appendix with studies of monitoring over time that are not part of the submission) |
 
 ## From the paper to the code
 | Result | Script |
@@ -62,21 +62,26 @@ See `software/README.md` for all five axes.
 | Distance, admissibility rule | `experiments/code/eribench/protocol.py` |
 | Corrected estimators (Proposition 2) | `experiments/code/eribench/noisecorr.py` |
 | Figure 1 | `experiments/code/scripts/make_intro_figure.py` |
-| Figure 2, Table 5 (budget sweep) | `experiments/code/scripts/eval_selfnoise.py` |
-| Figure 3, Tables 6 and 7 | `experiments/code/scripts/eval_imagenet.py`, `experiments/code/runner_upgrade_v3/eval_imagenet_matched.py` |
-| Table 2, Figure 4 (ranking agreement) | `experiments/code/scripts/analyze_twolab.py` |
+| Figure 2, Table 7 (budget sweep) | `experiments/code/scripts/eval_selfnoise.py` |
+| Figure 3, Tables 8 and 9 | `experiments/code/scripts/eval_imagenet.py`, `experiments/code/runner_upgrade_v3/eval_imagenet_matched.py` |
+| Table 3, Figure 4 (ranking agreement, same class) | `experiments/code/scripts/analyze_twolab.py` |
+| Table 3 (full admissibility rule), checks of excluded images | `experiments/code/scripts/admissibility_twolab.py`, `experiments/code/scripts/analyze_twolab_fullrule.py` |
 | Independent ImageNet reference | `experiments/code/scripts/eval_imagenet_reference.py` |
 | Quantus benchmark | `experiments/code/scripts/eval_quantus_bench_v2.py` |
-| Table 3 (exact reference) | `experiments/digits/run_mlp.py`, `experiments/digits/run_cnn.py` |
-| Table 4 (controlled tests) | `experiments/code/scripts/eval_{R,T,D,M}_validation.py` |
+| Table 4 (exact reference) | `experiments/digits/run_mlp.py`, `experiments/digits/run_cnn.py` |
+| Table 5 (extended exact reference) | `experiments/digits/run_extended.py` |
+| Proposition 3 (shrinkage) | `experiments/digits/check_shrinkage.py` |
+| Table 6 (controlled tests) | `experiments/code/scripts/eval_{R,T,D,M}_validation.py` |
 | ERI-R with identical functions | `evidence/eri_v9/r_functional.py` |
 | ERI-M with repeated calls | `evidence/eri_v9/model_evolution_all_replicates.py`, `evidence/eri_v9/official_lime_m.py` |
 
 ## Quick checks
 ```bash
 python -m pip install numpy scipy pandas scikit-learn
-python experiments/digits/run_mlp.py out_mlp             # Table 3, MLP rows: seconds on a CPU
-python experiments/code/scripts/analyze_twolab.py        # Table 2, from saved results: about one minute
+python experiments/digits/run_mlp.py out_mlp             # Table 4, MLP rows: seconds on a CPU
+python experiments/code/scripts/analyze_twolab.py        # Table 3, same-class rule: about one minute
+python experiments/digits/run_extended.py out_extended   # Table 5: seconds on a CPU
+cd experiments && python code/scripts/analyze_twolab_fullrule.py results/selfnoise results/admissibility/imagenet_draws.csv out.json && cd ..   # Table 3, full rule
 bash scripts/build_paper.sh                              # both PDFs; needs a TeX distribution with cm-super
 ```
 `run_cnn.py` also needs PyTorch (versions in `experiments/digits/environment.txt`). Recomputing the CIFAR-10 and ImageNet maps needs a GPU and the data sets. Random explainers then reproduce in distribution, not bit for bit.

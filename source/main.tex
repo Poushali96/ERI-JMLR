@@ -1,7 +1,8 @@
 \documentclass[twoside,11pt]{article}
 \usepackage{jmlr2e}
 \input{preamble}
-\externaldocument[S-]{supplement}
+\newcommand{\extref}[1]{\ifcsname ext@#1\endcsname\csname ext@#1\endcsname\else\textbf{??}\fi}
+\input{labels_supplement}
 \hypersetup{pdftitle={Explanation Reliability Index},pdfauthor={Poushali Sengupta, Sabita Maharjan, Frank Eliassen, Shashi Raj Pandey, Yan Zhang}}
 
 \usepackage{lastpage}
@@ -29,8 +30,9 @@
 \maketitle
 
 \begin{abstract}%
-Feature attribution methods explain a prediction by scoring the input features. A common check asks whether the scores stay similar after a small input change. Many methods, however, use random sampling and return different scores even when nothing changes. We show that this self-noise distorts stability comparisons: on ImageNet models, changing only the number of samples changes which method looks most stable. We introduce the Explanation Reliability Index (ERI), which measures how much an explanation changes along five axes: input noise, feature redundancy, time, distribution shift, and model updates. ERI separates self-noise from the change in the expected explanation by using two independent calls per input. We derive when this correction is reliable. Corrected rankings at 4 and 64 samples agree closely (Kendall's $\tau=0.98$, against $0.31$ for averaging the same calls). In six small networks where the exact answer is known, correction finds the most stable method in 180 of 180 evaluations, against 109 for averaging. Correction fails at very low signal-to-noise ratios. Evidence for the other four axes is more limited, and one pre-declared test for distribution shift failed. ERI measures consistency, not correctness.
+Feature attribution methods explain a prediction by scoring the input features. A common check asks whether the scores stay similar after a small input change. Many methods, however, use random sampling and return different scores even when nothing changes. We show that this self-noise distorts stability comparisons: on ImageNet models, changing only the number of samples changes which method looks most stable. We introduce the Explanation Reliability Index (ERI). It uses two independent calls per input to separate self-noise from the change of the expected explanation, and we derive when this correction is reliable. On ImageNet, corrected directional rankings at 4 and 64 samples agree closely (Kendall's $\tau=0.98$, against $0.31$ for averaging the same calls). Where the exact relative sensitivity is known, correction identifies the most stable method in 180 of 180 evaluations of six networks, against 109 for averaging, and in 225 of 270 on 30 further networks, against 82. Correction fails at very low signal-to-noise ratios and for nearly identical explanations, so we give a rule for abstaining. Controlled studies extend ERI to redundancy, time, distribution shift, and model updates; a pre-declared test for distribution shift failed. ERI measures consistency, not correctness.
 \end{abstract}
+
 
 \begin{keywords}
   explainable machine learning, feature attribution, stability, sampling noise, benchmark evaluation
@@ -56,7 +58,7 @@ image pairs. The distance between two calls on the same input is almost as large
 
 \paragraph{Why it matters.} Self-noise shrinks as $n$ grows. The same explainer then looks more stable only because it used more compute. A benchmark can thus recommend an explainer for its budget rather than for its behavior. We compared four explainers on the same ImageNet models with 4 and with 64 samples. The two rankings agree only weakly (Kendall's $\tau=0.25$). In a Quantus benchmark, the top explainer changes in four of five runs when only the budget changes.
 
-\paragraph{Our approach.} We introduce the Explanation Reliability Index (ERI). ERI measures the change between two explanations along five axes: input noise, feature redundancy, time, distribution shift, and model updates. For random explainers, it asks two separate questions. \emph{How much do the maps that a user sees vary?} This is operational stability. \emph{How much does the expected map change?} This is population stability. ERI calls the explainer twice per input, reports the self-noise, and uses the two calls to estimate the change of the expected map.
+\paragraph{Our approach.} We introduce the Explanation Reliability Index (ERI). For random explainers, it asks two separate questions. \emph{How much do the maps that a user sees change?} This is operational stability. \emph{How much does the expected map change?} This is population stability. ERI calls the explainer twice per input, reports the self-noise, and uses the two calls to estimate the population quantity. The core of the paper is stability to input noise. The same definitions apply to four other changes, which we study in controlled settings: feature redundancy, time, distribution shift, and model updates.
 
 \paragraph{Contributions.}
 \begin{itemize}
@@ -64,8 +66,8 @@ image pairs. The distance between two calls on the same input is almost as large
 \item \textbf{A measurement failure.} We show that common stability scores track the sampling budget, in our own ImageNet study and in an independent Quantus benchmark (\cref{sec:twolab}).
 \item \textbf{A corrected estimator.} We define the change of the expected map as the target and estimate it from independent calls. The squared components are unbiased. The final distance is consistent but not unbiased, so we report every failure (\cref{sec:eris}).
 \item \textbf{A theory of when correction helps.} We show how the signal-to-noise ratio decides whether averaging is enough, whether correction helps, or whether neither is reliable (\cref{sec:snr}).
-\item \textbf{A test against exact answers.} In six trained networks with an analytic reference, correction finds the most stable explainer in 180 of 180 evaluations, against 109 of 180 for averaging at equal cost (\cref{sec:exactdigits}).
-\item \textbf{A five-axis framework.} We define all five axes with one distance and one rule for valid comparisons. We test each axis in a controlled setting and report what failed (\cref{sec:axes}).
+\item \textbf{A test against exact answers.} In six trained networks with an analytic reference, correction finds the most stable explainer in 180 of 180 evaluations, against 109 for averaging at equal cost. A harder test on 30 further networks and three data sets shows where it still errs (\cref{sec:exactdigits}).
+\item \textbf{A common framework for five kinds of change.} We define five axes with one distance and one rule for valid comparisons. ERI-S, the axis for input noise, is the validated core. We explore the other four in controlled settings and report what failed (\cref{sec:axes}).
 \end{itemize}
 
 \paragraph{Relation to our earlier preprint.} An earlier preprint \citep{sengupta2026reliable} introduced the name ERI, the score $1/(1+\Delta)$, and the idea of several reliability axes. It counted the randomness of the explainer as part of the instability. The present paper separates the two. New here are the self-noise measurement, the population target and its estimators, the signal-to-noise theory, the exact-reference test, the budget studies, and the controlled tests of the other axes.
@@ -84,14 +86,14 @@ propose relative input, representation, and output stability (RIS, RRS, and ROS)
 explanation by the relative change of the input, the representation, or the output.
 \citet{hasnain2026cross} measure one minus the cosine similarity
 between maps under prediction-preserving changes, which orders single pairs exactly as our distance does. The Feature Attribution Stability Suite \citep{subramaniakuppusamy2026fass} also keeps only prediction-preserving pairs. \citet{elangovan2026position} show that stability rankings of
-models reverse across attribution methods. None of these scores separates self-noise from the response to the input. \cref*{S-tab:novelty} in the Online Appendix compares them feature by feature.
+models reverse across attribution methods. None of these scores separates self-noise from the response to the input. \extref{S-tab:novelty} in the Online Appendix compares them feature by feature.
 
 \paragraph{Sampling variability of explainers.} It is known that sampling-based explainers vary between calls.
 \citet{zhou2021slime} choose the number of samples by a hypothesis test,
 \citet{slack2021reliable} model the uncertainty of an explanation,
-\citet{bansal2020sam} study sensitivity to hyperparameters such as the sample size, and \citet{gan2022metfa} build stable maps from medians. \citet{conti2026separability} measure how well attributions can be told apart given the explainer's randomness, and \citet{hwang2026multiplicity} separate model randomness from explanation randomness. We study a different consequence: this variability enters \emph{stability scores} and changes how explainers are ranked.
+\citet{bansal2020sam} study sensitivity to hyperparameters such as the sample size, and \citet{gan2022metfa} build stable maps from medians. \citet{conti2026separability} ask whether the features \emph{within one explanation} can be ranked reliably given the explainer's randomness. We ask whether \emph{explainers} can be compared reliably across an input change. Finally, \citet{hwang2026multiplicity} separate model randomness from explanation randomness. Our concern is that this variability enters \emph{stability scores} and changes how explainers are ranked.
 
-\paragraph{Noise-corrected distances.} Removing noise from a squared distance with independent repeats is established outside explainable machine learning. Examples are cross-validated distances in neuroimaging \citep{walther2016reliability} and variance-corrected distances between text embeddings \citep{green2025distance}. We do not claim a new distance correction. Our contribution is to identify self-noise as a confounder of explanation benchmarks, to define the target, to characterize when its estimate is reliable, and to report failures.
+\paragraph{Noise-corrected distances.} Removing noise from a squared distance with independent repeats is established outside explainable machine learning. Examples are cross-validated distances in neuroimaging \citep{walther2016reliability} and variance-corrected distances between text embeddings \citep{green2025distance}. These methods estimate a distance between two fixed conditions. We do not claim a new distance correction. Our contribution is to identify self-noise as a confounder of explanation benchmarks, to define the target, to characterize when its estimate is reliable, and to report failures.
 
 \paragraph{Other axes and correctness.} Model updates \citep{matsuno2024backward,muschalik2022change}, temporal drift \citep{zhao2022temporal}, distribution shift \citep{mougan2025shift}, and grouped features \citep{jullum2021group} have each been studied for explanations. ERI places these changes under one protocol. Stability also differs from correctness \citep{adebayo2018sanity,kindermans2019reliability,hooker2019benchmark}. A constant map is perfectly stable and says nothing about the model.
 
@@ -113,25 +115,45 @@ for nonzero $g,h$. For a zero map we set $\unit 0=0$.
 \paragraph{Admissible pairs.} An explanation may change simply because the prediction changed. We therefore compare only pairs with nearly the same prediction. A changed input $x'$ is \emph{admissible} if
 $c(x')=c(x)$, if $|p_c(x)-p_c(x')|\le0.15$, and if the Jensen--Shannon divergence between $p(x)$ and $p(x')$ is at most $0.03$ nats. We fixed these thresholds in advance. We always report \emph{coverage}, the share of admissible pairs.
 
-\paragraph{Index.} Axis $k$ specifies a law for the change from $x$ to $x_\omega$ (or from one model to another). The mean explanation change and the index are
-\begin{equation}
-\Delta_k(x)=\E_\omega\big[d(g(x),g_\omega(x_\omega))\mid \text{admissible}\big],
-\qquad
-\eri_k(x)=\frac{1}{1+\Delta_k(x)}\in[\tfrac13,1].
-\label{eq:index}
-\end{equation}
-If no change of $x$ is admissible, $\Delta_k(x)$ is undefined, and we do not fill it in. The axes differ only in what changes (\cref{tab:axes}). Which axis applies depends on the question. Scores from different axes are not comparable with each other. General properties of the framework, such as bounds under smoothness assumptions, are in \cref*{S-app:framework} of the Online Appendix.
+\paragraph{Two targets.} Axis $k$ specifies a law for the change from $x$ to $x_\omega$ (or from one model to another). Let $\mu(x)=\E_\xi\Phi(x,\xi)$ be the expected map; for a deterministic explainer, $\mu=g$. We define the \emph{operational} and the \emph{population} change as
+\begin{align}
+\Delta_k(x)&=\E_{\omega,\xi,\xi'}\big[d\big(\Phi(x,\xi),\Phi_\omega(x_\omega,\xi')\big)\mid \text{admissible}\big],
+\label{eq:index}\\
+\Delta_k^{\mathrm{pop}}(x)&=\E_{\omega}\big[d\big(\mu(x),\mu_\omega(x_\omega)\big)\mid \text{admissible}\big],
+\label{eq:pop}
+\end{align}
+where $\xi$ and $\xi'$ are independent. The corresponding indices are
+\[
+\eri_k=\frac1{1+\Delta_k}\in[\tfrac13,1],\qquad \eri_k^{\mathrm{pop}}=\frac1{1+\Delta_k^{\mathrm{pop}}}\in[\tfrac13,1].
+\]
+$\eri_k$ describes the maps that a user sees at a given budget, and it includes self-noise. $\eri_k^{\mathrm{pop}}$ describes the expected map. The two agree for deterministic explainers. For random explainers they generally differ, and neither replaces the other: we report both. \cref{tab:estimands} lists all quantities, their estimators, and where we use them.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{5.7cm}@{}}\toprule
+Quantity & Estimator & Used in\\\midrule
+Operational change $\Delta_k$, index $\eri_k$ & $d$ between single calls & \cref{fig:intro}C, \cref{fig:imagenet}b,c, ``one call'' rows of \cref{tab:tau}, one-call scores in \cref{sec:axes}\\\addlinespace
+Self-noise $\sn$ & $d$ between two calls on the same input & \cref{fig:intro}C, \cref{fig:imagenet}b,c\\\addlinespace
+Population change $\Delta_k^{\mathrm{pop}}$, index $\eri_k^{\mathrm{pop}}$ & corrected distance $\hat d$, \cref{eq:dhat} & \cref{fig:intro}D, \cref{fig:twolab}, \cref{tab:tau}, \cref{tab:extended}, ERI-M estimators in \cref{sec:axes}\\\addlinespace
+Pooled relative sensitivity $R_{\mathrm{pool}}$ (direction and size of the change) & $\hat R$, \cref{eq:rhat} & \cref{fig:sweep}, \cref{tab:digits_exact}, \cref{tab:extended}\\\bottomrule
+\end{tabular}
+\caption{The quantities in this paper. The last one is a different target: it is not a corrected version of the ERI index.}
+\label{tab:estimands}
+\end{table}
+
+If no change of $x$ is admissible, both are undefined, and we do not fill them in. The axes differ only in what changes (\cref{tab:axes}). Which axis applies depends on the question. Scores from different axes are not comparable with each other. General properties of the framework, such as bounds under smoothness assumptions, are in \extref{S-app:framework} of the Online Appendix.
 
 \begin{table}[t]
 \centering\small
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{5.0cm}p{3.7cm}@{}}\toprule
 Axis & What changes & Question & Evidence in this paper\\\midrule
-ERI-S & small input noise & Is the explanation locally stable? & tested against controls and independent references\\
-ERI-R & a redundant feature copy & Does the credit stay within the group? & controlled setting only\\
-ERI-T & the next time window & Does a change of evidence show? & controlled setting; two of four explainers\\
-ERI-D & a declared corruption & How does the explanation respond to shift? & partial; pre-declared criterion failed\\
-ERI-M & the next model version & Did the evidence change? & controlled setting\\\bottomrule
+ERI-S & small input noise & Is the explanation locally stable? & validated core: controls, independent and exact references\\
+ERI-R & a redundant feature copy & Does the credit stay within the group? & exploratory: controlled setting\\
+ERI-T & the next time window & Does a change of evidence show? & exploratory: controlled setting; two of four explainers\\
+ERI-D & a declared corruption & How does the explanation respond to shift? & exploratory: pre-declared criterion failed\\
+ERI-M & the next model version & Did the evidence change? & exploratory: controlled setting\\\bottomrule
 \end{tabular}
 \caption{The five ERI axes: stability to input noise (S), redundancy (R), time (T), distribution shift (D), and model updates (M).}
 \label{tab:axes}
@@ -144,7 +166,7 @@ explainers. We report it next to every $\Delta_k$. The ratio $\sn/\Delta_k$ comp
 
 \paragraph{Comparators and controls.} We compare ERI with average sensitivity,
 $\AvgSens=\E\|g(x)-g(x')\|$, and maximum sensitivity, $\MaxSens=\max\|g(x)-g(x')\|$
-\citep{yeh2019fidelity}. Our main baseline is the \emph{relative sensitivity} $\|g(x)-g(x')\|/\|g(x)\|$, the normalized form available in Quantus and Captum. We call it the \emph{toolkit score}. We also use two controls. \emph{Random} returns a new Gaussian map at each call, and \emph{Constant} always returns the same map. A valid score should rank Random least stable and Constant most stable.
+\citep{yeh2019fidelity}. Our main baseline is the \emph{relative sensitivity} $\|g(x)-g(x')\|/\|g(x)\|$, the normalized form available in Quantus and Captum. We call it the \emph{toolkit score}. We also use two controls. \emph{Constant} always returns the same map, so it must receive the best possible stability. \emph{Random} returns a new Gaussian map at each call. It marks the level of unstructured variation, $d\approx\sqrt2$. It is a reference point and not a worst case: two maps with opposite directions have $d=2$.
 
 \paragraph{Properties.} The following facts are proved in \cref{app:proofs}.
 \begin{enumerate}
@@ -172,7 +194,7 @@ independent and identically distributed $\xi_i$ and $\E\|\phi\|^2<\infty$.
 \item[\textbf{(A2)}] Different calls use independent samples.
 \item[\textbf{(A3)}] Whether $x'$ is admissible depends only on the model, not on the explainer's samples.
 \end{itemize}
-Write $\mu(x)=\E\phi(x,\xi)$ for the expected map and
+Then $\mu(x)=\E\phi(x,\xi)$ is the expected map, and we write
 $\Sigma(x)=\mathrm{Cov}\,\phi(x,\xi)$ for the covariance of one sample.
 SmoothGrad and GradientSHAP satisfy (A1). For GradientSHAP, $\mu$ depends on the chosen set of baseline inputs, so $\mu$ describes an explainer \emph{configuration}, not the model alone. Our target is the change of $\mu$, which does not depend on $n$.
 
@@ -190,7 +212,7 @@ Then $R_n$ is strictly decreasing in $n$ if and only if $R_\infty^2<1+s'/s$, and
 $R_n\to R_\infty$ as $n\to\infty$.
 \end{proposition}
 
-With equal noise at $x$ and $x'$, the condition is $R_\infty<\sqrt2$. It says that the explainer is more stable than the Random control, and every real explainer that we tested meets it. The measured score then improves with $n$ for a reason unrelated to the input. Comparing two explainers at different budgets, or a random one with a deterministic one, partly compares compute.
+With equal noise at $x$ and $x'$, the condition is $R_\infty<\sqrt2$. It says that the change of the expected map is smaller than the variation of the Random control, and every real explainer that we tested meets it. The measured score then improves with $n$ for a reason unrelated to the input. Comparing two explainers at different budgets, or a random one with a deterministic one, partly compares compute.
 
 \subsection{Estimators from two calls}
 
@@ -214,14 +236,14 @@ The idea is simple. The noise in two independent calls is uncorrelated, so it ca
 \hat d=\sqrt{2-2\hat c},\qquad \hat c=\frac{P}{\sqrt{MM'}},
 \label{eq:dhat}
 \end{equation}
-targets $d(\mu(x),\mu(x'))$. It is undefined when $M\le0$ or $M'\le0$. When $|\hat c|>1$, we clip $\hat c$ to $[-1,1]$.
+targets $d(\mu(x),\mu(x'))$, and its mean over admissible pairs targets $\Delta_k^{\mathrm{pop}}$. It is undefined when $M\le0$ or $M'\le0$. When $|\hat c|>1$, we clip $\hat c$ to $[-1,1]$.
 
 \paragraph{Corrected relative sensitivity $\hat R$.} For a set of pairs,
 \begin{equation}
 \hat R=\Big(\sum N\Big/\sum M\Big)^{1/2}
 \label{eq:rhat}
 \end{equation}
-targets $(\E\|\mu(x)-\mu(x')\|^2/\E\|\mu(x)\|^2)^{1/2}$. It is undefined when $\sum M\le0$, and we report $0$ when $\sum N<0$.
+targets the pooled relative sensitivity $R_{\mathrm{pool}}=(\E\|\mu(x)-\mu(x')\|^2/\E\|\mu(x)\|^2)^{1/2}$, with expectations over inputs and changes. It is undefined when $\sum M\le0$, and we report $0$ when $\sum N<0$.
 
 \smallskip
 Both estimators are consistent, $\hat d$ as the noise per call vanishes and $\hat R$ as the number of independent inputs grows. Neither is unbiased, because roots and ratios of unbiased terms are biased at a fixed budget. Undefined and clipped cases are not random omissions: they occur more often when the noise is large. We therefore report their rates with every score.
@@ -233,7 +255,17 @@ With $r\ge2$ independent calls at each input, let $\bar A$ and $\bar B$ be the m
 M_\lambda=\|\bar A\|^2-\lambda\,\tr(S_A)/r,\qquad P=\langle\bar A,\bar B\rangle,
 \label{eq:allrep}
 \end{equation}
-and define $M'_\lambda$ in the same way at $x'$. Setting $\lambda=0$ gives plain averaging. Setting $\lambda=1$ gives \emph{full correction}, which averages the products over all pairs of different calls. For $r=2$ and $\lambda=1$, it equals the estimator in \cref{prop:corrected}. Values in between trade bias for variance. If $S$ is the covariance of one call, then $\E M_\lambda=\|\mu(x)\|^2+(1-\lambda)\tr(S)/r$.
+and define $M'_\lambda$ in the same way at $x'$. Setting $\lambda=0$ gives plain averaging. Setting $\lambda=1$ gives \emph{full correction}, which averages the products over all pairs of different calls. For $r=2$ and $\lambda=1$, it equals the estimator in \cref{prop:corrected}. Values in between trade bias for variance. 
+
+\begin{proposition}[Bias and variance of shrinkage]
+\label{prop:shrink}
+Let $S$ be the covariance of one call, with $\tr S>0$. Then $\E M_\lambda=\|\mu(x)\|^2+(1-\lambda)\tr(S)/r$. If the calls are Gaussian, the mean squared error of $M_\lambda$ is smallest at
+\[
+\lambda^\star=\Big[1+\frac{2}{(r-1)D_{\mathrm{eff}}}\Big]^{-1},\qquad D_{\mathrm{eff}}=\frac{(\tr S)^2}{\tr(S^2)} .
+\]
+\end{proposition}
+
+$D_{\mathrm{eff}}\ge1$ is the effective dimension of the noise. When the noise spreads over many directions, full correction is close to optimal even with two calls: $\lambda^\star=0.96$ at $D_{\mathrm{eff}}=50$. When it lies in few directions, some shrinkage helps: $\lambda^\star=0.71$ at $D_{\mathrm{eff}}=5$. The result concerns the squared norm, not the final distance or the ranking.
 
 \begin{algorithm}[t]
 \caption{Stability report for one explainer (ERI-S)}
@@ -273,9 +305,9 @@ Averaging thus shrinks the similarity by the factor $\kappa$, and the shrinkage 
 \setlength\itemsep{0pt}
 \item \emph{High SNR.} If $\kappa\approx1$ for every explainer, averaging and correction agree, and averaging is enough.
 \item \emph{Moderate SNR.} If $\kappa$ is well below 1 or differs between explainers, averaging can reorder them. Correction targets $c$ itself.
-\item \emph{Low SNR or nearly identical maps.} Here $M$ can be negative, and $\hat c$ is often clipped. \cref{prop:denom} in \cref{app:denom} bounds the first risk by $P(M\le0)\le(2\rho_1+1)/(\rho_1+1)^2$. If the failure rates are high, the estimate should not be used.
+\item \emph{Low SNR or nearly identical maps.} Here $M$ can be negative, and $\hat c$ is often clipped. \cref{prop:denom} in \cref{app:denom} bounds the first risk by $P(M\le0)\le(2\rho_1+1)/(\rho_1+1)^2$. If the failure rates are high, we abstain (\cref{sec:practice}).
 \end{itemize}
-There is no universal threshold. On ImageNet at $n=4$, SmoothGrad was corrected accurately at a median $\rho_1$ of $0.36$, while GradientSHAP at $0.13$ showed no gain over averaging, with 7--12\% of its pairs undefined. We also tested the theory on data that played no role in its development, with predictions fixed in advance. It correctly predicted how much averaging shrinks the similarity and that averaging would reverse one pair of explainers. It failed to predict the corrected ranking and the distances between nearly identical maps, where 36--67\% of the pairs were clipped (\cref*{S-app:pooled} in the Online Appendix).
+There is no universal threshold. On ImageNet at $n=4$, SmoothGrad was corrected accurately at a median $\rho_1$ of $0.36$, while GradientSHAP at $0.13$ showed no gain over averaging, with 7--12\% of its pairs undefined. We also tested the theory on data that played no role in its development, with predictions fixed in advance. It correctly predicted how much averaging shrinks the similarity and that averaging would reverse one pair of explainers. It failed to predict the corrected ranking and the distances between nearly identical maps, where 36--67\% of the pairs were clipped (\extref{S-app:pooled} in the Online Appendix).
 
 \section{Experiments on Input Stability (ERI-S)}
 \label{sec:experiments}
@@ -317,43 +349,46 @@ $\sn/\Delta_S$. Dotted: the Random control at $\sqrt2$. (c) $\sn/\Delta_S$ again
 \label{fig:imagenet}
 \end{figure}
 
-\paragraph{Map size is a second confounder.} Raw maximum sensitivity ranks explainers exactly by the size of their maps on every ImageNet model (Spearman's $\rho=1.00$; \cref{fig:imagenet}a). Dividing by the norm, as the toolkit score does, removes this effect but not the self-noise. A matched comparison that separates normalization, admissibility, and correction is in \cref*{S-app:scalefull} of the Online Appendix.
+\paragraph{Map size is a second confounder.} Raw maximum sensitivity ranks explainers exactly by the size of their maps on every ImageNet model (Spearman's $\rho=1.00$; \cref{fig:imagenet}a). Dividing by the norm, as the toolkit score does, removes this effect but not the self-noise. A matched comparison that separates normalization, admissibility, and correction is in \extref{S-app:scalefull} of the Online Appendix.
 
 \subsection{Rankings at different budgets}
 \label{sec:twolab}
-Suppose two teams evaluate the same explainers with different budgets and different random seeds. They should reach the same ranking. We compare $n=4$ (or 16) with $n=64$ for Saliency, IG, SmoothGrad, and GradientSHAP. We use 17 fixed combinations of an ImageNet model and a seed, and 2{,}000 bootstrap resamples of the images. All scores use the same images. We keep an image only if $\hat d$ is defined for all four explainers at both budgets (92\% of images at $n=4$). This study requires only the same predicted class, not the full admissibility rule.
+Suppose two teams evaluate the same explainers with different budgets and different random seeds. They should reach the same ranking. We compare $n=4$ (or 16) with $n=64$ for Saliency, IG, SmoothGrad, and GradientSHAP. We use 17 fixed combinations of an ImageNet model and a seed, and 2{,}000 bootstrap resamples of the images. All scores use the same images. We keep an image only if $\hat d$ is defined for all four explainers at both budgets. The original analysis required only the same predicted class. We repeated it under the full admissibility rule of \cref{sec:protocol}, keeping the images for which every same-class perturbation passes all three conditions.
 
 \begin{table}[t]
-\centering\small
-\begin{tabular}{@{}lcccc@{}}\toprule
- & \multicolumn{2}{c}{Kendall's $\tau$ with $n=64$} & \multicolumn{2}{c}{Compute per input}\\\cmidrule(lr){2-3}\cmidrule(l){4-5}
-Score & $n=4$ & $n=16$ & calls & samples\\\midrule
-Toolkit score (relative, one call) & 0.25 & 0.86 & 1 & $n$\\
-Distance $d$, one call & 0.51 & 0.65 & 1 & $n$\\
-Relative, average of two calls & 0.49 & 0.84 & 2 & $2n$\\
-Distance $d$, average of two calls & 0.31 & 0.73 & 2 & $2n$\\
-Corrected distance $\hat d$ (ours) & \textbf{0.98} & \textbf{0.98} & 2 & $2n$\\\bottomrule
+\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccccc@{}}\toprule
+ & & \multicolumn{2}{c}{Same class only} & \multicolumn{2}{c}{Full admissibility rule}\\\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Score & Samples & $n=4$ & $n=16$ & $n=4$ & $n=16$\\\midrule
+Toolkit score (relative), one call & $n$ & 0.25 & 0.86 & 0.25 & 0.82\\
+Distance $d$, one call & $n$ & 0.51 & 0.65 & 0.49 & 0.63\\
+Relative, average of two calls & $2n$ & 0.49 & 0.84 & 0.41 & 0.86\\
+Distance $d$, average of two calls & $2n$ & 0.31 & 0.73 & 0.31 & 0.71\\
+Corrected distance $\hat d$ (ours) & $2n$ & \textbf{0.98} & \textbf{0.98} & \textbf{0.98} & \textbf{0.98}\\\midrule
+Images used / available & & 696 / 757 & 756 / 757 & 443 / 494 & 493 / 494\\\bottomrule
 \end{tabular}
-\caption{Agreement between explainer rankings at a low budget and at $n=64$, averaged over 17 ImageNet conditions. The 95\% interval of $\hat d$ at $n=4$ is $[0.94,0.98]$.}
+\caption{Kendall's $\tau$ between the explainer rankings at a low budget and at $n=64$, averaged over 17 ImageNet conditions. For $\hat d$ at $n=4$, the 95\% interval is $[0.94,0.98]$ under both rules. ``Available'' counts the images that satisfy the rule.}
 \label{tab:tau}
 \end{table}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.82\columnwidth]{figures/fig_twolab.pdf}
-\caption{\textbf{Rankings from two independent seeds and budgets.} (a,b) Mean rank of each explainer against $n$. (c) Kendall's $\tau$ between the rankings at $n=4$ and $n=64$, and the share of conditions with the same top explainer.}
+\caption{\textbf{Rankings from two independent seeds and budgets.} (a,b) Mean rank of each explainer against $n$. (c) Kendall's $\tau$ between the rankings at $n=4$ and $n=64$, and the share of conditions with the same top explainer. The figure uses the same-class rule.}
 \label{fig:twolab}
 \end{figure}
 
-With the toolkit score, the rankings mostly disagree at $n=4$ (\cref{tab:tau,fig:twolab}). With $\hat d$, they agree, and the top explainer is the same in all 17 conditions. The gain over each two-call alternative and over the toolkit score is significant ($p=0.0015$ after Holm correction). The intervals reflect the sampling of images, not of models.
+With the toolkit score, the rankings mostly disagree at $n=4$ (\cref{tab:tau,fig:twolab}). With $\hat d$, they agree, and the top explainer is the same in all 17 conditions. The gain over each two-call alternative and over the toolkit score is significant ($p=0.0015$ after Holm correction). This holds under both rules. The intervals reflect the sampling of images, not of models.
 
-\paragraph{Accuracy, not only agreement.} Two rankings can agree and both be wrong. We therefore computed an independent reference at $n=256$ with eight calls, for 20 images on each of two ImageNet models. For SmoothGrad, averaging has an error of 0.30--0.86, and $\hat d$ of the same cost has 0.01--0.10. For GradientSHAP, $\hat d$ brings no significant gain. At $n=4$ its error is larger than that of averaging (0.35--0.38 against 0.25--0.30), although not significantly (\cref*{S-app:refacc} in the Online Appendix).
+\paragraph{Do excluded images drive the result?} At $n=4$, $\hat d$ is undefined for 12\% of the GradientSHAP pairs and none of the SmoothGrad pairs, and 21\% and 3\% are clipped. The excluded images are therefore not a random subset. We checked three alternatives on all images: averaging each score over all its defined images, replacing undefined values by $\sqrt2$, and a pooled version of $\hat d$ that needs no exclusion. The agreement at $n=4$ is 0.98, 0.98, and 1.00, and it stays at 0.31 for averaging (\extref{S-app:fullrule} in the Online Appendix). The result thus does not depend on the exclusion. It concerns these four explainers, whose expected maps differ clearly in stability.
 
-\paragraph{An independent benchmark.} We repeated the budget test with Quantus on the MNIST digits and five LeNet models. When $n$ rises from 5 to 64, the top explainer changes from IG to SmoothGrad in four of five models ($\tau=0.64$). With $\hat d$, $\tau=1.00$. Here, averaging two calls does almost as well ($\tau=0.96$, difference not significant). \cref{prop:kappa} explains this: the SNR of one call is 20--80 here but only 0.1--0.4 on ImageNet at $n=4$ (\cref*{S-app:quantus} in the Online Appendix).
+\paragraph{Accuracy, not only agreement.} Two rankings can agree and both be wrong. We therefore computed an independent reference at $n=256$ with eight calls, for 20 images on each of two ImageNet models. For SmoothGrad, averaging has an error of 0.30--0.86, and $\hat d$ of the same cost has 0.01--0.10. For GradientSHAP, $\hat d$ brings no significant gain. At $n=4$ its error is larger than that of averaging (0.35--0.38 against 0.25--0.30), although not significantly (\extref{S-app:refacc} in the Online Appendix).
+
+\paragraph{An independent benchmark.} We repeated the budget test with Quantus on the MNIST digits and five LeNet models. When $n$ rises from 5 to 64, the top explainer changes from IG to SmoothGrad in four of five models ($\tau=0.64$). With $\hat d$, $\tau=1.00$. Here, averaging two calls does almost as well ($\tau=0.96$, difference not significant). \cref{prop:kappa} explains this: the SNR of one call is 20--80 here but only 0.1--0.4 on ImageNet at $n=4$ (\extref{S-app:quantus} in the Online Appendix).
 
 \subsection{Accuracy against an exact answer}
 \label{sec:exactdigits}
-For small networks, the expected SmoothGrad map has a closed form, so the true stability of each explainer is known. We use networks with one layer of rectified linear units (ReLU): three multilayer perceptrons (MLPs) and three convolutional neural networks (CNNs), trained on the Digits data. The target is the pooled relative sensitivity that $\hat R$ estimates, not the distance $d$. We compare Saliency, IG, and two SmoothGrad settings (noise 0.1 and 0.3) at $n=4,16,64$. Each model and budget is evaluated with ten independent sets of random draws. This gives 90 rankings per network family.
+For small networks, the expected SmoothGrad map has a closed form, so the true stability of each explainer is known. We use networks with one layer of rectified linear units (ReLU): three multilayer perceptrons (MLPs) and three convolutional neural networks (CNNs), trained on the Digits data. The target is the pooled relative sensitivity $R_{\mathrm{pool}}$, which $\hat R$ estimates, and not the distance $d$. We compare Saliency, IG, and two SmoothGrad settings (noise 0.1 and 0.3) at $n=4,16,64$. Each model and budget is evaluated with ten independent sets of random draws. This gives 90 rankings per network family. ``Most stable'' always refers to this target. It does not say which explanation is more informative.
 
 \begin{table}[t]
 \centering\small
@@ -374,15 +409,32 @@ CNN & Pairs in wrong order (of 540) & 125 & 72 & \textbf{2}\\
 \label{tab:digits_exact}
 \end{table}
 
-Correction finds the most stable explainer in all 180 evaluations, and averaging in 109 (\cref{tab:digits_exact}). It also reduces the mean absolute error of averaging by 86\% (MLP) and 90\% (CNN). The gap comes from small budgets. At $n=4$, correction succeeds in 60 of 60 cases and averaging in 1 of 60. At $n=64$, both succeed in all 60. The result covers shallow networks, one data set, and one target. \cref{app:digits} gives the derivation and the design.
+Correction finds the most stable explainer in all 180 evaluations, and averaging in 109 (\cref{tab:digits_exact}). It also reduces the mean absolute error of averaging by 86\% (MLP) and 90\% (CNN). The gap comes from small budgets. At $n=4$, correction succeeds in 60 of 60 cases and averaging in 1 of 60. At $n=64$, both succeed in all 60. \cref{app:digits} gives the derivation and the design.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrcrrr@{}}\toprule
+ & \multicolumn{3}{c}{Relative sensitivity $R_{\mathrm{pool}}$} & & \multicolumn{3}{c}{Directional distance $\Delta_S^{\mathrm{pop}}$}\\\cmidrule(lr){2-4}\cmidrule(l){6-8}
+ & One call & Averaging & Correction & & One call & Averaging & Correction\\\midrule
+$n=4$ (of 90) & 0 & 0 & \textbf{55} & & 0 & 0 & \textbf{23}\\
+$n=16$ (of 90) & 0 & 2 & \textbf{80} & & 0 & 0 & \textbf{79}\\
+$n=64$ (of 90) & 40 & 80 & \textbf{90} & & 2 & 46 & \textbf{89}\\\midrule
+All (of 270) & 40 & 82 & \textbf{225} & & 2 & 46 & \textbf{191}\\
+Mean absolute error & 0.0332 & 0.0203 & \textbf{0.0040} & & 0.0249 & 0.0154 & \textbf{0.0041}\\\bottomrule
+\end{tabular}
+\caption{\textbf{Extended exact-reference test.} Number of evaluations that find the most stable explainer, for 30 new MLPs on three data sets, with three sets of random draws each. The error is over the three SmoothGrad settings.}
+\label{tab:extended}
+\end{table}
+
+\paragraph{A harder test.} We then trained 30 new MLPs, ten each on the Digits, Wisconsin Diagnostic Breast Cancer, and Wine data, and added a third SmoothGrad setting (noise 0.5). We fixed the plan before computing the results. This time we also computed the exact directional distance, which is the target of $\hat d$. Correction is again far more accurate than averaging for both targets (\cref{tab:extended}), but it is not perfect. At $n=4$ it finds the most stable explainer in 55 of 90 cases for $R_{\mathrm{pool}}$ and in only 23 of 90 for the distance. Here the expected maps before and after the change are nearly identical, and 47--61\% of the pairs are clipped at $n=4$. These are the cases in which one should abstain. The networks are shallow, and evaluations that share a network are not independent.
 
 \subsection{Does the corrected distance track what the model uses?}
 \label{sec:supportingchecks}
-We also asked whether larger explanation changes go with larger changes in the image regions that the model relies on, measured by occluding regions and without using any explainer. On models trained with a planted patch, the ERI distance detects such changes better than relative sensitivity for every explainer. On unmodified ImageNet models, the gain is small. The mean increase in Spearman correlation is $+\repPool$ (95\% interval $[\repPoolLo,\repPoolHi]$), only 1 of 12 comparisons is significant after correction, and the correlations stay low. We treat this as weak supporting evidence (\cref*{S-app:supporting_main} in the Online Appendix).
+We also asked whether larger explanation changes go with larger changes in the image regions that the model relies on, measured by occluding regions and without using any explainer. On models trained with a planted patch, the ERI distance detects such changes better than relative sensitivity for every explainer. On unmodified ImageNet models, the gain is small. The mean increase in Spearman correlation is $+\repPool$ (95\% interval $[\repPoolLo,\repPoolHi]$), only 1 of 12 comparisons is significant after correction, and the correlations stay low. We treat this as weak supporting evidence (\extref{S-app:supporting_main} in the Online Appendix).
 
 \section{The Other Four Axes}
 \label{sec:axes}
-ERI-S is the most developed axis. For the other four, we ask a simpler question: in a controlled setting where we know what changed, does the score respond as it should? Where possible, we compare it with an outcome computed from the model alone, never from the explanation. For the tests in \cref{tab:otheraxes}, we wrote the analysis plans before computing the outcomes. \cref{tab:otheraxes} summarizes the results. Full protocols and further studies are in \cref*{S-app:fiveaxis,S-sec:v9-crossaxis} of the Online Appendix.
+ERI-S is the validated core of this paper. This section explores how far the same definitions carry to other changes. The studies are controlled investigations of scope. They do not establish that ERI is valid on these axes in general. We ask a simple question: in a controlled setting where we know what changed, does the score respond as it should? Where possible, we compare it with an outcome computed from the model alone, never from the explanation. For the tests in \cref{tab:otheraxes}, we wrote the analysis plans before computing the outcomes. \cref{tab:otheraxes} summarizes the results. Full protocols and further studies are in \extref{S-app:fiveaxis,S-sec:v9-crossaxis} of the Online Appendix.
 
 \begin{table}[t]
 \centering\small
@@ -400,7 +452,7 @@ ERI-D & Six image corruptions, compared with occlusion evidence & Tracks evidenc
 
 \paragraph{Redundancy (ERI-R).} When one feature copies another, credit can move between the copies without a real change. ERI-R mixes a feature with its partner with strength $\alpha$ and compares the result with the exact copy, $\alpha=1$. It first sums the scores within each group. With correct groups, the distance fell to exactly zero at $\alpha=1$ for Saliency, IG, and Gradient$\times$Input, in a study with functionally identical models on the Wisconsin Diagnostic Breast Cancer and Wine data. With wrong groups, IG kept a distance of 0.32 and 0.40. Correlation alone is not enough to define groups. In one stress test, only one of six pairs of models trained on highly correlated features also agreed in function.
 
-\paragraph{Model updates (ERI-M).} Random explainers look unstable between training checkpoints. On CIFAR-10, their one-call ERI-M is 0.49--0.52, against 0.75--0.81 for deterministic explainers. Almost all of this gap is self-noise ($\sn/\Delta_M=0.98$). We also compared estimators for repeated calls (\cref{sec:allrep}). In a controlled study with logistic models, full correction reduced the root mean squared error (RMSE) from 0.084 for averaging to 0.048. In a second study we used Local Interpretable Model-agnostic Explanations (LIME; \citealp{ribeiro2016v7}) in its official implementation. There, full correction reduced the RMSE from 0.250 to 0.090. It was not better everywhere. For retrained models, one larger LIME fit with all samples was more accurate in all four settings.
+\paragraph{Model updates (ERI-M).} Random explainers look unstable between training checkpoints. On CIFAR-10, their one-call ERI-M is 0.49--0.52, against 0.75--0.81 for deterministic explainers. Almost all of this gap is self-noise ($\sn/\Delta_M=0.98$). We also compared estimators for repeated calls (\cref{sec:allrep}). In a controlled study with logistic models, full correction reduced the root mean squared error (RMSE) from 0.084 for averaging to 0.048. In a second study we used Local Interpretable Model-agnostic Explanations (LIME; \citealp{ribeiro2016v7}) in its official implementation. There, full correction reduced the RMSE from 0.250 to 0.090. Partial correction reduced it less in both studies (\extref{S-sec:v9-crossaxis} in the Online Appendix). Correction was not better everywhere. For retrained models, one larger LIME fit with all samples was more accurate in all four settings. One larger fit was also usually better for the official KernelSHAP implementation. For explainers that fit a regression, two-call correction is therefore not the default choice.
 
 \paragraph{Time (ERI-T).} ERI-T compares consecutive windows of the same recording. The two inputs really differ, so some change is expected. Indeed, the distance grows with the input change on human activity and electroencephalography data. In the controlled test, ERI-T with IG or Gradient$\times$Input recognized when the evidence moved to other channels. Saliency and SmoothGrad did not, because their gradients hardly depend on where the signal is.
 
@@ -415,24 +467,26 @@ We recommend the following steps.
 \item \textbf{Call the explainer twice on the same input.} Report $\sn$. If it is zero, no correction is needed.
 \item \textbf{Compare directions.} Use $d$ rather than a raw norm, because map sizes differ strongly between explainers.
 \item \textbf{Check the SNR.} Estimate $\rho_1$ from the two calls with $2M/\|A_1-A_2\|^2$. If $\kappa\approx1$ for every explainer, average the calls. Otherwise report $\hat d$ or $\hat R$. This estimate is itself noisy at low SNR.
-\item \textbf{Report failures.} Give coverage, undefined and clipped rates, and intervals. If failure rates are high, say that the explainers cannot be separated at this budget.
+\item \textbf{Report failures.} Give coverage, undefined and clipped rates, and intervals.
+\item \textbf{Abstain when the estimate is unreliable.} Declare limits before the evaluation. We suggest that a corrected distance is marked ``insufficient information'' if more than 5\% of its pairs are undefined or more than 25\% are clipped, and that two explainers are called ``not separable'' if the bootstrap interval of their difference contains zero. A larger budget may then help. An explainer without a reliable estimate is \emph{unranked}, not unstable.
 \item \textbf{Measure correctness separately.} No ERI score can replace a test of faithfulness.
 \end{enumerate}
+The limits in step 6 are conventions, not derived thresholds. They flag GradientSHAP on ImageNet at $n=4$ (12\% undefined) and accept SmoothGrad. They are strict. In the extended exact-reference test, the clipping limit accepts only 16 of the 270 directional rankings, all of them correct. Among the rejected ones, 175 of 254 were also correct.
 
 \section{Discussion and Limitations}
 \label{sec:limitations}\label{sec:conclusion}
-A stability score from one call per input cannot tell a sensitive explanation from a noisy one. ERI reports both parts. The exact-reference test shows better \emph{accuracy} for relative sensitivity, and the ImageNet study shows better \emph{agreement} between budgets for directional rankings. These results support each other, but neither replaces the other.
+A stability score from one call per input cannot tell a sensitive explanation from a noisy one. ERI reports both parts. The exact-reference tests show better \emph{accuracy} for both targets in small networks, and the ImageNet study shows better \emph{agreement} between budgets for directional rankings. These results support each other, but neither replaces the other.
 
 \paragraph{What the scores do not say.} A small corrected distance does not mean that one noisy, low-budget map is fit for use. A large $\sn$ does not mean that the expected map is sensitive to the input. And a stable map can still be wrong.
 
 \paragraph{Limits of the correction.} The correction needs independent calls and doubles the cost of one call. It is biased at finite budgets. It fails when the signal is weak, as for GradientSHAP at $n=4$, and it clips often when two maps are nearly identical. When the SNR is high, averaging is just as good. For explainers that fit a regression, such as LIME, the expected map can itself depend on $n$, and one larger fit may be better.
 
-\paragraph{Limits of the evidence.} The exact-reference test uses shallow networks on one small data set. The ImageNet intervals treat models and seeds as fixed. The studies are in-project and were not preregistered externally. Results hold only for admissible pairs, and coverage can be low: at $\sigma=0.10$ on ImageNet, only \covHi\% of the pairs are admissible. The axes other than ERI-S are supported only in controlled settings, and ERI-D is not validated.
+\paragraph{Limits of the evidence.} The exact-reference tests use shallow networks on small data sets. The ImageNet intervals treat models and seeds as fixed. The studies are in-project and were not preregistered externally. Results hold only for admissible pairs, and coverage can be low: at $\sigma=0.10$ on ImageNet, only \covHi\% of the pairs are admissible. The axes other than ERI-S are explored only in controlled settings, and ERI-D is not validated. We have no general guarantee that corrected rankings are right at a finite budget; the available error bounds need bounded maps and a lower bound on the norm of the expected map (\extref{S-sec:v7} in the Online Appendix).
 
-\paragraph{Conclusion.} Before asking whether an explanation is stable under change, one should ask how much it varies without any change. Two calls instead of one make this visible, and in many settings they are enough to correct for it.
+\paragraph{Conclusion.} Before asking whether an explanation is stable under change, one should ask how much it varies without any change. Two calls instead of one make this visible. When the signal is strong enough and few estimates fail, they also suffice to correct for it.
 
 \section*{Code and Data Availability}
-The software, experiment scripts, analysis plans, and saved results are available at \url{https://github.com/Poushali96/ERI-JMLR}. \cref{app:repro} maps each result to its script. All data sets in the main paper are public. The Online Appendix also uses two network data sets that were collected by others; we do not redistribute them, and the repository gives their sources and checksums. The Online Appendix is submitted with this paper.
+The software, experiment scripts, analysis plans, and saved results are available at \url{https://github.com/Poushali96/ERI-JMLR}. \cref{app:repro} maps each result to its script. All data sets in the main paper are public. The Online Appendix also uses a network data set that was collected by others; we do not redistribute it, and the repository gives its source. The Online Appendix is submitted with this paper.
 
 \acks{This work was supported by the UiO:Energy Convergence Environment Privacy-preserving Transactive Energy Management (PriTEM) and by the Research Council of Norway. The authors declare no competing interests.
 
