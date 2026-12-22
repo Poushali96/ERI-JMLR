@@ -1,0 +1,152 @@
+\begin{thebibliography}{20}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Adams and MacKay(2007)]{adams2007bocd}
+Ryan~Prescott Adams and David J.~C. MacKay.
+\newblock Bayesian online changepoint detection, 2007.
+\newblock URL \url{https://arxiv.org/abs/0710.3742}.
+\newblock arXiv:0710.3742.
+
+\bibitem[Agarwal et~al.(2022)Agarwal, Johnson, Pawelczyk, Krishna, Saxena,
+  Zitnik, and Lakkaraju]{agarwal2022rethinking}
+Chirag Agarwal, Nari Johnson, Martin Pawelczyk, Satyapriya Krishna, Eshika
+  Saxena, Marinka Zitnik, and Himabindu Lakkaraju.
+\newblock Rethinking stability for attribution-based explanations.
+\newblock \emph{arXiv preprint arXiv:2203.06877}, 2022.
+
+\bibitem[Agarwal et~al.(2024)Agarwal, Ley, Krishna, Saxena, Pawelczyk, Johnson,
+  Puri, Zitnik, and Lakkaraju]{agarwal2024openxaiv5}
+Chirag Agarwal, Dan Ley, Satyapriya Krishna, Eshika Saxena, Martin Pawelczyk,
+  Nari Johnson, Isha Puri, Marinka Zitnik, and Himabindu Lakkaraju.
+\newblock {OpenXAI}: Towards a transparent evaluation of post hoc model
+  explanations, 2024.
+\newblock Revision v5, 13 March 2024.
+
+\bibitem[Anguita et~al.(2013)Anguita, Ghio, Oneto, Parra, and
+  Reyes-Ortiz]{anguita2013uci}
+Davide Anguita, Alessandro Ghio, Luca Oneto, Xavier Parra, and Jorge~L.
+  Reyes-Ortiz.
+\newblock A public domain dataset for human activity recognition using
+  smartphones.
+\newblock In \emph{European Symposium on Artificial Neural Networks,
+  Computational Intelligence and Machine Learning ({ESANN})}, 2013.
+
+\bibitem[Conti et~al.(2026)Conti, Parafita, and Brando]{conti2026separability}
+Eddie Conti, {\'A}lvaro Parafita, and Axel Brando.
+\newblock Measuring explainer stability via attribution separability.
+\newblock \emph{arXiv preprint arXiv:2608.02697}, 2026.
+
+\bibitem[Hasnain et~al.(2026)Hasnain, Gul, Ahmed, Ghani, and
+  Ghani]{hasnain2026cross}
+Muhammad Hasnain, Tooba Gul, Muhammad~Fawad Ahmed, Israr Ghani, and Imran
+  Ghani.
+\newblock Cross-method explanation stability under prediction-preserving
+  perturbations in explainable {AI}.
+\newblock \emph{Applied AI Letters}, 7\penalty0 (2):\penalty0 e70030, 2026.
+\newblock \doi{10.1002/ail2.70030}.
+
+\bibitem[Hoeffding(1948)]{hoeffding1948v7}
+Wassily Hoeffding.
+\newblock A class of statistics with asymptotically normal distribution.
+\newblock \emph{The Annals of Mathematical Statistics}, 19\penalty0
+  (3):\penalty0 293--325, 1948.
+\newblock \doi{10.1214/aoms/1177730196}.
+
+\bibitem[Hoeffding(1963)]{hoeffding1963v7}
+Wassily Hoeffding.
+\newblock Probability inequalities for sums of bounded random variables.
+\newblock \emph{Journal of the American Statistical Association}, 58\penalty0
+  (301):\penalty0 13--30, 1963.
+\newblock \doi{10.1080/01621459.1963.10500830}.
+
+\bibitem[Howard et~al.(2020)Howard, Ramdas, McAuliffe, and
+  Sekhon]{howard2020uniform}
+Steven~R. Howard, Aaditya Ramdas, Jon McAuliffe, and Jasjeet Sekhon.
+\newblock Time-uniform chernoff bounds via nonnegative supermartingales.
+\newblock \emph{Probability Surveys}, 17:\penalty0 257--317, 2020.
+\newblock \doi{10.1214/18-PS321}.
+
+\bibitem[Howard et~al.(2021)Howard, Ramdas, McAuliffe, and
+  Sekhon]{howard2021v7}
+Steven~R. Howard, Aaditya Ramdas, Jon McAuliffe, and Jasjeet Sekhon.
+\newblock Time-uniform, nonparametric, nonasymptotic confidence sequences.
+\newblock \emph{The Annals of Statistics}, 49\penalty0 (2):\penalty0
+  1055--1080, 2021.
+\newblock \doi{10.1214/20-AOS1991}.
+
+\bibitem[Lundberg and Lee(2017)]{lundberg2017shap}
+Scott~M. Lundberg and Su-In Lee.
+\newblock A unified approach to interpreting model predictions.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2017.
+
+\bibitem[Mougan et~al.(2025)Mougan, Broelemann, Kasneci, Tiropanis, and
+  Staab]{mougan2025shift}
+Carlos Mougan, Klaus Broelemann, Gjergji Kasneci, Thanassis Tiropanis, and
+  Steffen Staab.
+\newblock Explanation shift: How did the distribution shift impact the model?
+\newblock \emph{Transactions on Machine Learning Research}, 2025.
+\newblock URL
+  \url{https://mlanthology.org/tmlr/2025/mougan2025tmlr-explanation/}.
+
+\bibitem[Muschalik et~al.(2022)Muschalik, Fumagalli, Hammer, and
+  H{\"u}llermeier]{muschalik2022change}
+Maximilian Muschalik, Fabian Fumagalli, Barbara Hammer, and Eyke
+  H{\"u}llermeier.
+\newblock Agnostic explanation of model change based on feature importance.
+\newblock \emph{KI -- K{\"u}nstliche Intelligenz}, 36:\penalty0 211--224, 2022.
+\newblock \doi{10.1007/s13218-022-00766-6}.
+
+\bibitem[Petsiuk et~al.(2018)Petsiuk, Das, and Saenko]{petsiuk2018v7}
+Vitali Petsiuk, Abir Das, and Kate Saenko.
+\newblock {RISE}: Randomized input sampling for explanation of black-box
+  models.
+\newblock In \emph{British Machine Vision Conference}, 2018.
+\newblock URL \url{https://arxiv.org/abs/1806.07421}.
+
+\bibitem[Ribeiro et~al.(2016)Ribeiro, Singh, and Guestrin]{ribeiro2016v7}
+Marco~Tulio Ribeiro, Sameer Singh, and Carlos Guestrin.
+\newblock ``why should i trust you?'': Explaining the predictions of any
+  classifier.
+\newblock In \emph{Proceedings of the 22nd ACM SIGKDD International Conference
+  on Knowledge Discovery and Data Mining}, 2016.
+\newblock \doi{10.1145/2939672.2939778}.
+
+\bibitem[R{\"o}sler(2013)]{roesler2013eeg}
+Oliver R{\"o}sler.
+\newblock {EEG} eye state.
+\newblock UCI Machine Learning Repository, 2013.
+
+\bibitem[Subramaniakuppusamy and Gajjar(2026)]{subramaniakuppusamy2026fass}
+Kamalasankari Subramaniakuppusamy and Jugal Gajjar.
+\newblock Feature attribution stability suite: How stable are post-hoc
+  attributions?
+\newblock In \emph{CVPR Workshop on Explainable AI for Computer Vision
+  (XAI4CV)}, 2026.
+\newblock arXiv:2604.02532.
+
+\bibitem[Walther et~al.(2016)Walther, Nili, Ejaz, Alink, Kriegeskorte, and
+  Diedrichsen]{walther2016reliability}
+Alexander Walther, Hamed Nili, Naveed Ejaz, Arjen Alink, Nikolaus Kriegeskorte,
+  and J{\"o}rn Diedrichsen.
+\newblock Reliability of dissimilarity measures for multi-voxel pattern
+  analysis.
+\newblock \emph{NeuroImage}, 137:\penalty0 188--200, 2016.
+
+\bibitem[Yeh et~al.(2019)Yeh, Hsieh, Suggala, Inouye, and
+  Ravikumar]{yeh2019fidelity}
+Chih-Kuan Yeh, Cheng-Yu Hsieh, Arun~Sai Suggala, David~I. Inouye, and Pradeep
+  Ravikumar.
+\newblock On the (in)fidelity and sensitivity of explanations.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2019.
+
+\bibitem[Zhou et~al.(2021)Zhou, Hooker, and Wang]{zhou2021slime}
+Zhengze Zhou, Giles Hooker, and Fei Wang.
+\newblock {S-LIME}: Stabilized-{LIME} for model explanation.
+\newblock In \emph{Proceedings of the 27th ACM SIGKDD Conference on Knowledge
+  Discovery and Data Mining}, 2021.
+
+\end{thebibliography}

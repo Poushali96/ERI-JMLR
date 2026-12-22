@@ -1,0 +1,29 @@
+# ERI-D validation plan (fixed 2026-11-26 before generating outcomes; in-project, not an external preregistration)
+- **Hypothesis:** under a fixed corruption, the ERI-D directional distance d(G(x), G(x′)) is associated with an independently measured change in the model's evidence, beyond the size of the input change.
+- **Data and models:**
+  - The CIFAR-10 ResNet-18 epoch-30 checkpoints, seeds 0, 1, 2 (existing).
+  - 300 **untouched** test images, test_idx[1000:1300] with EVAL_SEED 777; earlier studies used test_idx[:500].
+  - The six declared corruptions of eval_cifar.py at their declared severities, with a fixed generator per seed.
+- **Independent outcome (model only, no explanation):**
+  - Evidence profile: on a 4×4 grid of 8×8 cells, the drop in the target logit when the cell is set to 0.5 gray, with negative drops clipped to 0 and normalised to sum 1.
+  - Outcome = total-variation distance between the profiles at x and at x′; target = clean predicted class.
+  - The grid choice is a limitation: coarse and occlusion-based.
+- **Explainers:**
+  - Saliency, IG (32 steps), Grad×Input (deterministic);
+  - SmoothGrad (n=16, σ=0.1), with two independent calls per input, reported as one-call d, d_avg and corrected d̂.
+- **Scores:**
+  - ERI-D distance d;
+  - raw sensitivity ‖g − g′‖;
+  - relative sensitivity ‖g − g′‖ / ‖g‖;
+  - placebo: input change ‖x′ − x‖;
+  - SmoothGrad also d_avg and d̂.
+- **Population:** admissible pairs only (same class, |Δp| ≤ 0.15, JS ≤ 0.03); coverage is reported per corruption. The result is conditional on that subset.
+- **Primary outcome:**
+  - Spearman ρ(score, evidence TV) per corruption × explainer, pooled over seeds.
+  - 95% CI from an image bootstrap within seed (2000), averaged over seeds.
+  - Each corruption is reported separately.
+- **Success criterion (pre-declared):**
+  - For at least 2 of the 3 deterministic explainers, ρ(d, outcome) > 0 with the CI excluding 0, in at least 4 of 6 corruptions.
+  - And in those corruptions ρ(d) exceeds ρ(placebo), with the paired bootstrap CI of the difference excluding 0.
+  - Holm over the 18 primary d-vs-placebo contrasts (6 corruptions × 3 deterministic explainers).
+- **Failure handling:** undefined or clipped d̂ is reported; corruptions with fewer than 30 admissible pairs per seed are reported as inconclusive.

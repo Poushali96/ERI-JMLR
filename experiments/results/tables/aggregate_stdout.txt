@@ -1,0 +1,95 @@
+
+===== main
+axis       dataset        explainer                       S                        R                       T                       M                       D
+6         CIFAR-10         Saliency  0.478$\pm$0.005 (75\%)                      NaN                     NaN  0.630$\pm$0.004 (80\%)  0.556$\pm$0.001 (66\%)
+3         CIFAR-10       GradxInput  0.478$\pm$0.003 (75\%)                      NaN                     NaN  0.629$\pm$0.003 (80\%)  0.551$\pm$0.001 (66\%)
+4         CIFAR-10               IG  0.514$\pm$0.013 (75\%)                      NaN                     NaN  0.667$\pm$0.004 (80\%)  0.614$\pm$0.001 (66\%)
+1         CIFAR-10         DeepLIFT  0.524$\pm$0.005 (75\%)                      NaN                     NaN  0.676$\pm$0.022 (80\%)  0.627$\pm$0.007 (66\%)
+2         CIFAR-10     GradientSHAP  0.461$\pm$0.005 (75\%)                      NaN                     NaN  0.489$\pm$0.002 (80\%)  0.467$\pm$0.004 (66\%)
+7         CIFAR-10       SmoothGrad  0.514$\pm$0.002 (75\%)                      NaN                     NaN  0.505$\pm$0.003 (80\%)  0.497$\pm$0.002 (66\%)
+5         CIFAR-10           Random  0.414$\pm$0.000 (75\%)                      NaN                     NaN  0.414$\pm$0.000 (80\%)  0.414$\pm$0.000 (66\%)
+0         CIFAR-10         Constant  1.000$\pm$0.000 (75\%)                      NaN                     NaN  1.000$\pm$0.000 (80\%)  1.000$\pm$0.000 (66\%)
+16    EEG-EyeState         Saliency  0.779$\pm$0.005 (84\%)   0.865$\pm$0.004 (90\%)  0.703$\pm$0.004 (76\%)  0.884$\pm$0.004 (90\%)                     NaN
+13    EEG-EyeState       GradxInput  0.768$\pm$0.003 (84\%)   0.865$\pm$0.004 (90\%)  0.667$\pm$0.004 (74\%)  0.889$\pm$0.004 (90\%)                     NaN
+14    EEG-EyeState               IG  0.831$\pm$0.003 (84\%)   0.917$\pm$0.002 (90\%)  0.714$\pm$0.005 (76\%)  0.917$\pm$0.004 (90\%)                     NaN
+9     EEG-EyeState         DeepLIFT  0.831$\pm$0.002 (84\%)   0.917$\pm$0.002 (90\%)  0.714$\pm$0.003 (75\%)  0.916$\pm$0.004 (90\%)                     NaN
+10    EEG-EyeState         DeepSHAP  0.847$\pm$0.001 (85\%)   0.924$\pm$0.002 (90\%)  0.733$\pm$0.004 (76\%)  0.907$\pm$0.004 (90\%)                     NaN
+12    EEG-EyeState     GradientSHAP  0.602$\pm$0.003 (84\%)   0.608$\pm$0.003 (90\%)  0.590$\pm$0.004 (75\%)  0.608$\pm$0.002 (90\%)                     NaN
+17    EEG-EyeState       SmoothGrad  0.810$\pm$0.002 (84\%)   0.843$\pm$0.003 (90\%)  0.740$\pm$0.004 (75\%)  0.848$\pm$0.002 (90\%)                     NaN
+11    EEG-EyeState  FeatureAblation  0.809$\pm$0.002 (85\%)   0.898$\pm$0.004 (90\%)  0.696$\pm$0.004 (75\%)  0.916$\pm$0.003 (90\%)                     NaN
+15    EEG-EyeState           Random  0.417$\pm$0.000 (84\%)   0.418$\pm$0.001 (90\%)  0.420$\pm$0.001 (76\%)  0.417$\pm$0.000 (90\%)                     NaN
+8     EEG-EyeState         Constant  1.000$\pm$0.000 (84\%)   1.000$\pm$0.000 (90\%)  1.000$\pm$0.000 (75\%)  1.000$\pm$0.000 (90\%)                     NaN
+26             HAR         Saliency  0.959$\pm$0.002 (98\%)  0.999$\pm$0.000 (100\%)  0.839$\pm$0.004 (88\%)  0.908$\pm$0.002 (96\%)                     NaN
+23             HAR       GradxInput  0.895$\pm$0.001 (98\%)  0.997$\pm$0.000 (100\%)  0.646$\pm$0.005 (89\%)  0.910$\pm$0.002 (96\%)                     NaN
+24             HAR               IG  0.900$\pm$0.001 (98\%)  0.997$\pm$0.000 (100\%)  0.646$\pm$0.004 (88\%)  0.919$\pm$0.002 (96\%)                     NaN
+19             HAR         DeepLIFT  0.900$\pm$0.001 (98\%)  0.997$\pm$0.000 (100\%)  0.646$\pm$0.004 (88\%)  0.919$\pm$0.002 (96\%)                     NaN
+20             HAR         DeepSHAP  0.907$\pm$0.001 (98\%)  0.998$\pm$0.000 (100\%)  0.661$\pm$0.003 (89\%)  0.952$\pm$0.002 (96\%)                     NaN
+22             HAR     GradientSHAP  0.718$\pm$0.002 (98\%)  0.725$\pm$0.003 (100\%)  0.614$\pm$0.003 (89\%)  0.723$\pm$0.002 (96\%)                     NaN
+27             HAR       SmoothGrad  0.965$\pm$0.001 (98\%)  0.976$\pm$0.001 (100\%)  0.849$\pm$0.005 (89\%)  0.921$\pm$0.002 (96\%)                     NaN
+21             HAR  FeatureAblation  0.898$\pm$0.001 (98\%)  0.997$\pm$0.000 (100\%)  0.647$\pm$0.004 (88\%)  0.912$\pm$0.002 (96\%)                     NaN
+25             HAR           Random  0.414$\pm$0.000 (98\%)  0.414$\pm$0.000 (100\%)  0.414$\pm$0.000 (89\%)  0.414$\pm$0.000 (96\%)                     NaN
+18             HAR         Constant  1.000$\pm$0.000 (98\%)  1.000$\pm$0.000 (100\%)  1.000$\pm$0.000 (88\%)  1.000$\pm$0.000 (96\%)                     NaN
+36       Synthetic         Saliency  0.965$\pm$0.001 (95\%)  0.980$\pm$0.001 (100\%)                     NaN  0.982$\pm$0.001 (99\%)                     NaN
+33       Synthetic       GradxInput  0.904$\pm$0.002 (95\%)  0.977$\pm$0.001 (100\%)                     NaN  0.980$\pm$0.001 (99\%)                     NaN
+34       Synthetic               IG  0.911$\pm$0.002 (95\%)  0.991$\pm$0.001 (100\%)                     NaN  0.984$\pm$0.001 (99\%)                     NaN
+29       Synthetic         DeepLIFT  0.911$\pm$0.002 (95\%)  0.991$\pm$0.001 (100\%)                     NaN  0.984$\pm$0.001 (99\%)                     NaN
+30       Synthetic         DeepSHAP  0.914$\pm$0.002 (95\%)  0.995$\pm$0.001 (100\%)                     NaN  0.985$\pm$0.001 (99\%)                     NaN
+32       Synthetic     GradientSHAP  0.756$\pm$0.006 (95\%)  0.764$\pm$0.005 (100\%)                     NaN  0.760$\pm$0.006 (99\%)                     NaN
+37       Synthetic       SmoothGrad  0.979$\pm$0.001 (95\%)  0.983$\pm$0.000 (100\%)                     NaN  0.978$\pm$0.001 (99\%)                     NaN
+31       Synthetic  FeatureAblation  0.911$\pm$0.002 (95\%)  0.988$\pm$0.001 (100\%)                     NaN  0.984$\pm$0.001 (99\%)                     NaN
+35       Synthetic           Random  0.418$\pm$0.001 (94\%)  0.422$\pm$0.002 (100\%)                     NaN  0.418$\pm$0.000 (99\%)                     NaN
+28       Synthetic         Constant  1.000$\pm$0.000 (95\%)  1.000$\pm$0.000 (100\%)                     NaN  1.000$\pm$0.000 (99\%)                     NaN
+
+===== cmp
+        dataset   rho_max   rho_avg     top_ERI top_maxsens  agree_top
+0      CIFAR-10  0.123810 -0.085714    DeepLIFT  SmoothGrad        0.0
+1  EEG-EyeState  0.942857  0.947619    DeepSHAP    DeepSHAP        1.0
+2           HAR  0.935714  0.990476  SmoothGrad  SmoothGrad        1.0
+3     Synthetic  0.828571  0.845238  SmoothGrad  SmoothGrad        1.0
+
+===== self_noise
+         dataset     explainer  self_noise     delta  share_of_delta_from_self_noise
+0       CIFAR-10  GradientSHAP    1.004658  1.172839                        0.856604
+1       CIFAR-10        Random    1.414427  1.414337                        1.000063
+2       CIFAR-10    SmoothGrad    0.916849  0.951090                        0.963998
+3   EEG-EyeState  GradientSHAP    0.665691  0.686567                        0.969594
+4   EEG-EyeState        Random    1.396694  1.399834                        0.997757
+5   EEG-EyeState    SmoothGrad    0.162145  0.241836                        0.670475
+6            HAR  GradientSHAP    0.391829  0.404641                        0.968336
+7            HAR        Random    1.413410  1.413821                        0.999709
+8            HAR    SmoothGrad    0.024958  0.036498                        0.683801
+9      Synthetic  GradientSHAP    0.333368  0.341228                        0.976963
+10     Synthetic        Random    1.395389  1.397091                        0.998782
+11     Synthetic    SmoothGrad    0.016066  0.021550                        0.745514
+
+===== synthetic
+                 delta_adm  support_mass  top4_precision     ERI_S
+explainer                                                         
+Constant          0.000000      0.293016         0.25000  1.000000
+DeepLIFT          0.099874      0.946419         0.94815  0.909195
+DeepSHAP          0.096431      0.964043         0.97000  0.912050
+FeatureAblation   0.100740      0.935671         0.93700  0.908480
+GradientSHAP      0.341228      0.955313         0.95995  0.745585
+GradxInput        0.108752      0.923831         0.92605  0.901915
+IG                0.100087      0.946758         0.94710  0.909019
+Random            1.397091      0.454320         0.45745  0.417172
+Saliency          0.036084      0.933928         1.00000  0.965173
+SmoothGrad        0.021550      0.942693         1.00000  0.978905
+
+===== ckptsel
+                        regret_vs_oracle  test_D_delta  test_acc  n_candidates  n_seed_explainer  same_pick_as_max_sens
+criterion                                                                                                              
+ERI_S                           0.000265      0.864083  0.926728      4.333333                18               0.611111
+ERI_S_unconstrained            -0.078390      0.785428  0.856250      4.333333                18                    NaN
+max_sens                        0.001099      0.864918  0.926317      4.333333                18                    NaN
+max_sens_unconstrained         -0.073988      0.789830  0.860461      4.333333                18                    NaN
+random_candidate                0.006049      0.869868  0.928048      4.333333                18                    NaN
+val_acc                         0.007773      0.871592  0.928800      4.333333                18                    NaN
+
+===== quality
+              test_acc                   val_acc                
+                  mean       std count      mean       std count
+dataset                                                         
+EEG-EyeState  0.800607  0.009681    10  0.733080  0.014914    10
+HAR           0.933186  0.003079    10  0.952683  0.003172    10
+Synthetic     0.990400  0.002436    10  0.989900  0.001761    10

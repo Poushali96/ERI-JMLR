@@ -1,0 +1,16 @@
+# ERI-D brightness mechanism test (fixed 2026-11-26 before running; holdout images not used before)
+- **Finding to explain:** under brightness, the ERI-D directional distance correlates negatively with the occlusion evidence change. This holds on admissible pairs (−0.14 for IG), on all pairs (−0.11) and in every seed.
+- **Ruled out from cached data:**
+  - admissibility selection;
+  - direction vs magnitude (relative and raw sensitivity are also null or negative).
+- **Hypothesis H5 (outcome artifact):** the evidence profile occludes with fixed 0.5 gray. Brightening changes every pixel's contrast against that fill, so part of the "evidence change" is a change in the occlusion baseline, not in the model's reliance.
+- **Test:**
+  - Holdout of 300 images, test_idx[1300:1600], from the same 3 models.
+  - The evidence profile is recomputed with an image-relative fill: each cell is replaced by the mean colour of the *same* image (clean or brightened respectively).
+  - Everything else is as in ANALYSIS_PLAN_D_validation.md.
+  - The original gray-fill outcome is also recomputed on the holdout (a replication).
+- **Prediction if H5 holds:**
+  - With the image-relative fill, ρ(d_IG, outcome) under brightness is ≥ 0: its 95% CI lower bound is above the gray-fill estimate, and the paired difference CI excludes 0.
+  - Under Gaussian noise (control), the two fills give similar positive ρ (the CI of the difference includes 0).
+- **If the prediction fails,** brightness remains an unexplained failure and is reported as such.
+- **Explainers:** IG (primary); Saliency and Grad×Input (secondary). Bootstrap within seed (2000).

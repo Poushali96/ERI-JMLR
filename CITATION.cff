@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the accompanying paper."
+title: "ERI-Bench: Explanation Reliability Index Benchmark"
+type: software
+license: MIT
+version: "0.1.0"
+repository-code: "https://github.com/Poushali96/ERI-JMLR"
+authors:
+  - {family-names: Sengupta, given-names: Poushali, affiliation: University of Oslo}
+  - {family-names: Maharjan, given-names: Sabita, affiliation: University of Oslo}
+  - {family-names: Eliassen, given-names: Frank, affiliation: University of Oslo}
+  - {family-names: Pandey, given-names: Shashi Raj, affiliation: Aalborg University}
+  - {family-names: Zhang, given-names: Yan, affiliation: University of Oslo}

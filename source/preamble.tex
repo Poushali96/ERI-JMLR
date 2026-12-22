@@ -1,0 +1,56 @@
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{placeins}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{xr}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{xcolor}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\newcommand{\eri}{\mathrm{ERI}}
+\newcommand{\sn}{\mathrm{SN}}
+\newcommand{\MaxSens}{\mathrm{MaxSens}}
+\newcommand{\AvgSens}{\mathrm{AvgSens}}
+\newcommand{\unit}[1]{\overline{#1}}
+\newcommand{\tr}{\operatorname{tr}}
+\DeclareMathOperator*{\E}{\mathbb{E}}
+\newcommand{\repourl}{https://github.com/Poushali96/ERI-JMLR}
+\input{tables/numbers}
+\input{tables/numbers_sn}
+\input{tables/numbers_iv2}
+\input{tables/numbers_rw}
+\input{tables/numbers_rep}
+\input{tables/numbers_ho}
+% link borders off; correct names for theorem-like environments in cross-references
+\hypersetup{pdfborder={0 0 0}}
+\makeatletter
+\@for\@tempa:=lemma,proposition,remark,corollary,definition\do{%
+  \expandafter\let\csname\@tempa\endcsname\relax
+  \expandafter\let\csname end\@tempa\endcsname\relax}
+\makeatother
+\usepackage{aliascnt}
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\raggedbottom

@@ -1,0 +1,15 @@
+{
+  "model": "convnext_tiny",
+  "n": 150,
+  "seed": 2,
+  "bs": 4,
+  "draws": 5,
+  "sigma": 0.03,
+  "ig_steps": 16,
+  "internal_bs": 16,
+  "n_samples": 16,
+  "explainers": "Saliency,GradxInput,IG,SmoothGrad,GradientSHAP",
+  "data": "ImageNetV2 matched-frequency",
+  "filter": "same predicted class; |pclass-pclass_prime|<=0.15; JS<=0.03 nats",
+  "backend": "mps"
+}

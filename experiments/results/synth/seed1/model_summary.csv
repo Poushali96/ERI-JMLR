@@ -1,0 +1,2 @@
+dataset,seed,test_acc,val_acc,n_features,redundancy_pairs,seconds
+Synthetic,1,0.9919999837875366,0.9890000224113464,11,"[(0, 10, 1.0)]",301.71068000793457

@@ -1,0 +1,267 @@
+\section{Proofs}
+\label{app:proofs}
+
+\subsection{Properties of the framework}
+\paragraph{Property (i): range and controls.}
+For unit or zero vectors $u,v$, $\|u-v\|_2\le\|u\|_2+\|v\|_2\le2$, so
+$0\le d\le2$; conditional expectations of $d$ lie in the same interval, and
+$u\mapsto(1+u)^{-1}$ maps $[0,2]$ onto $[\tfrac13,1]$. A constant explainer
+returns the same map $h$ for both members of every pair, so $d(h,h)=0$.
+For Random, $g,h\sim\mathcal{N}(0,I_D)$ independently, so $u=\unit g$ and
+$v=\unit h$ are independent and uniform on the sphere. Then
+$\E\,d^2=\E\|u-v\|^2=2-2\,\E[u]^\top\E[v]=2$. Moreover
+$\mathrm{Var}(u^\top v)=1/D$, so $u^\top v\to0$ in probability and
+$d=\sqrt{2-2u^\top v}\to\sqrt2$ in probability; since $d\le2$, bounded
+convergence gives $\E\,d\to\sqrt2$.
+
+\paragraph{Property (ii): scale.}
+For $a>0$, $\unit{a g}=\unit g$, so every distance in $\Delta_k$ and $\sn$ is
+unchanged even if $a=a(x)$ differs between inputs. For constant $a$,
+$\|a g(x)-a g(x')\|_2=a\|g(x)-g(x')\|_2$, so $\AvgSens$ and $\MaxSens$ scale by
+$a$. If two explainers have $\MaxSens$ values $m_1<m_2$ and $a>m_2/m_1$, then
+$a m_1>m_2$, while multiplying a map by $a>0$ does not change the order of its
+entries.
+
+\paragraph{Property (iii): coverage.}
+Let $Y=d\in[0,2]$ and $A$ the admissibility event with $\Pr(A)=p$. Then
+$\E Y=p\,\E[Y\mid A]+(1-p)\,\E[Y\mid A^c]$ and $0\le\E[Y\mid A^c]\le2$.
+
+\paragraph{Property (iv): self-noise.}
+Let $A=\Phi(x,\xi)$, $A'=\Phi(x,\xi')$, $B=\Phi(x',\xi')$ with $\xi,\xi'$
+independent, and define the common-noise change
+$C(x,x')=\E_{\xi'}d(\Phi(x,\xi'),\Phi(x',\xi'))$. Since $d$ is a pseudometric,
+$d(A,B)\le d(A,A')+d(A',B)$ and $d(A,A')\le d(A,B)+d(B,A')$. Taking
+expectations gives $|\E\,d(A,B)-\sn(x)|\le C(x,x')$; averaging over
+admissible $x'$ gives $\Delta_S(x)-\sn(x)\le\E_{x'}C(x,x')$.
+
+\paragraph{Property (v): magnitude--direction identity.} With $u=\unit g$,
+$v=\unit h$ and $a=\|h\|/\|g\|$, $\|g-h\|^2/\|g\|^2=\|u-av\|^2=1+a^2-2a\,u^\top v$.
+Since $d^2=2-2u^\top v$, this equals $1+a^2-2a+a d^2=(a-1)^2+a d^2$.
+
+
+\subsection{Proofs of the propositions}
+\noindent\textbf{Proof of \cref{prop:decomp}.}
+
+Write $A=\mu+\bar\varepsilon$ and $B=\mu'+\bar\varepsilon'$, where
+$\mu=\mu(x)$, $\mu'=\mu(x')$, and $\bar\varepsilon,\bar\varepsilon'$ are
+independent means of $n$ i.i.d.\ zero-mean vectors with covariances
+$\Sigma(x)$ and $\Sigma(x')$, so $\E\|\bar\varepsilon\|^2=\tr\Sigma(x)/n$.
+Expanding $\|\mu-\mu'+\bar\varepsilon-\bar\varepsilon'\|^2$, all cross terms
+have zero mean, which gives the first identity; the second follows in the
+same way. With $s=\tr\Sigma(x)>0$, $s'=\tr\Sigma(x')$, $a=\|\mu-\mu'\|^2$,
+$c=\|\mu\|^2>0$ and $t=1/n$, $R_n^2=f(t)=(a+(s+s')t)/(c+st)$ and
+$f'(t)=\big((s+s')c-as\big)/(c+st)^2$. Hence $f$ is strictly increasing in $t$,
+that is, $R_n$ is strictly decreasing in $n$, if and only if $a/c<1+s'/s$; and
+$f(t)\to a/c=R_\infty^2$ as $t\to0$.
+\hfill\BlackBox\\[2mm]
+
+\noindent\textbf{Proof of \cref{prop:corrected}.}
+By independence (A2),
+$\E\langle A_1,A_2\rangle=\langle\E A_1,\E A_2\rangle=\|\mu\|^2$. In the same way,
+$\E M'=\|\mu'\|^2$ and $\E\langle A_i,B_j\rangle=\langle\mu,\mu'\rangle$, so
+$\E P=\langle\mu,\mu'\rangle$. By linearity,
+$\E N=\|\mu\|^2+\|\mu'\|^2-2\langle\mu,\mu'\rangle=\|\mu-\mu'\|^2$. When $x'$ is random, these
+identities hold conditionally on $x'$. By (A3), admissibility is a
+function of $x'$ through the model and not of the explainer's samples, so they
+also hold conditionally on admissibility. \hfill\BlackBox\\[2mm]
+An equivalent form is
+$N=\tfrac14\sum_{i,j}\|A_i-B_j\|^2-\tfrac12\|A_1-A_2\|^2-\tfrac12\|B_1-B_2\|^2$, which shows how the two self-noise terms are subtracted from the observed change.
+
+\paragraph{Consistency.} If the inputs are independent, the terms are integrable, and $\E\|\mu\|^2>0$, the law of large numbers applies to the numerator and the denominator of $\hat R$ separately. The continuous mapping theorem then gives consistency of the ratio and its root. For a fixed pair with nonzero means, the same argument applies to $\hat d$ as the noise per call vanishes.
+
+
+\subsection{Finite-sample reliability of the denominator}
+\label{app:denom}
+\begin{proposition}[Denominator reliability]
+\label{prop:denom}
+Under (A1)--(A2), $M=\langle A_1,A_2\rangle$ satisfies $\E M=\|\mu\|^2$ and
+$\mathrm{Var}\,M=\tfrac2n\mu^\top\Sigma\mu+\tfrac1{n^2}\tr(\Sigma^2)$.
+With $\mu\ne0$, $v=\mathrm{Var}\,M/\|\mu\|^4$, and the per-call
+SNR $\rho_1=n\|\mu\|^2/\tr\Sigma$,
+\[
+P(M\le0)\;\le\;\frac{v}{1+v}\;\le\;\frac{2\rho_1+1}{(\rho_1+1)^2}.
+\]
+The same holds for $M'$ at $x'$.
+\end{proposition}
+\noindent\textbf{Proof.} Write $A_k=\mu+e_k$ with $e_k$ independent, $\E e_k=0$,
+$\mathrm{Cov}\,e_k=\Sigma/n$. Then $M=\|\mu\|^2+\mu^\top e_1+\mu^\top e_2+e_1^\top
+e_2$. The three random terms are uncorrelated (each cross moment contains a
+factor $\E e_k=0$ of an independent call), $\mathrm{Var}(\mu^\top e_k)=\mu^\top
+\Sigma\mu/n$ and $\mathrm{Var}(e_1^\top e_2)=\E[e_1^\top\E(e_2e_2^\top)e_1]=
+\tr(\Sigma^2)/n^2$. Cantelli's inequality gives $P(M-\E M\le-\E M)\le
+\mathrm{Var}M/(\mathrm{Var}M+(\E M)^2)=v/(1+v)$. Finally $\mu^\top
+\Sigma\mu\le\|\mu\|^2\tr\Sigma$ and $\tr(\Sigma^2)\le(\tr\Sigma)^2$ give
+$v\le2/\rho_1+1/\rho_1^2$, and $v\mapsto v/(1+v)$ is increasing. \hfill\BlackBox\\[2mm]
+
+The bound needs only second moments and is conservative. In simulations with
+Gaussian, heavy-tailed, and skewed noise it was never violated. It becomes informative as the SNR of one call grows, but it does not define a failure threshold.
+The SNR can be estimated from the two calls by $\hat\rho_1=2M/\|A_1-A_2\|^2$. This estimate is noisy and biased, so we use it only as a diagnostic.
+
+\section{Averaging and the Signal-to-Noise Ratio}\label{app:snr}
+\noindent\textbf{Proof of \cref{prop:kappa}.} Write $\bar A=\mu+\bar e$, $\bar B=\mu'+\bar e'$ with $\bar e,\bar e'$ independent, mean zero, $\mathrm{Cov}\,\bar e=\Sigma/m$, $\mathrm{Cov}\,\bar e'=\Sigma'/m$. Then $\E\langle\bar A,\bar B\rangle=\langle\mu,\mu'\rangle$, $\E\|\bar A\|^2=\|\mu\|^2+\tr\Sigma/m=\|\mu\|^2(1+1/\rho)$ and likewise at $x'$; dividing gives the identity. Averaging two calls of $n$ samples gives covariance $\Sigma/(2n)$, so $\rho=2\rho_1$. Averaging orders explainers by $\kappa c$ and the truth orders them by $c$, which gives the reversal condition. \hfill\BlackBox\\[2mm]
+
+\paragraph{From expectations to observed cosines.} The identity concerns a ratio of expectations. Averaging in practice reports the expected cosine $\E\cos(\bar A,\bar B)$, which differs in general. In one dimension, for example, $\mu=\mu'=1$ and $\rho=\rho'=1$ with Gaussian noise give an expected cosine of $(2\Phi(1)-1)^2=0.47$, where $\Phi$ is the standard normal distribution function, against $\kappa=0.5$.
+
+The two agree when the norms concentrate. Let $Q=\|\bar A\|^2$ and $T=\|\bar B\|^2$ with means $q$ and $t$, and let $C$ be the observed cosine, with $C=0$ for a zero map. Independence and $|C|\le1$ give
+\[
+|\E C-\kappa c|\le
+\E\bigg|1-\sqrt{\frac Qq}\sqrt{\frac Tt}\,\bigg|
+\le \E\bigg|\frac Qq-1\bigg|+\E\bigg|\frac Tt-1\bigg|.
+\]
+For Gaussian errors, $\mathrm{Var}\,Q=4\mu^\top\Sigma\mu/m+2\tr(\Sigma^2)/m^2$. With the effective dimension $D_{\mathrm{eff}}=(\tr\Sigma)^2/\tr(\Sigma^2)$, the relative variance of $Q$ is at most
+\[
+\frac{4/(\rho\sqrt{D_{\mathrm{eff}}})+2/(\rho^2D_{\mathrm{eff}})}{(1+1/\rho)^2}.
+\]
+It vanishes at fixed SNR as $D_{\mathrm{eff}}$ grows, and the same holds at $x'$. Bounded fourth moments alone are not sufficient. For example, let $\mu=\mu'$ be a unit vector and let the errors be $RZ/\sqrt D$ with $Z\sim\mathcal N(0,I_D)$ and an independent $R\in\{0,\sqrt2\}$, both values equally likely. Then $\rho=1$ and $D_{\mathrm{eff}}=D$, but $\E C\to[(1+1/\sqrt3)/2]^2\approx0.62$ instead of $\kappa c=1/2$.
+
+Attribution maps have thousands of coordinates, but their noise can lie in few directions. The effective dimension, not $D$, therefore decides how good the approximation is. In simulations with $c=0.8$, the error $|\E C-\kappa c|$ was 0.04--0.12 for $D_{\mathrm{eff}}\le2$, at most $0.009$ for $D_{\mathrm{eff}}=10$, and at most $0.002$ for $D_{\mathrm{eff}}=100$. A predicted \emph{distance} needs one more step: by Jensen's inequality $\E\sqrt{2-2C}\le\sqrt{2-2\E C}$, with equality only when $C$ is constant. Simulations, an audit of the ImageNet data, and the prospective test are in \cref*{S-app:snrtests,S-app:pooled} of the Online Appendix.
+
+\section{Experimental Setup}
+\label{app:setup}
+
+\paragraph{CIFAR-10.} ResNet-18 (torchvision) with a $3\times3$ stride-1 stem and
+no max-pooling; input normalization is part of the model so attributions are
+taken with respect to $[0,1]$ pixels. Training: 45{,}000 images (fixed split,
+seed 12345), 5{,}000 for validation; SGD with Nesterov momentum $0.9$, batch
+256, weight decay $5\cdot10^{-4}$, one-cycle learning rate with maximum $0.1$
+\citep{smith2019superconvergence} (15\% warm-up), 30 epochs, random crop
+(reflect padding 4) and horizontal flip. Checkpoints at epochs 1, 5, 10 and
+15--30. Seeds 0, 1, 2; final validation accuracy $93.3$, $93.3$ and $93.4\%$.
+Evaluation: 500 fixed test images (seed 777) for ERI-S/D/M; for checkpoint
+selection, 200 validation images (selection) and 300 test images (outcome);
+64 fixed training images as GradientSHAP baselines. ERI-S: $x+\sigma\varepsilon$
+clipped to $[0,1]$, $\sigma\in\{0.01,0.03\}$, 8 draws. ERI-D (one draw
+each): Gaussian noise $\sigma=0.04$; brightness $+0.15$; contrast $\times0.7$;
+$3\times3$ Gaussian blur ($\sigma=0.8$); a central $8\times8$ gray occlusion;
+2\% salt-and-pepper. ERI-M: adjacent checkpoints among epochs 15--30.
+
+\paragraph{ImageNet.} We use the pretrained torchvision weights of ResNet-50 (version 2 weights),
+DenseNet-121, ConvNeXt-T, Swin-T, and ViT-B/16 (version 1 weights). Images from
+ImageNetV2 matched-frequency, resized to 256 and center-cropped to 224;
+a fixed random subset per seed (\texttt{RandomState(1000+seed)}) and 16
+further disjoint images as GradientSHAP baselines. Perturbations are not
+clipped. IG uses 16 steps. Five-model study (\cref{tab:imagenet}): seed 0,
+150 images, 5 draws at $\sigma=0.03$ (ViT-B/16: 50 images, 3 draws). Matched
+study (\cref{tab:sigma}): ResNet-50, DenseNet-121, ConvNeXt-T and Swin-T, seeds
+1--3, 150 images, 5 draws at each $\sigma\in\{0.01,0.03,0.05,0.10\}$; every
+explainer and score is computed on identical images, perturbations and
+targets, and rejected pairs are stored with the reason.
+
+\paragraph{Budget sweep.} For every input and draw, two independent calls at
+$x$ and two at $x'$. CIFAR-10: the three trained models, 100 test images,
+4 draws at $\sigma=0.03$, $n\in\{4,16,64,256\}$; GradientSHAP's samples are
+computed in memory-sized chunks and averaged, which is the same estimator.
+ImageNet: ResNet-50, DenseNet-121, ConvNeXt-T, and Swin-T, five seeds, 50 images per seed, 3 draws, $n\in\{4,16,64\}$. Only
+inputs with at least one same-class draw enter (278 of 300 on CIFAR-10). The ranking study in \cref{sec:twolab} uses 17 of these 20 model--seed conditions; three were stored in an older format without the averaged scores.
+
+\paragraph{Explainers.} We use Captum 0.9. Saliency: signed input gradient.
+Gradient$\times$Input: input times signed gradient. IG: zero baseline, 32 steps (16 on ImageNet). DeepLIFT:
+zero baseline (residual blocks use separate ReLU modules; parameters
+unchanged). GradientSHAP: $n$ samples over the baseline set, no added noise.
+SmoothGrad: $n$ samples, noise standard deviation $0.1$ (pixels). The target is always the predicted class of the
+reference input.
+
+\paragraph{Other experiments.} Settings for the planted-patch models and the tabular models are in \cref*{S-app:setupmore} of the Online Appendix.
+
+\paragraph{Compute.} One Apple M1 GPU (PyTorch, MPS backend). One ResNet-18 epoch
+takes about 135\,s; the matched ImageNet study took about four days.
+
+\section{The Exact-Reference Test}
+\label{app:digits}
+\paragraph{Closed form.} Consider the logit of class $t$ in a network with one ReLU layer,
+$f_t(x)=\sum_jv_{jt}\max(w_j^\top x+b_j,0)+c_t$, with nonzero $w_j$. The gradient of unit $j$ is $v_{jt}w_j$ when its input is positive and zero otherwise. For
+$\epsilon\sim\mathcal N(0,s^2I)$, the expected SmoothGrad map is therefore exactly
+\begin{equation}
+\mu_s(x)=\E_\epsilon\nabla f_t(x+\epsilon)
+=\sum_jv_{jt}w_j\,
+\Phi\!\left(\frac{w_j^\top x+b_j}{s\|w_j\|_2}\right),
+\label{eq:digits_exact}
+\end{equation}
+where $\Phi$ is the standard normal distribution function. The CNN has one convolution, one ReLU layer, and a linear output. Writing the convolution as a matrix gives the same form, with one $w_j$ per output unit of the convolution. IG with a zero baseline is computed by exact integration over the linear pieces of the path, and Saliency is deterministic. The reference therefore involves no sampling. Two numerical checks agree with \cref{eq:digits_exact}: the largest coordinate error in a comparison with 200{,}000 random draws was $4.5\times10^{-4}$, and the matrix form of the CNN matches automatic differentiation to within $10^{-10}$.
+
+\paragraph{Models and inputs.} We split the scikit-learn Digits data 75/25 with stratification and standardize with training statistics. The MLPs have 32 hidden units and are trained with the limited-memory Broyden--Fletcher--Goldfarb--Shanno method for at most 300 iterations; test accuracies are 94.9\%, 94.4\%, and 95.8\%. The CNNs have four $3\times3$ filters with stride two and are trained for 300 Adam steps; test accuracies are 93.1\%, 94.2\%, and 93.8\%. We use the first 128 test inputs. For each we keep the first four of 16 Gaussian neighbors (standard deviation 0.1) with the same predicted class. The explained output is the logit of the originally predicted class.
+
+\paragraph{Target and estimators.} The target is
+\begin{equation}
+R_\infty=\left(
+\frac{\E_{x,x'}\|\mu(x)-\mu(x')\|_2^2}
+{\E_{x}\|\mu(x)\|_2^2}\right)^{1/2}.
+\label{eq:digits_target}
+\end{equation}
+The corrected estimator uses the product of independent changes, $\langle B_1-A_1,B_2-A_2\rangle$, in the numerator and $\langle A_1,A_2\rangle$ in the denominator, pooled over inputs. This numerator has the same expectation as $N$ in \cref{prop:corrected}. Averaging uses the same two calls. The budgets are nested: a larger budget extends the samples of a smaller one within a set of draws.
+
+\paragraph{Uncertainty and scope.} We resampled the ten sets of random draws 10{,}000 times. The error reduction relative to averaging is 86.1\% (95\% interval $[83.8,88.3]$) for the MLPs and 90.4\% ($[89.2,91.5]$) for the CNNs. These intervals are conditional on the trained models and the inputs. We ran the ten MLP sets after a favorable pilot, and we fixed the CNN protocol after that pilot but before seeing CNN results. The most stable setting is SmoothGrad with noise 0.3 for all six models. Its distance to the runner-up in $R_\infty$ is 0.024--0.025 for the MLPs and 0.030--0.037 for the CNNs. The two pairs that correction orders wrongly occur at $n=4$ and do not change the winner. No estimate was undefined.
+\section{Additional Tables}
+\label{app:maintables}
+\cref{tab:sweep} gives the values behind \cref{fig:sweep}, and \cref{tab:imagenet,tab:sigma} those behind \cref{fig:imagenet}.
+
+\begin{table}[h]
+\centering
+
+\resizebox{\textwidth}{!}{\input{tables/selfnoise_sweep}}
+\caption{Budget sweep in full. Raw rel.: mean over inputs and draws of the
+toolkit score $\|A_1-B_1\|/\|A_1\|$. Corrected: $\hat R$ with 95\%
+cluster-bootstrap interval over images. Self-noise rel.:
+$\|A_1-A_2\|/\|A_1\|$. $\sn$: in ERI distance units.}
+\label{tab:sweep}
+\end{table}
+
+\begin{table}[h]
+\centering
+
+\resizebox{\textwidth}{!}{\input{tables/imagenet_models}}
+\caption{ImageNetV2, $\sigma=0.03$, 5 draws (ViT: 3) per image. Cov.:
+admissible fraction of same-class draws. Spearman correlations over the five
+real explainers between raw max-sensitivity and mean attribution norm, between
+raw max-sensitivity and the ERI change $\Delta_S$, and between the toolkit
+relative max-sensitivity (RelMax) and $\Delta_S$. SN/$\Delta_S$ (self-noise-to-observed-change ratio):
+$\sn/\Delta_S$ at the default $n=16$. Random rank: position of the Random
+control counted from the least stable end among six maps under RIS and ROS
+with guard $\tau=10^{-8}$; $1$ is correct. $^\dagger$50 images.}
+\label{tab:imagenet}
+\end{table}
+
+\begin{table}[h]
+\centering
+
+\resizebox{\textwidth}{!}{\input{tables/imagenet_sigma}}
+\caption{Matched ImageNet study. Data: 4 models $\times$ 3 seeds $\times$ 150 images
+$\times$ 5 draws per noise level. Coverage: admissible fraction of all draws.
+$\Delta_S$ and SN/$\Delta_S$ ratios are means over admissible pairs. $\rho$:
+mean pairwise Spearman correlation between the explainer rankings of the four
+models (per seed, then averaged).}
+\label{tab:sigma}
+\end{table}
+
+\section{Software and Reproducibility}
+\label{app:repro}
+The repository \url{https://github.com/Poushali96/ERI-JMLR} contains two parts. The Python package in \texttt{software/} implements the distance, the admissibility rule, the estimators, and the diagnostics for all five axes, with unit tests and tutorials. It needs only NumPy. The other folders hold the experiments, with their analysis plans and saved results. \cref{tab:code} maps the results of the main paper to scripts. Random explainers draw new samples when the maps are recomputed, so their maps reproduce in distribution; the scripts rebuild the reported tables from the saved results.
+
+\begin{table}[h]
+\centering\scriptsize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Script\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{In} \texttt{experiments/code/}}\\
+Distance and admissibility rule; corrected estimators & \texttt{eribench/protocol.py}; \texttt{eribench/noisecorr.py}\\
+CIFAR-10 training and evaluation & \texttt{scripts/train\_cifar.py}, \texttt{scripts/eval\_cifar.py}\\
+Budget sweep (\cref{fig:sweep}) & \texttt{scripts/eval\_selfnoise.py}\\
+Ranking agreement (\cref{tab:tau}) & \texttt{scripts/analyze\_twolab.py}\\
+Independent ImageNet reference & \texttt{scripts/eval\_imagenet\_reference.py}\\
+Five ImageNet models (\cref{tab:imagenet}) & \texttt{scripts/eval\_imagenet.py}\\
+Perturbation sizes (\cref{tab:sigma}) & \texttt{runner\_upgrade\_v3/eval\_imagenet\_matched.py}\\
+Quantus benchmark & \texttt{scripts/eval\_quantus\_bench\_v2.py}\\
+Controlled tests of the four axes (\cref{tab:otheraxes}) & \texttt{scripts/eval\_\{R,T,D,M\}\_validation.py}\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{In} \texttt{experiments/digits/}}\\
+Exact-reference test (\cref{tab:digits_exact}) & \texttt{run\_mlp.py}, \texttt{run\_cnn.py}\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{In} \texttt{evidence/eri\_v9/}}\\
+Redundancy with identical functions & \texttt{r\_functional.py}\\
+Model updates with repeated calls & \texttt{model\_evolution\_all\_replicates.py}, \texttt{official\_lime\_m.py}\\
+\bottomrule
+\end{tabular}
+\caption{Scripts behind the results of the main paper.}
+\label{tab:code}
+\end{table}

@@ -1,0 +1,37 @@
+score,seed,rho_vs_ERI,top,random_rank,random_last
+ERI-S ($\Delta_S$),0,1.0,DeepLIFT,7,1
+AvgSens,0,-0.08571428571428573,GradientSHAP,7,1
+MaxSens,0,0.14285714285714288,SmoothGrad,7,1
+RIS ($\tau$=1e-08),0,0.942857142857143,SmoothGrad,3,0
+RIS ($\tau$=0.0001),0,0.6,DeepLIFT,7,1
+RIS ($\tau$=0.01),0,0.48571428571428577,DeepLIFT,7,1
+RRS ($\tau$=1e-08),0,0.08571428571428573,SmoothGrad,2,0
+RRS ($\tau$=0.0001),0,0.4285714285714286,SmoothGrad,7,1
+RRS ($\tau$=0.01),0,0.48571428571428577,DeepLIFT,7,1
+ROS ($\tau$=1e-08),0,0.2,SmoothGrad,2,0
+ROS ($\tau$=0.0001),0,0.5428571428571429,SmoothGrad,7,1
+ROS ($\tau$=0.01),0,0.48571428571428577,DeepLIFT,7,1
+ERI-S ($\Delta_S$),1,1.0,DeepLIFT,7,1
+AvgSens,1,-0.08571428571428573,SmoothGrad,7,1
+MaxSens,1,-0.08571428571428573,SmoothGrad,7,1
+RIS ($\tau$=1e-08),1,0.8285714285714287,SmoothGrad,5,0
+RIS ($\tau$=0.0001),1,0.3714285714285715,SmoothGrad,7,1
+RIS ($\tau$=0.01),1,0.2,SmoothGrad,7,1
+RRS ($\tau$=1e-08),1,-0.08571428571428573,SmoothGrad,3,0
+RRS ($\tau$=0.0001),1,0.2,SmoothGrad,7,1
+RRS ($\tau$=0.01),1,0.2,SmoothGrad,7,1
+ROS ($\tau$=1e-08),1,-0.028571428571428574,SmoothGrad,2,0
+ROS ($\tau$=0.0001),1,0.3714285714285715,SmoothGrad,7,1
+ROS ($\tau$=0.01),1,0.2,SmoothGrad,7,1
+ERI-S ($\Delta_S$),2,1.0,DeepLIFT,7,1
+AvgSens,2,0.08571428571428573,GradientSHAP,7,1
+MaxSens,2,0.6,DeepLIFT,7,1
+RIS ($\tau$=1e-08),2,0.8285714285714287,DeepLIFT,6,0
+RIS ($\tau$=0.0001),2,0.6,DeepLIFT,7,1
+RIS ($\tau$=0.01),2,0.6,DeepLIFT,7,1
+RRS ($\tau$=1e-08),2,-0.08571428571428573,SmoothGrad,2,0
+RRS ($\tau$=0.0001),2,0.6,DeepLIFT,7,1
+RRS ($\tau$=0.01),2,0.6,DeepLIFT,7,1
+ROS ($\tau$=1e-08),2,0.2,SmoothGrad,2,0
+ROS ($\tau$=0.0001),2,0.6,SmoothGrad,7,1
+ROS ($\tau$=0.01),2,0.6,DeepLIFT,7,1

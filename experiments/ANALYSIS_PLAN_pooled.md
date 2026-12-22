@@ -1,0 +1,28 @@
+# Pooled (aggregate-before-nonlinearity) corrected distance: plan (fixed 2026-11-27 before development or confirmation outputs)
+- **Weakness addressed:** the per-pair corrected cosine clips when maps are nearly identical (36–67% of pairs in the prospective HAR test, even at high SNR).
+- **Estimand (explainer level):**
+  - c_pool = Σᵢ⟨μ(xᵢ), μ(x′ᵢ)⟩ / sqrt(Σᵢ‖μ(xᵢ)‖² · Σᵢ‖μ(x′ᵢ)‖²) over the admissible pairs of an evaluation set, and D_pool = sqrt(2 − 2c_pool).
+  - It weights inputs by their attribution norm, so it is not the mean per-pair distance. It is the target that rankings of explainers need: one number per explainer.
+- **Estimators at equal compute (the same two calls of n per input):**
+  - (A) pooled averaged: Σ⟨Ā,B̄⟩ / sqrt(Σ‖Ā‖² · Σ‖B̄‖²). By Prop. 4.3 it is attenuated by κ in the moment sense.
+  - (C) pooled corrected: Σ cross / sqrt(Σ den · Σ den2). It is a ratio of unbiased sums, consistent as the number of pairs grows, and clipped only if the aggregate exceeds 1.
+  - (P) the existing per-pair mean d̂. It targets a different quantity, so it is compared only on ranking and clipping.
+- **Reference:** (C) computed from two calls at the high budget on the same pairs.
+- **Development (data already seen):** Quantus v2 (MNIST/LeNet) and the ImageNet two-lab sweep. Descriptive only, to check the implementation and the failure behaviour. **No tuning parameters exist.**
+- **Confirmation (untouched):**
+  - HAR (seed-0 MLP as in the prospective test); test windows idx[500:1700] (seed 2027 permutation), never used.
+  - Split into 12 disjoint chunks of 100 windows = 12 replicate evaluations.
+  - Explainers: Saliency, IG, SmoothGrad (σ 0.3), Expected Gradients. Budgets n = 4 and 32; reference n = 512.
+  - Plus a synthetic check with known μ (D = 500, power-law noise, 20 replicate sets of 150 pairs, per-call ρ ∈ {0.25, 1, 4, 16}, high-similarity c = 0.99 and moderate c = 0.8).
+- **Primary outcome:** explainer-level squared error against the reference (synthetic: the exact truth), paired (C) vs (A), stochastic explainers, both budgets. Mean difference over replicate chunks, with t-interval and sign count.
+- **Secondary outcomes:**
+  - aggregate clipping rate of (C);
+  - per-pair clipping of (P);
+  - Kendall τ between the n = 4 and n = 32 explainer rankings per chunk, for (A), (C) and (P);
+  - agreement with the reference ranking.
+- **Success:**
+  - (C) has lower squared error than (A) for every stochastic explainer and budget where κ̂ < 0.98 (CI excludes 0);
+  - (C) is clipped in ≤ 1% of explainer-level estimates;
+  - (C)'s ranking agreement is ≥ (A)'s.
+  - Holm over the primary contrasts.
+  - Failures are reported as they are.

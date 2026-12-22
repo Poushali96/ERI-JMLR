@@ -1,0 +1,22 @@
+# ERI-T controlled validation plan (fixed 2026-11-26 before running)
+- **Hypothesis:** between adjacent windows with similar input change and the same predicted class, ERI-T is larger when the model's evidence switches from channel group A to group B than when it does not.
+- **Data:** synthetic sequences. Each sequence has 20 windows of 4 channels × 32 time steps.
+  - The class sets the sign of a sinusoid (frequency 3).
+  - The signal sits in group A (channels 0–1) or group B (channels 2–3), plus Gaussian noise σ = 0.5.
+  - The class is constant within a sequence.
+- **Three sequence types, 200 sequences each per seed:**
+  - **Switch:** the signal is in A for windows 0–9 and in B for windows 10–19. The switch transition is 9→10.
+  - **Stable:** the signal stays in A; at window 10 its amplitude changes from 1 to a value chosen so that the expected input change matches the switch transition.
+  - **Sham:** the signal stays in A; at window 10, noise of matched norm is added to an irrelevant fifth channel (a constant zero channel during training).
+- **Models:** a small 1D CNN (conv 5→16, kernel 5, ReLU, global average pool, linear), 5 seeds. Trained on windows with the signal randomly in A or B (5 input channels; channel 4 is zero during training).
+- **Transitions analysed:** window 9→10 in each sequence (the event). Other adjacent windows are reported as a background reference.
+- **Independent outcome:** group ablation (zero group A or B), giving the evidence share s; outcome = |Δs| between the windows (model only). It is checked that switch transitions have a larger |Δs| than the others.
+- **Explainers:** Saliency, IG, Grad×Input, SmoothGrad (n=16, σ=0.3, two calls: d, d_avg, d̂), Random, Constant.
+- **Primary outcome:** AUROC of the ERI-T distance for switch vs stable+sham event transitions, restricted to prediction-compatible (same class) transitions and to the common input-change range (both groups' 5th–95th percentiles).
+  - Placebo: AUROC of the input change.
+  - CIs: sequence-level bootstrap within seed (2000), averaged over seeds.
+- **Success:**
+  - AUROC(d) > 0.7 with the CI excluding 0.5 for at least 2 of 3 deterministic explainers;
+  - and AUROC(d) − AUROC(placebo) > 0 with the CI excluding 0.
+  - Holm over 6 tests.
+- **Also reported:** admissibility coverage and SmoothGrad self-noise.

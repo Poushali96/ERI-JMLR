@@ -1,0 +1,202 @@
+{
+ "SmoothGrad_n4": {
+  "sim_pred": 0.9947894327433839,
+  "sim_pred_ci": [
+   0.9930570872974751,
+   0.9963246715666493
+  ],
+  "sim_obs": 0.9962958825307272,
+  "sim_obs_ci": [
+   0.9952,
+   0.9972
+  ],
+  "P1_within_tol": 1.0,
+  "d_avg_pred": 0.1020839581581363,
+  "d_avg_obs": 0.046230840211068325,
+  "mean_cos_avg_obs": 0.9985578906933753,
+  "d_corr_obs": 0.014900423911974069,
+  "d_ref": 0.02129690207892838,
+  "ref_selfnoise": 0.005114506705388204,
+  "mse_avg": 0.001166374169786472,
+  "mse_corr": 0.0007280246608246745,
+  "mse_diff": 0.00043834950896179777,
+  "mse_diff_ci": [
+   0.00029,
+   0.00061
+  ],
+  "regime_pred": "averaging adequate",
+  "clip": 0.6147959183673469,
+  "undef": 0.0,
+  "M_le0": 0.0,
+  "fail_bound": 0.01619440233463261,
+  "rho_obs_pooled": 190.9399823817006,
+  "rho_pred": 121.99742263886499
+ },
+ "SmoothGrad_n32": {
+  "sim_pred": 0.9983550615543485,
+  "sim_pred_ci": [
+   0.9977795859066543,
+   0.9988623936839363
+  ],
+  "sim_obs": 0.9987398173947318,
+  "sim_obs_ci": [
+   0.9984,
+   0.999
+  ],
+  "P1_within_tol": 1.0,
+  "d_avg_pred": 0.05735744843787074,
+  "d_avg_obs": 0.025611599457101494,
+  "mean_cos_avg_obs": 0.9995261941996773,
+  "d_corr_obs": 0.015133151435086895,
+  "d_ref": 0.02129690207892838,
+  "ref_selfnoise": 0.005114506705388204,
+  "mse_avg": 0.00012066225230269781,
+  "mse_corr": 0.00022018885480699218,
+  "mse_diff": -9.952660250429438e-05,
+  "mse_diff_ci": [
+   -0.00014,
+   -7e-05
+  ],
+  "regime_pred": "averaging adequate",
+  "clip": 0.35714285714285715,
+  "undef": 0.0,
+  "M_le0": 0.0,
+  "fail_bound": 0.0020460784286685484,
+  "rho_obs_pooled": 1250.2500881472256,
+  "rho_pred": 975.9793811109199
+ },
+ "ExpGrad_n4": {
+  "sim_pred": 0.8203478668914164,
+  "sim_pred_ci": [
+   0.7865406322494416,
+   0.8505835795826333
+  ],
+  "sim_obs": 0.841850270008205,
+  "sim_obs_ci": [
+   0.8269,
+   0.8562
+  ],
+  "P1_within_tol": 1.0,
+  "d_avg_pred": 0.5994199414577123,
+  "d_avg_obs": 0.5608358899515039,
+  "mean_cos_avg_obs": 0.8219151868137198,
+  "d_corr_obs": 0.1258651442591243,
+  "d_ref": 0.10067332929443762,
+  "ref_selfnoise": 0.07464642568821685,
+  "mse_avg": 0.2451788831705963,
+  "mse_corr": 0.04906988001921815,
+  "mse_diff": 0.1954692663280841,
+  "mse_diff_ci": [
+   0.18232,
+   0.2091
+  ],
+  "regime_pred": "correction improves",
+  "clip": 0.6683673469387755,
+  "undef": 0.002551020408163265,
+  "M_le0": 0.0,
+  "fail_bound": 0.5088739261412248,
+  "rho_obs_pooled": 2.6559313924402934,
+  "rho_pred": 2.3422892970433296
+ },
+ "ExpGrad_n32": {
+  "sim_pred": 0.9695926228483154,
+  "sim_pred_ci": [
+   0.9632049142340695,
+   0.9750367633400507
+  ],
+  "sim_obs": 0.9741323921056927,
+  "sim_obs_ci": [
+   0.9717,
+   0.9765
+  ],
+  "P1_within_tol": 1.0,
+  "d_avg_pred": 0.24660647660466917,
+  "d_avg_obs": 0.23783385614327773,
+  "mean_cos_avg_obs": 0.9676794109509889,
+  "d_corr_obs": 0.07477413653358583,
+  "d_ref": 0.10067332929443762,
+  "ref_selfnoise": 0.07464642568821685,
+  "mse_avg": 0.023519029347745437,
+  "mse_corr": 0.009511846043952424,
+  "mse_diff": 0.014007183303793013,
+  "mse_diff_ci": [
+   0.01222,
+   0.01585
+  ],
+  "regime_pred": "correction improves",
+  "clip": 0.5025510204081632,
+  "undef": 0.0,
+  "M_le0": 0.0,
+  "fail_bound": 0.09875904676393564,
+  "rho_obs_pooled": 21.637656343685407,
+  "rho_pred": 18.738314376346636
+ },
+ "rank_n4": {
+  "pred_avg": [
+   "Saliency",
+   "SmoothGrad",
+   "IG",
+   "ExpGrad"
+  ],
+  "obs_avg": [
+   "Saliency",
+   "SmoothGrad",
+   "IG",
+   "ExpGrad"
+  ],
+  "pred_corr": [
+   "Saliency",
+   "SmoothGrad",
+   "ExpGrad",
+   "IG"
+  ],
+  "obs_corr": [
+   "SmoothGrad",
+   "Saliency",
+   "IG",
+   "ExpGrad"
+  ],
+  "reference": [
+   "SmoothGrad",
+   "Saliency",
+   "ExpGrad",
+   "IG"
+  ],
+  "avg_pred_correct": true,
+  "corr_pred_correct": false
+ },
+ "rank_n32": {
+  "pred_avg": [
+   "Saliency",
+   "SmoothGrad",
+   "IG",
+   "ExpGrad"
+  ],
+  "obs_avg": [
+   "SmoothGrad",
+   "Saliency",
+   "IG",
+   "ExpGrad"
+  ],
+  "pred_corr": [
+   "Saliency",
+   "SmoothGrad",
+   "ExpGrad",
+   "IG"
+  ],
+  "obs_corr": [
+   "SmoothGrad",
+   "Saliency",
+   "ExpGrad",
+   "IG"
+  ],
+  "reference": [
+   "SmoothGrad",
+   "Saliency",
+   "ExpGrad",
+   "IG"
+  ],
+  "avg_pred_correct": false,
+  "corr_pred_correct": false
+ }
+}

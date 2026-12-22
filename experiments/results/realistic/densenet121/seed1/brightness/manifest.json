@@ -1,0 +1,13 @@
+{
+  "model": "densenet121",
+  "family": "brightness",
+  "n": 100,
+  "seed": 1,
+  "bs": 4,
+  "draws": 2,
+  "n_samples": 16,
+  "ig_steps": 16,
+  "internal_bs": 16,
+  "explainers": "Saliency,GradxInput,IG,SmoothGrad,GradientSHAP",
+  "out": "results/realistic"
+}
